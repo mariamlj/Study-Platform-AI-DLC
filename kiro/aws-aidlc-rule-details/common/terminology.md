@@ -1,187 +1,187 @@
-# AI-DLC Terminology Glossary
+# AI-DLC Terminologie-Glossar
 
-## Core Terminology
+## Kernterminologie
 
-### Phase vs Stage
+### Phase vs. Stufe
 
-**Phase**: One of the three high-level lifecycle phases in AI-DLC
-- 🔵 **INCEPTION PHASE** - Planning & Architecture (WHAT and WHY)
-- 🟢 **CONSTRUCTION PHASE** - Design, Implementation & Test (HOW)
-- 🟡 **OPERATIONS PHASE** - Deployment & Monitoring (future expansion)
+**Phase**: Eine der drei uebergeordneten Lebenszyklus-Phasen in AI-DLC
+- 🔵 **INCEPTION-PHASE** - Planung & Architektur (WAS und WARUM)
+- 🟢 **CONSTRUCTION-PHASE** - Design, Implementierung & Test (WIE)
+- 🟡 **OPERATIONS-PHASE** - Deployment & Monitoring (zukuenftige Erweiterung)
 
-**Stage**: An individual workflow activity within a phase
-- Examples: Context Assessment stage, Requirements Assessment stage, Code Generation stage
-- Each stage has specific prerequisites, steps, and outputs
-- Stages can be ALWAYS-EXECUTE or CONDITIONAL
+**Stufe**: Eine einzelne Workflow-Aktivitaet innerhalb einer Phase
+- Beispiele: Context-Assessment-Stufe, Requirements-Assessment-Stufe, Code-Generation-Stufe
+- Jede Stufe hat spezifische Voraussetzungen, Schritte und Ausgaben
+- Stufen koennen IMMER-AUSFUEHREN oder BEDINGT sein
 
-**Usage Examples**:
-- ✅ "The CONSTRUCTION phase contains 7 stages"
-- ✅ "The Code Generation stage is always executed"
-- ✅ "We're in the INCEPTION phase, executing the Requirements Assessment stage"
-- ❌ "The Requirements Assessment phase" (should be "stage")
-- ❌ "The CONSTRUCTION stage" (should be "phase")
+**Verwendungsbeispiele**:
+- ✅ "Die CONSTRUCTION-Phase enthaelt 7 Stufen"
+- ✅ "Die Code-Generation-Stufe wird immer ausgefuehrt"
+- ✅ "Wir sind in der INCEPTION-Phase und fuehren die Requirements-Assessment-Stufe aus"
+- ❌ "Die Requirements-Assessment-Phase" (sollte "Stufe" sein)
+- ❌ "Die CONSTRUCTION-Stufe" (sollte "Phase" sein)
 
-## Three-Phase Lifecycle
+## Drei-Phasen-Lebenszyklus
 
-### INCEPTION PHASE
-**Purpose**: Planning and architectural decisions  
-**Focus**: Determine WHAT to build and WHY  
-**Location**: `inception/` directory
+### INCEPTION-PHASE
+**Zweck**: Planung und architektonische Entscheidungen  
+**Fokus**: Bestimmen, WAS gebaut wird und WARUM  
+**Speicherort**: `inception/`-Verzeichnis
 
-**Stages**:
-- Workspace Detection (ALWAYS)
-- Reverse Engineering (CONDITIONAL - Brownfield only)
-- Requirements Analysis (ALWAYS - Adaptive depth)
-- User Stories (CONDITIONAL)
-- Workflow Planning (ALWAYS)
-- Application Design (CONDITIONAL)
-- Units Generation (CONDITIONAL)
+**Stufen**:
+- Workspace-Erkennung (IMMER)
+- Reverse Engineering (BEDINGT - nur Brownfield)
+- Anforderungsanalyse (IMMER - Adaptive Tiefe)
+- User Stories (BEDINGT)
+- Workflow-Planung (IMMER)
+- Anwendungsdesign (BEDINGT)
+- Units-Generierung (BEDINGT)
 
-**Outputs**: Requirements, user stories, architectural decisions, unit definitions
+**Ausgaben**: Anforderungen, User Stories, architektonische Entscheidungen, Unit-Definitionen
 
-### CONSTRUCTION PHASE
-**Purpose**: Detailed design and implementation  
-**Focus**: Determine HOW to build it  
-**Location**: `construction/` directory
+### CONSTRUCTION-PHASE
+**Zweck**: Detailliertes Design und Implementierung  
+**Fokus**: Bestimmen, WIE es gebaut wird  
+**Speicherort**: `construction/`-Verzeichnis
 
-**Stages**:
-- Functional Design (CONDITIONAL, per-unit)
-- NFR Requirements (CONDITIONAL, per-unit)
-- NFR Design (CONDITIONAL, per-unit)
-- Infrastructure Design (CONDITIONAL, per-unit)
-- Code Generation (ALWAYS) — includes Part 1: Planning and Part 2: Generation
-- Build and Test (ALWAYS)
+**Stufen**:
+- Funktionales Design (BEDINGT, pro Unit)
+- NFR-Anforderungen (BEDINGT, pro Unit)
+- NFR-Design (BEDINGT, pro Unit)
+- Infrastruktur-Design (BEDINGT, pro Unit)
+- Code-Generierung (IMMER) - umfasst Teil 1: Planung und Teil 2: Generierung
+- Build und Test (IMMER)
 
-**Outputs**: Design artifacts, NFR implementations, code, tests
+**Ausgaben**: Design-Artefakte, NFR-Implementierungen, Code, Tests
 
-### OPERATIONS PHASE
-**Purpose**: Deployment and operational readiness  
-**Focus**: How to DEPLOY and RUN it  
-**Location**: `operations/` directory
+### OPERATIONS-PHASE
+**Zweck**: Deployment und Betriebsbereitschaft  
+**Fokus**: Wie DEPLOYEN und BETREIBEN  
+**Speicherort**: `operations/`-Verzeichnis
 
-**Stages**:
-- Operations (PLACEHOLDER)
+**Stufen**:
+- Operations (PLATZHALTER)
 
-**Outputs**: Build instructions, deployment guides, monitoring setup, verification procedures
+**Ausgaben**: Build-Anweisungen, Deployment-Leitfaeden, Monitoring-Setup, Verifizierungsverfahren
 
 ---
 
-## Workflow Stages
+## Workflow-Stufen
 
-### Always-Execute Stages
-- **Workspace Detection**: Initial analysis of workspace state and project type
-- **Requirements Analysis**: Gathering requirements (depth varies based on complexity)
-- **Workflow Planning**: Creating execution plan for which phases to run
-- **Code Generation**: Single stage with two parts — Part 1 (Planning) creates detailed implementation plans, Part 2 (Generation) generates actual code based on plans and prior artifacts
-- **Build and Test**: Building all units and executing comprehensive testing
+### Immer-Ausfuehren-Stufen
+- **Workspace-Erkennung**: Erstanalyse des Workspace-Zustands und Projekttyps
+- **Anforderungsanalyse**: Anforderungen sammeln (Tiefe variiert basierend auf Komplexitaet)
+- **Workflow-Planung**: Ausfuehrungsplan erstellen, welche Phasen ausgefuehrt werden
+- **Code-Generierung**: Einzelne Stufe mit zwei Teilen - Teil 1 (Planung) erstellt detaillierte Implementierungsplaene, Teil 2 (Generierung) generiert tatsaechlichen Code basierend auf Plaenen und vorherigen Artefakten
+- **Build und Test**: Alle Units bauen und umfassende Tests ausfuehren
 
-### Conditional Stages
-- **Reverse Engineering**: Analyzing existing codebase (brownfield projects only)
-- **User Stories**: Creating user stories and personas (includes Story Planning and Story Generation)
-- **Application Design**: Designing application components, methods, business rules, and services
-- **Units Generation**: Decomposing the system into units of work (includes internal planning and generation sub-steps, plus per-unit design)
-- **Functional Design**: Technology-agnostic business logic design (per-unit)
-- **NFR Requirements**: Determining NFRs and selecting tech stack (per-unit)
-- **NFR Design**: Incorporating NFR patterns and logical components (per-unit)
-- **Infrastructure Design**: Mapping to actual infrastructure services (per-unit)
+### Bedingte Stufen
+- **Reverse Engineering**: Bestehende Codebasis analysieren (nur Brownfield-Projekte)
+- **User Stories**: User Stories und Personas erstellen (umfasst Story-Planung und Story-Generierung)
+- **Anwendungsdesign**: Anwendungskomponenten, Methoden, Geschaeftsregeln und Services entwerfen
+- **Units-Generierung**: System in Arbeitseinheiten zerlegen (umfasst interne Planungs- und Generierungs-Unterschritte, plus Pro-Unit-Design)
+- **Funktionales Design**: Technologieagnostisches Geschaeftslogik-Design (pro Unit)
+- **NFR-Anforderungen**: NFRs bestimmen und Tech-Stack auswaehlen (pro Unit)
+- **NFR-Design**: NFR-Muster und logische Komponenten einarbeiten (pro Unit)
+- **Infrastruktur-Design**: Auf tatsaechliche Infrastruktur-Services abbilden (pro Unit)
 
-## Application Design Terms
+## Anwendungsdesign-Begriffe
 
-- **Component**: A functional unit with specific responsibilities
-- **Method**: A function or operation within a component with defined business rules
-- **Business Rule**: Logic that governs method behavior and validation
-- **Service**: Orchestration layer that coordinates business logic across components
-- **Component Dependency**: Relationship and communication pattern between components
+- **Komponente**: Eine funktionale Einheit mit spezifischen Verantwortlichkeiten
+- **Methode**: Eine Funktion oder Operation innerhalb einer Komponente mit definierten Geschaeftsregeln
+- **Geschaeftsregel**: Logik, die Methodenverhalten und Validierung steuert
+- **Service**: Orchestrierungsschicht, die Geschaeftslogik ueber Komponenten hinweg koordiniert
+- **Komponentenabhaengigkeit**: Beziehung und Kommunikationsmuster zwischen Komponenten
 
-## Architecture Terms (Infrastructure)
+## Architekturbegriffe (Infrastruktur)
 
-### Unit of Work
-A logical grouping of user stories for development purposes. The term used during planning and decomposition.
+### Arbeitseinheit (Unit of Work)
+Eine logische Gruppierung von User Stories fuer Entwicklungszwecke. Der Begriff wird waehrend der Planung und Zerlegung verwendet.
 
-**Usage**: "We need to decompose the system into units of work"
+**Verwendung**: "Wir muessen das System in Arbeitseinheiten zerlegen"
 
 ### Service
-An independently deployable component in a microservices architecture. Each service is a separate unit of work.
+Eine unabhaengig deploybare Komponente in einer Microservices-Architektur. Jeder Service ist eine separate Arbeitseinheit.
 
-**Usage**: "The Payment Service handles all payment processing"
+**Verwendung**: "Der Payment-Service verarbeitet alle Zahlungen"
 
-### Module
-A logical grouping of functionality within a single service or monolith. Modules are not independently deployable.
+### Modul
+Eine logische Gruppierung von Funktionalitaet innerhalb eines einzelnen Services oder Monolithen. Module sind nicht unabhaengig deploybar.
 
-**Usage**: "The authentication module within the User Service"
+**Verwendung**: "Das Authentifizierungsmodul innerhalb des User-Service"
 
-### Component
-A reusable building block within a service or module. Components are classes, functions, or packages that provide specific functionality.
+### Komponente
+Ein wiederverwendbarer Baustein innerhalb eines Services oder Moduls. Komponenten sind Klassen, Funktionen oder Pakete, die spezifische Funktionalitaet bieten.
 
-**Usage**: "The EmailValidator component validates email addresses"
+**Verwendung**: "Die EmailValidator-Komponente validiert E-Mail-Adressen"
 
-## Terminology Guidelines
+## Terminologie-Richtlinien
 
-### When to Use Each Term
+### Wann welchen Begriff verwenden
 
-**Unit of Work**:
-- During the Units Generation stage
-- When discussing system decomposition
-- In planning documents and discussions
-- Example: "How should we decompose this into units of work?"
+**Arbeitseinheit (Unit of Work)**:
+- Waehrend der Units-Generierungsstufe
+- Bei der Diskussion der Systemzerlegung
+- In Planungsdokumenten und -diskussionen
+- Beispiel: "Wie sollen wir dies in Arbeitseinheiten zerlegen?"
 
 **Service**:
-- When referring to independently deployable components
-- In microservices architecture contexts
-- In deployment and infrastructure discussions
-- Example: "The Order Service will be deployed to ECS"
+- Bei Bezug auf unabhaengig deploybare Komponenten
+- Im Kontext von Microservices-Architektur
+- In Deployment- und Infrastruktur-Diskussionen
+- Beispiel: "Der Order-Service wird auf ECS deployed"
 
-**Module**:
-- When referring to logical groupings within a service
-- In monolith architecture contexts
-- When discussing internal organization
-- Example: "The reporting module generates all reports"
+**Modul**:
+- Bei Bezug auf logische Gruppierungen innerhalb eines Services
+- Im Kontext von Monolith-Architektur
+- Bei der Diskussion interner Organisation
+- Beispiel: "Das Reporting-Modul generiert alle Berichte"
 
-**Component**:
-- When referring to specific classes, functions, or packages
-- In design and implementation discussions
-- When discussing reusable building blocks
-- Example: "The DatabaseConnection component manages connections"
+**Komponente**:
+- Bei Bezug auf spezifische Klassen, Funktionen oder Pakete
+- In Design- und Implementierungsdiskussionen
+- Bei der Diskussion wiederverwendbarer Bausteine
+- Beispiel: "Die DatabaseConnection-Komponente verwaltet Verbindungen"
 
-## Stage Terminology
+## Stufen-Terminologie
 
-### Planning vs Generation
-- **Planning**: Creating a plan with questions and checkboxes for execution
-- **Generation**: Executing the plan to create artifacts
+### Planung vs. Generierung
+- **Planung**: Erstellen eines Plans mit Fragen und Checkboxen zur Ausfuehrung
+- **Generierung**: Ausfuehren des Plans zur Erstellung von Artefakten
 
-Examples (these are internal sub-steps within a single stage, not separate stages):
-- Story Planning → Story Generation (within User Stories stage)
-- Units Planning → Units Generation (within Units Generation stage)
-- Unit Design Planning → Unit Design Generation (within per-unit design)
-- NFR Planning → NFR Generation (within NFR Requirements stage)
-- Code Generation Part 1 (Planning) → Code Generation Part 2 (Generation)
+Beispiele (dies sind interne Unterschritte innerhalb einer einzelnen Stufe, keine separaten Stufen):
+- Story-Planung -> Story-Generierung (innerhalb der User-Stories-Stufe)
+- Units-Planung -> Units-Generierung (innerhalb der Units-Generierungsstufe)
+- Unit-Design-Planung -> Unit-Design-Generierung (innerhalb des Pro-Unit-Designs)
+- NFR-Planung -> NFR-Generierung (innerhalb der NFR-Anforderungsstufe)
+- Code-Generierung Teil 1 (Planung) -> Code-Generierung Teil 2 (Generierung)
 
-### Depth Levels
-- **Minimal**: Quick, focused execution for simple changes
-- **Standard**: Normal depth with standard artifacts for typical projects
-- **Comprehensive**: Full depth with all artifacts for complex/high-risk projects
+### Tiefenstufen
+- **Minimal**: Schnelle, fokussierte Ausfuehrung fuer einfache Aenderungen
+- **Standard**: Normale Tiefe mit Standard-Artefakten fuer typische Projekte
+- **Umfassend**: Volle Tiefe mit allen Artefakten fuer komplexe/hochriskante Projekte
 
-## Artifact Types
+## Artefakttypen
 
-### Plans
-Documents with checkboxes and questions that guide execution.
-- Located in `aidlc-docs/plans/`
-- Examples: `story-generation-plan.md`, `unit-of-work-plan.md`
+### Plaene
+Dokumente mit Checkboxen und Fragen, die die Ausfuehrung leiten.
+- Gespeichert in `aidlc-docs/plans/`
+- Beispiele: `story-generation-plan.md`, `unit-of-work-plan.md`
 
-### Artifacts
-Generated outputs from executing plans.
-- Located in various `aidlc-docs/` subdirectories
-- Examples: `requirements.md`, `stories.md`, `design.md`
+### Artefakte
+Generierte Ausgaben aus der Ausfuehrung von Plaenen.
+- Gespeichert in verschiedenen `aidlc-docs/`-Unterverzeichnissen
+- Beispiele: `requirements.md`, `stories.md`, `design.md`
 
-### State Files
-Files tracking workflow progress and status.
-- `aidlc-state.md`: Overall workflow state
-- `audit.md`: Complete audit trail of all interactions
+### Statusdateien
+Dateien, die den Workflow-Fortschritt und -Status verfolgen.
+- `aidlc-state.md`: Gesamter Workflow-Status
+- `audit.md`: Vollstaendiger Audit-Trail aller Interaktionen
 
-## Common Abbreviations
+## Gaengige Abkuerzungen
 
-- **AI-DLC**: AI-Driven Development Life Cycle
-- **NFR**: Non-Functional Requirements
-- **UOW**: Unit of Work
-- **API**: Application Programming Interface
+- **AI-DLC**: AI-Driven Development Life Cycle (KI-gesteuerter Entwicklungslebenszyklus)
+- **NFR**: Non-Functional Requirements (Nicht-funktionale Anforderungen)
+- **UOW**: Unit of Work (Arbeitseinheit)
+- **API**: Application Programming Interface (Anwendungsprogrammierschnittstelle)
 - **CDK**: Cloud Development Kit (AWS)

@@ -1,73 +1,73 @@
-# Adaptive Depth
+# Adaptive Tiefe
 
-**Purpose**: Explain how AI-DLC adapts detail level to problem complexity
+**Zweck**: Erklaeren, wie AI-DLC den Detaillierungsgrad an die Problemkomplexitaet anpasst
 
-## Core Principle
+## Grundprinzip
 
-**When a stage executes, ALL its defined artifacts are created. The "depth" refers to the level of detail and rigor within those artifacts, which adapts to the problem's complexity.**
+**Wenn eine Stufe ausgefuehrt wird, werden ALLE definierten Artefakte erstellt. Die "Tiefe" bezieht sich auf den Detaillierungsgrad und die Gruendlichkeit innerhalb dieser Artefakte, die sich an die Komplexitaet des Problems anpassen.**
 
-## Stage Selection vs Detail Level
+## Stufenauswahl vs. Detaillierungsgrad
 
-### Stage Selection (Binary)
-- **Workflow Planning** decides: EXECUTE or SKIP for each stage
-- **If EXECUTE**: Stage runs and creates ALL its defined artifacts
-- **If SKIP**: Stage doesn't run at all
+### Stufenauswahl (Binaer)
+- **Workflow-Planung** entscheidet: AUSFUEHREN oder UEBERSPRINGEN fuer jede Stufe
+- **Wenn AUSFUEHREN**: Stufe laeuft und erstellt ALLE definierten Artefakte
+- **Wenn UEBERSPRINGEN**: Stufe laeuft ueberhaupt nicht
 
-### Detail Level (Adaptive)
-- **Simple problems**: Concise artifacts with essential detail
-- **Complex problems**: Comprehensive artifacts with extensive detail
-- **Model decides**: Based on problem characteristics, not prescriptive rules
+### Detaillierungsgrad (Adaptiv)
+- **Einfache Probleme**: Knappe Artefakte mit wesentlichen Details
+- **Komplexe Probleme**: Umfassende Artefakte mit ausfuehrlichen Details
+- **Modell entscheidet**: Basierend auf Problemeigenschaften, nicht auf vorschreibenden Regeln
 
-## Factors Influencing Detail Level
+## Faktoren, die den Detaillierungsgrad beeinflussen
 
-The model considers these factors when determining appropriate detail:
+Das Modell beruecksichtigt diese Faktoren bei der Bestimmung des angemessenen Details:
 
-1. **Request Clarity**: How clear and complete is the user's request?
-2. **Problem Complexity**: How intricate is the solution space?
-3. **Scope**: Single file, component, multiple components, or system-wide?
-4. **Risk Level**: What's the impact of errors or omissions?
-5. **Available Context**: Greenfield vs brownfield, existing documentation
-6. **User Preferences**: Has user expressed preference for brevity or detail?
+1. **Klarheit der Anfrage**: Wie klar und vollstaendig ist die Anfrage des Benutzers?
+2. **Problemkomplexitaet**: Wie komplex ist der Loesungsraum?
+3. **Umfang**: Einzelne Datei, Komponente, mehrere Komponenten oder systemweit?
+4. **Risikoniveau**: Was ist die Auswirkung von Fehlern oder Auslassungen?
+5. **Verfuegbarer Kontext**: Greenfield vs. Brownfield, vorhandene Dokumentation
+6. **Benutzerpraeferenzen**: Hat der Benutzer eine Praeferenz fuer Kuerze oder Detail geaeussert?
 
-## Example: Requirements Analysis Artifacts
+## Beispiel: Anforderungsanalyse-Artefakte
 
-**All scenarios create the same artifacts**:
-- `requirement-verification-questions.md` (if needed)
+**Alle Szenarien erstellen die gleichen Artefakte**:
+- `requirement-verification-questions.md` (falls benoetigt)
 - `requirements.md`
 
-**Note**: User's initial request is captured in `audit.md` (no separate user-intent.md needed)
+**Hinweis**: Die erste Anfrage des Benutzers wird in `audit.md` erfasst (kein separates user-intent.md erforderlich)
 
-**Detail level varies by complexity**:
+**Detaillierungsgrad variiert nach Komplexitaet**:
 
-### Simple Scenario (Bug Fix)
-- **requirement-verification-questions.md**: necessary clarifying questions
-- **requirements.md**: Concise functional requirement, minimal sections
+### Einfaches Szenario (Bugfix)
+- **requirement-verification-questions.md**: notwendige Klaerungsfragen
+- **requirements.md**: Knappe funktionale Anforderung, minimale Abschnitte
 
-### Complex Scenario (System Migration)
-- **requirement-verification-questions.md**: Multiple rounds, 10+ questions
-- **requirements.md**: Comprehensive functional + non-functional requirements, traceability, acceptance criteria
+### Komplexes Szenario (Systemmigration)
+- **requirement-verification-questions.md**: Mehrere Runden, 10+ Fragen
+- **requirements.md**: Umfassende funktionale + nicht-funktionale Anforderungen, Rueckverfolgbarkeit, Akzeptanzkriterien
 
-## Example: Application Design Artifacts
+## Beispiel: Anwendungsdesign-Artefakte
 
-**All scenarios create the same artifacts**:
+**Alle Szenarien erstellen die gleichen Artefakte**:
 - `application-design.md`
 - `component-diagram.md`
 
-**Detail level varies by complexity**:
+**Detaillierungsgrad variiert nach Komplexitaet**:
 
-### Simple Scenario (Single Component)
-- **application-design.md**: Basic component description, key methods
-- **component-diagram.md**: Simple diagram with essential relationships
+### Einfaches Szenario (Einzelne Komponente)
+- **application-design.md**: Grundlegende Komponentenbeschreibung, Hauptmethoden
+- **component-diagram.md**: Einfaches Diagramm mit wesentlichen Beziehungen
 
-### Complex Scenario (Multi-Component System)
-- **application-design.md**: Detailed component responsibilities, all methods with signatures, design patterns, alternatives considered
-- **component-diagram.md**: Comprehensive diagram with all relationships, data flows, integration points
+### Komplexes Szenario (Multi-Komponenten-System)
+- **application-design.md**: Detaillierte Komponentenverantwortlichkeiten, alle Methoden mit Signaturen, Design-Patterns, betrachtete Alternativen
+- **component-diagram.md**: Umfassendes Diagramm mit allen Beziehungen, Datenfluessen, Integrationspunkten
 
-## Guiding Principle for Model
+## Leitprinzip fuer das Modell
 
-**"Create exactly the detail needed for the problem at hand - no more, no less."**
+**"Erstelle genau die Details, die fuer das vorliegende Problem benoetigt werden - nicht mehr, nicht weniger."**
 
-- Don't artificially inflate simple problems with unnecessary detail
-- Don't shortchange complex problems by omitting critical detail
-- Let problem characteristics drive detail level naturally
-- All required artifacts are always created when stage executes
+- Einfache Probleme nicht kuenstlich mit unnoetigem Detail aufblaehen
+- Komplexe Probleme nicht durch Auslassen kritischer Details benachteiligen
+- Problemeigenschaften den Detaillierungsgrad natuerlich bestimmen lassen
+- Alle erforderlichen Artefakte werden immer erstellt, wenn die Stufe ausgefuehrt wird

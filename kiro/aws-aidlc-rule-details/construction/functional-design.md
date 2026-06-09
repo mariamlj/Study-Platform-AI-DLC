@@ -1,119 +1,119 @@
-# Functional Design
+# Funktionales Design
 
-## Purpose
-**Detailed business logic design per unit**
+## Zweck
+**Detailliertes Geschaeftslogik-Design pro Unit**
 
-Functional Design focuses on:
-- Detailed business logic and algorithms for the unit
-- Domain models with entities and relationships
-- Detailed business rules, validation logic, and constraints
-- Technology-agnostic design (no infrastructure concerns)
+Funktionales Design konzentriert sich auf:
+- Detaillierte Geschaeftslogik und Algorithmen fuer die Unit
+- Domaenenmodelle mit Entitaeten und Beziehungen
+- Detaillierte Geschaeftsregeln, Validierungslogik und Einschraenkungen
+- Technologieagnostisches Design (keine Infrastruktur-Belange)
 
-**Note**: This builds upon high-level component design from Application Design (INCEPTION phase)
+**Hinweis**: Dies baut auf dem High-Level-Komponentendesign aus dem Anwendungsdesign (INCEPTION-Phase) auf
 
-## Prerequisites
-- Units Generation must be complete
-- Unit of work artifacts must be available
-- Application Design recommended (provides high-level component structure)
-- Execution plan must indicate Functional Design stage should execute
+## Voraussetzungen
+- Units-Generierung muss abgeschlossen sein
+- Unit-of-Work-Artefakte muessen verfuegbar sein
+- Anwendungsdesign empfohlen (bietet High-Level-Komponentenstruktur)
+- Ausfuehrungsplan muss anzeigen, dass die Funktionales-Design-Stufe ausgefuehrt werden soll
 
-## Overview
-Design detailed business logic for the unit, technology-agnostic and focused purely on business functions.
+## Ueberblick
+Detaillierte Geschaeftslogik fuer die Unit entwerfen, technologieagnostisch und rein auf Geschaeftsfunktionen fokussiert.
 
-## Steps to Execute
+## Auszufuehrende Schritte
 
-### Step 1: Analyze Unit Context
-- Read unit definition from `aidlc-docs/inception/application-design/unit-of-work.md`
-- Read assigned stories from `aidlc-docs/inception/application-design/unit-of-work-story-map.md`
-- Understand unit responsibilities and boundaries
+### Schritt 1: Unit-Kontext analysieren
+- Unit-Definition aus `aidlc-docs/inception/application-design/unit-of-work.md` lesen
+- Zugewiesene Stories aus `aidlc-docs/inception/application-design/unit-of-work-story-map.md` lesen
+- Unit-Verantwortlichkeiten und -Grenzen verstehen
 
-### Step 2: Create Functional Design Plan
-- Generate plan with checkboxes [] for functional design
-- Focus on business logic, domain models, business rules
-- Each step should have a checkbox []
+### Schritt 2: Funktionalen-Design-Plan erstellen
+- Plan mit Checkboxen [] fuer funktionales Design generieren
+- Fokus auf Geschaeftslogik, Domaenenmodelle, Geschaeftsregeln
+- Jeder Schritt sollte eine Checkbox [] haben
 
-### Step 3: Generate Context-Appropriate Questions
-**DIRECTIVE**: Thoroughly analyze the unit definition and functional design artifacts to identify ALL areas where clarification would improve the functional design. Be proactive in asking questions to ensure comprehensive understanding.
+### Schritt 3: Kontextangemessene Fragen generieren
+**ANWEISUNG**: Die Unit-Definition und funktionale Design-Artefakte gruendlich analysieren, um ALLE Bereiche zu identifizieren, in denen Klaerung das funktionale Design verbessern wuerde. Proaktiv Fragen stellen, um umfassendes Verstaendnis sicherzustellen.
 
-**CRITICAL**: Default to asking questions when there is ANY ambiguity or missing detail that could affect functional design quality. It's better to ask too many questions than to make incorrect assumptions.
+**KRITISCH**: Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt, die die Qualitaet des funktionalen Designs beeinflussen koennten. Es ist besser, zu viele Fragen zu stellen, als falsche Annahmen zu treffen.
 
-- EMBED questions using [Answer]: tag format
-- Focus on ANY ambiguities, missing information, or areas needing clarification
-- Generate questions wherever user input would improve functional design decisions
-- **When in doubt, ask the question** - overconfidence leads to poor designs
+- Fragen im [Answer]:-Tag-Format EINBETTEN
+- Auf JEDE Mehrdeutigkeit, fehlende Informationen oder Bereiche konzentrieren, die Klaerung benoetigen
+- Fragen generieren, wo immer Benutzereingabe funktionale Design-Entscheidungen verbessern wuerde
+- **Im Zweifel die Frage stellen** - Ueberkonfidenz fuehrt zu schlechten Designs
 
-**Question categories to consider** (evaluate ALL categories):
-- **Business Logic Modeling** - Ask about core entities, workflows, data transformations, and business processes
-- **Domain Model** - Ask about domain concepts, entity relationships, data structures, and business objects
-- **Business Rules** - Ask about decision rules, validation logic, constraints, and business policies
-- **Data Flow** - Ask about data inputs, outputs, transformations, and persistence requirements
-- **Integration Points** - Ask about external system interactions, APIs, and data exchange
-- **Error Handling** - Ask about error scenarios, validation failures, and exception handling
-- **Business Scenarios** - Ask about edge cases, alternative flows, and complex business situations
-- **Frontend Components** (if applicable) - Ask about UI component structure, user interactions, state management, and form handling
+**Zu beruecksichtigende Fragenkategorien** (ALLE Kategorien bewerten):
+- **Geschaeftslogik-Modellierung** - Nach Kernentitaeten, Workflows, Datentransformationen und Geschaeftsprozessen fragen
+- **Domaenenmodell** - Nach Domaenenkonzepten, Entitaetsbeziehungen, Datenstrukturen und Geschaeftsobjekten fragen
+- **Geschaeftsregeln** - Nach Entscheidungsregeln, Validierungslogik, Einschraenkungen und Geschaeftsrichtlinien fragen
+- **Datenfluss** - Nach Dateneingaben, -ausgaben, Transformationen und Persistenzanforderungen fragen
+- **Integrationspunkte** - Nach externen Systeminteraktionen, APIs und Datenaustausch fragen
+- **Fehlerbehandlung** - Nach Fehlerszenarien, Validierungsfehlern und Ausnahmebehandlung fragen
+- **Geschaeftsszenarien** - Nach Randfaellen, alternativen Ablaeufen und komplexen Geschaeftssituationen fragen
+- **Frontend-Komponenten** (falls zutreffend) - Nach UI-Komponentenstruktur, Benutzerinteraktionen, Zustandsverwaltung und Formularbehandlung fragen
 
-### Step 4: Store Plan
-- Save as `aidlc-docs/construction/plans/{unit-name}-functional-design-plan.md`
-- Include all [Answer]: tags for user input
+### Schritt 4: Plan speichern
+- Als `aidlc-docs/construction/plans/{unit-name}-functional-design-plan.md` speichern
+- Alle [Answer]:-Tags fuer Benutzereingabe einschliessen
 
-### Step 5: Collect and Analyze Answers
-- Wait for user to complete all [Answer]: tags
-- **MANDATORY**: Carefully review ALL responses for vague or ambiguous answers
-- **CRITICAL**: Add follow-up questions for ANY unclear responses - do not proceed with ambiguity
-- Look for responses like "depends", "maybe", "not sure", "mix of", "somewhere between"
-- Create clarification questions file if ANY ambiguities are detected
-- **Do not proceed until ALL ambiguities are resolved**
+### Schritt 5: Antworten sammeln und analysieren
+- Warten, bis der Benutzer alle [Answer]:-Tags ausgefuellt hat
+- **VERPFLICHTEND**: ALLE Antworten sorgfaeltig auf vage oder mehrdeutige Antworten ueberpruefen
+- **KRITISCH**: Folgefragen fuer JEDE unklare Antwort hinzufuegen - nicht mit Mehrdeutigkeit fortfahren
+- Nach Antworten wie "kommt darauf an", "vielleicht", "nicht sicher", "Mischung aus", "irgendwo zwischen" suchen
+- Klaerungsfragedatei erstellen, wenn IRGENDWELCHE Mehrdeutigkeiten erkannt werden
+- **Nicht fortfahren, bis ALLE Mehrdeutigkeiten geloest sind**
 
-### Step 6: Generate Functional Design Artifacts
-- Create `aidlc-docs/construction/{unit-name}/functional-design/business-logic-model.md`
-- Create `aidlc-docs/construction/{unit-name}/functional-design/business-rules.md`
-- Create `aidlc-docs/construction/{unit-name}/functional-design/domain-entities.md`
-- If unit includes frontend/UI: Create `aidlc-docs/construction/{unit-name}/functional-design/frontend-components.md`
-  - Component hierarchy and structure
-  - Props and state definitions for each component
-  - User interaction flows
-  - Form validation rules
-  - API integration points (which backend endpoints each component uses)
+### Schritt 6: Funktionale-Design-Artefakte generieren
+- `aidlc-docs/construction/{unit-name}/functional-design/business-logic-model.md` erstellen
+- `aidlc-docs/construction/{unit-name}/functional-design/business-rules.md` erstellen
+- `aidlc-docs/construction/{unit-name}/functional-design/domain-entities.md` erstellen
+- Wenn Unit Frontend/UI einschliesst: `aidlc-docs/construction/{unit-name}/functional-design/frontend-components.md` erstellen
+  - Komponentenhierarchie und -struktur
+  - Props- und State-Definitionen fuer jede Komponente
+  - Benutzerinteraktionsfluesse
+  - Formularvalidierungsregeln
+  - API-Integrationspunkte (welche Backend-Endpunkte jede Komponente verwendet)
 
-### Step 7: Present Completion Message
-- Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+### Schritt 7: Abschlussnachricht praesentieren
+- Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 🔧 Functional Design Complete - [unit-name]
+# 🔧 Funktionales Design abgeschlossen - [unit-name]
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of functional design
-        - Format: "Functional design has created [description]:"
-        - List key business logic models and entities (bullet points)
-        - List business rules and validation logic defined
-        - Mention domain model structure and relationships
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung des funktionalen Designs in Aufzaehlungspunkten
+        - Format: "Funktionales Design hat [Beschreibung] erstellt:"
+        - Wichtige Geschaeftslogikmodelle und Entitaeten auflisten (Aufzaehlungspunkte)
+        - Definierte Geschaeftsregeln und Validierungslogik auflisten
+        - Domaenenmodellstruktur und Beziehungen erwaehnen
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the functional design artifacts at: `aidlc-docs/construction/[unit-name]/functional-design/`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie die funktionalen Design-Artefakte unter: `aidlc-docs/construction/[unit-name]/functional-design/`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the functional design based on your review  
-> ✅ **Continue to Next Stage** - Approve functional design and proceed to **[next-stage-name]**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen am funktionalen Design anfordern  
+> ✅ **Zur naechsten Stufe fortfahren** - Funktionales Design genehmigen und zu **[naechster-stufenname]** fortfahren
 
 ---
 ```
 
-### Step 8: Wait for Explicit Approval
-- Do not proceed until the user explicitly approves the functional design
-- Approval must be clear and unambiguous
-- If user requests changes, update the design and repeat the approval process
+### Schritt 8: Auf ausdrueckliche Genehmigung warten
+- Nicht fortfahren, bis der Benutzer das funktionale Design ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, das Design aktualisieren und Genehmigungsprozess wiederholen
 
-### Step 9: Record Approval and Update Progress
-- Log approval in audit.md with timestamp
-- Record the user's approval response with timestamp
-- Mark Functional Design stage complete in aidlc-state.md
+### Schritt 9: Genehmigung aufzeichnen und Fortschritt aktualisieren
+- Genehmigung in audit.md mit Zeitstempel protokollieren
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel aufzeichnen
+- Funktionales-Design-Stufe als abgeschlossen in aidlc-state.md markieren

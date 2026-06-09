@@ -1,355 +1,355 @@
-# Build and Test
+# Build und Test
 
-**Purpose**: Build all units and execute comprehensive testing strategy
+**Zweck**: Alle Units bauen und umfassende Teststrategie ausfuehren
 
-## Prerequisites
-- Code Generation must be complete for all units
-- All code artifacts must be generated
-- Project is ready for build and testing
-
----
-
-## Step 1: Analyze Testing Requirements
-
-Analyze the project to determine appropriate testing strategy:
-- **Unit tests**: Already generated per unit during code generation
-- **Integration tests**: Test interactions between units/services
-- **Performance tests**: Load, stress, and scalability testing
-- **End-to-end tests**: Complete user workflows
-- **Contract tests**: API contract validation between services
-- **Security tests**: Vulnerability scanning, penetration testing
+## Voraussetzungen
+- Code-Generierung muss fuer alle Units abgeschlossen sein
+- Alle Code-Artefakte muessen generiert sein
+- Projekt ist bereit fuer Build und Tests
 
 ---
 
-## Step 2: Generate Build Instructions
+## Schritt 1: Testanforderungen analysieren
 
-Create `aidlc-docs/construction/build-and-test/build-instructions.md`:
+Das Projekt analysieren, um die geeignete Teststrategie zu bestimmen:
+- **Unit-Tests**: Bereits pro Unit waehrend der Code-Generierung generiert
+- **Integrationstests**: Interaktionen zwischen Units/Services testen
+- **Performance-Tests**: Last-, Stress- und Skalierbarkeits-Tests
+- **End-to-End-Tests**: Vollstaendige Benutzer-Workflows
+- **Contract-Tests**: API-Vertragsvalidierung zwischen Services
+- **Sicherheitstests**: Schwachstellen-Scanning, Penetrationstests
+
+---
+
+## Schritt 2: Build-Anweisungen generieren
+
+`aidlc-docs/construction/build-and-test/build-instructions.md` erstellen:
 
 ```markdown
-# Build Instructions
+# Build-Anweisungen
 
-## Prerequisites
-- **Build Tool**: [Tool name and version]
-- **Dependencies**: [List all required dependencies]
-- **Environment Variables**: [List required env vars]
-- **System Requirements**: [OS, memory, disk space]
+## Voraussetzungen
+- **Build-Tool**: [Tool-Name und Version]
+- **Abhaengigkeiten**: [Alle erforderlichen Abhaengigkeiten auflisten]
+- **Umgebungsvariablen**: [Erforderliche Umgebungsvariablen auflisten]
+- **Systemanforderungen**: [Betriebssystem, Arbeitsspeicher, Festplattenspeicher]
 
-## Build Steps
+## Build-Schritte
 
-### 1. Install Dependencies
+### 1. Abhaengigkeiten installieren
 \`\`\`bash
-[Command to install dependencies]
-# Example: npm install, mvn dependency:resolve, pip install -r requirements.txt
+[Befehl zur Installation der Abhaengigkeiten]
+# Beispiel: npm install, mvn dependency:resolve, pip install -r requirements.txt
 \`\`\`
 
-### 2. Configure Environment
+### 2. Umgebung konfigurieren
 \`\`\`bash
-[Commands to set up environment]
-# Example: export variables, configure credentials
+[Befehle zur Einrichtung der Umgebung]
+# Beispiel: Variablen exportieren, Anmeldedaten konfigurieren
 \`\`\`
 
-### 3. Build All Units
+### 3. Alle Units bauen
 \`\`\`bash
-[Command to build all units]
-# Example: mvn clean install, npm run build, brazil-build
+[Befehl zum Bauen aller Units]
+# Beispiel: mvn clean install, npm run build, brazil-build
 \`\`\`
 
-### 4. Verify Build Success
-- **Expected Output**: [Describe successful build output]
-- **Build Artifacts**: [List generated artifacts and locations]
-- **Common Warnings**: [Note any acceptable warnings]
+### 4. Build-Erfolg ueberpruefen
+- **Erwartete Ausgabe**: [Erfolgreiche Build-Ausgabe beschreiben]
+- **Build-Artefakte**: [Generierte Artefakte und Speicherorte auflisten]
+- **Haeufige Warnungen**: [Akzeptable Warnungen notieren]
 
-## Troubleshooting
+## Fehlerbehebung
 
-### Build Fails with Dependency Errors
-- **Cause**: [Common causes]
-- **Solution**: [Step-by-step fix]
+### Build schlaegt mit Abhaengigkeitsfehlern fehl
+- **Ursache**: [Haeufige Ursachen]
+- **Loesung**: [Schritt-fuer-Schritt-Behebung]
 
-### Build Fails with Compilation Errors
-- **Cause**: [Common causes]
-- **Solution**: [Step-by-step fix]
+### Build schlaegt mit Kompilierungsfehlern fehl
+- **Ursache**: [Haeufige Ursachen]
+- **Loesung**: [Schritt-fuer-Schritt-Behebung]
 ```
 
 ---
 
-## Step 3: Generate Unit Test Execution Instructions
+## Schritt 3: Unit-Test-Ausfuehrungsanweisungen generieren
 
-Create `aidlc-docs/construction/build-and-test/unit-test-instructions.md`:
+`aidlc-docs/construction/build-and-test/unit-test-instructions.md` erstellen:
 
 ```markdown
-# Unit Test Execution
+# Unit-Test-Ausfuehrung
 
-## Run Unit Tests
+## Unit-Tests ausfuehren
 
-### 1. Execute All Unit Tests
+### 1. Alle Unit-Tests ausfuehren
 \`\`\`bash
-[Command to run all unit tests]
-# Example: mvn test, npm test, pytest tests/unit
+[Befehl zum Ausfuehren aller Unit-Tests]
+# Beispiel: mvn test, npm test, pytest tests/unit
 \`\`\`
 
-### 2. Review Test Results
-- **Expected**: [X] tests pass, 0 failures
-- **Test Coverage**: [Expected coverage percentage]
-- **Test Report Location**: [Path to test reports]
+### 2. Testergebnisse ueberpruefen
+- **Erwartet**: [X] Tests bestehen, 0 Fehler
+- **Testabdeckung**: [Erwarteter Abdeckungsprozentsatz]
+- **Testbericht-Speicherort**: [Pfad zu Testberichten]
 
-### 3. Fix Failing Tests
-If tests fail:
-1. Review test output in [location]
-2. Identify failing test cases
-3. Fix code issues
-4. Rerun tests until all pass
+### 3. Fehlgeschlagene Tests beheben
+Wenn Tests fehlschlagen:
+1. Testausgabe in [Speicherort] ueberpruefen
+2. Fehlgeschlagene Testfaelle identifizieren
+3. Code-Probleme beheben
+4. Tests erneut ausfuehren, bis alle bestehen
 ```
 
 ---
 
-## Step 4: Generate Integration Test Instructions
+## Schritt 4: Integrationstest-Anweisungen generieren
 
-Create `aidlc-docs/construction/build-and-test/integration-test-instructions.md`:
+`aidlc-docs/construction/build-and-test/integration-test-instructions.md` erstellen:
 
 ```markdown
-# Integration Test Instructions
+# Integrationstest-Anweisungen
 
-## Purpose
-Test interactions between units/services to ensure they work together correctly.
+## Zweck
+Interaktionen zwischen Units/Services testen, um sicherzustellen, dass sie korrekt zusammenarbeiten.
 
-## Test Scenarios
+## Testszenarien
 
-### Scenario 1: [Unit A] → [Unit B] Integration
-- **Description**: [What is being tested]
-- **Setup**: [Required test environment setup]
-- **Test Steps**: [Step-by-step test execution]
-- **Expected Results**: [What should happen]
-- **Cleanup**: [How to clean up after test]
+### Szenario 1: [Unit A] → [Unit B] Integration
+- **Beschreibung**: [Was getestet wird]
+- **Setup**: [Erforderliches Testumgebungs-Setup]
+- **Testschritte**: [Schritt-fuer-Schritt-Testausfuehrung]
+- **Erwartete Ergebnisse**: [Was passieren sollte]
+- **Bereinigung**: [Wie nach dem Test bereinigt wird]
 
-### Scenario 2: [Unit B] → [Unit C] Integration
-[Similar structure]
+### Szenario 2: [Unit B] → [Unit C] Integration
+[Aehnliche Struktur]
 
-## Setup Integration Test Environment
+## Integrationstest-Umgebung einrichten
 
-### 1. Start Required Services
+### 1. Erforderliche Services starten
 \`\`\`bash
-[Commands to start services]
-# Example: docker-compose up, start test database
+[Befehle zum Starten der Services]
+# Beispiel: docker-compose up, Testdatenbank starten
 \`\`\`
 
-### 2. Configure Service Endpoints
+### 2. Service-Endpunkte konfigurieren
 \`\`\`bash
-[Commands to configure endpoints]
-# Example: export API_URL=http://localhost:8080
+[Befehle zur Konfiguration der Endpunkte]
+# Beispiel: export API_URL=http://localhost:8080
 \`\`\`
 
-## Run Integration Tests
+## Integrationstests ausfuehren
 
-### 1. Execute Integration Test Suite
+### 1. Integrationstest-Suite ausfuehren
 \`\`\`bash
-[Command to run integration tests]
-# Example: mvn integration-test, npm run test:integration
+[Befehl zum Ausfuehren der Integrationstests]
+# Beispiel: mvn integration-test, npm run test:integration
 \`\`\`
 
-### 2. Verify Service Interactions
-- **Test Scenarios**: [List key integration test scenarios]
-- **Expected Results**: [Describe expected outcomes]
-- **Logs Location**: [Where to check logs]
+### 2. Service-Interaktionen ueberpruefen
+- **Testszenarien**: [Wichtige Integrationstest-Szenarien auflisten]
+- **Erwartete Ergebnisse**: [Erwartete Ergebnisse beschreiben]
+- **Protokoll-Speicherort**: [Wo Protokolle geprueft werden]
 
-### 3. Cleanup
+### 3. Bereinigung
 \`\`\`bash
-[Commands to clean up test environment]
-# Example: docker-compose down, stop test services
+[Befehle zur Bereinigung der Testumgebung]
+# Beispiel: docker-compose down, Test-Services stoppen
 \`\`\`
 ```
 
 ---
 
-## Step 5: Generate Performance Test Instructions (If Applicable)
+## Schritt 5: Performance-Test-Anweisungen generieren (falls zutreffend)
 
-Create `aidlc-docs/construction/build-and-test/performance-test-instructions.md`:
+`aidlc-docs/construction/build-and-test/performance-test-instructions.md` erstellen:
 
 ```markdown
-# Performance Test Instructions
+# Performance-Test-Anweisungen
 
-## Purpose
-Validate system performance under load to ensure it meets requirements.
+## Zweck
+Systemleistung unter Last validieren, um sicherzustellen, dass Anforderungen erfuellt werden.
 
-## Performance Requirements
-- **Response Time**: < [X]ms for [Y]% of requests
-- **Throughput**: [X] requests/second
-- **Concurrent Users**: Support [X] concurrent users
-- **Error Rate**: < [X]%
+## Performance-Anforderungen
+- **Antwortzeit**: < [X]ms fuer [Y]% der Anfragen
+- **Durchsatz**: [X] Anfragen/Sekunde
+- **Gleichzeitige Benutzer**: [X] gleichzeitige Benutzer unterstuetzen
+- **Fehlerrate**: < [X]%
 
-## Setup Performance Test Environment
+## Performance-Test-Umgebung einrichten
 
-### 1. Prepare Test Environment
+### 1. Testumgebung vorbereiten
 \`\`\`bash
-[Commands to set up performance testing]
-# Example: scale services, configure load balancers
+[Befehle zur Einrichtung der Performance-Tests]
+# Beispiel: Services skalieren, Load Balancer konfigurieren
 \`\`\`
 
-### 2. Configure Test Parameters
-- **Test Duration**: [X] minutes
-- **Ramp-up Time**: [X] seconds
-- **Virtual Users**: [X] users
+### 2. Testparameter konfigurieren
+- **Testdauer**: [X] Minuten
+- **Hochlaufzeit**: [X] Sekunden
+- **Virtuelle Benutzer**: [X] Benutzer
 
-## Run Performance Tests
+## Performance-Tests ausfuehren
 
-### 1. Execute Load Tests
+### 1. Lasttests ausfuehren
 \`\`\`bash
-[Command to run load tests]
-# Example: jmeter -n -t test.jmx, k6 run script.js
+[Befehl zum Ausfuehren der Lasttests]
+# Beispiel: jmeter -n -t test.jmx, k6 run script.js
 \`\`\`
 
-### 2. Execute Stress Tests
+### 2. Stresstests ausfuehren
 \`\`\`bash
-[Command to run stress tests]
-# Example: gradually increase load until failure
+[Befehl zum Ausfuehren der Stresstests]
+# Beispiel: Last schrittweise erhoehen bis zum Ausfall
 \`\`\`
 
-### 3. Analyze Performance Results
-- **Response Time**: [Actual vs Expected]
-- **Throughput**: [Actual vs Expected]
-- **Error Rate**: [Actual vs Expected]
-- **Bottlenecks**: [Identified bottlenecks]
-- **Results Location**: [Path to performance reports]
+### 3. Performance-Ergebnisse analysieren
+- **Antwortzeit**: [Ist vs. Soll]
+- **Durchsatz**: [Ist vs. Soll]
+- **Fehlerrate**: [Ist vs. Soll]
+- **Engpaesse**: [Identifizierte Engpaesse]
+- **Ergebnis-Speicherort**: [Pfad zu Performance-Berichten]
 
-## Performance Optimization
+## Performance-Optimierung
 
-If performance doesn't meet requirements:
-1. Identify bottlenecks from test results
-2. Optimize code/queries/configurations
-3. Rerun tests to validate improvements
+Wenn Performance die Anforderungen nicht erfuellt:
+1. Engpaesse aus Testergebnissen identifizieren
+2. Code/Abfragen/Konfigurationen optimieren
+3. Tests erneut ausfuehren, um Verbesserungen zu validieren
 ```
 
 ---
 
-## Step 6: Generate Additional Test Instructions (As Needed)
+## Schritt 6: Zusaetzliche Testanweisungen generieren (nach Bedarf)
 
-Based on project requirements, generate additional test instruction files:
+Basierend auf Projektanforderungen zusaetzliche Testanweisungsdateien generieren:
 
-### Contract Tests (For Microservices)
-Create `aidlc-docs/construction/build-and-test/contract-test-instructions.md`:
-- API contract validation between services
-- Consumer-driven contract testing
-- Schema validation
+### Contract-Tests (fuer Microservices)
+`aidlc-docs/construction/build-and-test/contract-test-instructions.md` erstellen:
+- API-Vertragsvalidierung zwischen Services
+- Consumer-Driven Contract Testing
+- Schema-Validierung
 
-### Security Tests
-Create `aidlc-docs/construction/build-and-test/security-test-instructions.md`:
-- Vulnerability scanning
-- Dependency security checks
-- Authentication/authorization testing
-- Input validation testing
+### Sicherheitstests
+`aidlc-docs/construction/build-and-test/security-test-instructions.md` erstellen:
+- Schwachstellen-Scanning
+- Abhaengigkeits-Sicherheitspruefungen
+- Authentifizierungs-/Autorisierungstests
+- Eingabevalidierungstests
 
-### End-to-End Tests
-Create `aidlc-docs/construction/build-and-test/e2e-test-instructions.md`:
-- Complete user workflow testing
-- Cross-service scenarios
-- UI testing (if applicable)
+### End-to-End-Tests
+`aidlc-docs/construction/build-and-test/e2e-test-instructions.md` erstellen:
+- Vollstaendige Benutzer-Workflow-Tests
+- Service-uebergreifende Szenarien
+- UI-Tests (falls zutreffend)
 
 ---
 
-## Step 7: Generate Test Summary
+## Schritt 7: Testzusammenfassung generieren
 
-Create `aidlc-docs/construction/build-and-test/build-and-test-summary.md`:
+`aidlc-docs/construction/build-and-test/build-and-test-summary.md` erstellen:
 
 ```markdown
-# Build and Test Summary
+# Build- und Testzusammenfassung
 
-## Build Status
-- **Build Tool**: [Tool name]
-- **Build Status**: [Success/Failed]
-- **Build Artifacts**: [List artifacts]
-- **Build Time**: [Duration]
+## Build-Status
+- **Build-Tool**: [Tool-Name]
+- **Build-Status**: [Erfolgreich/Fehlgeschlagen]
+- **Build-Artefakte**: [Artefakte auflisten]
+- **Build-Dauer**: [Dauer]
 
-## Test Execution Summary
+## Testausfuehrungs-Zusammenfassung
 
-### Unit Tests
-- **Total Tests**: [X]
-- **Passed**: [X]
-- **Failed**: [X]
-- **Coverage**: [X]%
-- **Status**: [Pass/Fail]
+### Unit-Tests
+- **Gesamttests**: [X]
+- **Bestanden**: [X]
+- **Fehlgeschlagen**: [X]
+- **Abdeckung**: [X]%
+- **Status**: [Bestanden/Fehlgeschlagen]
 
-### Integration Tests
-- **Test Scenarios**: [X]
-- **Passed**: [X]
-- **Failed**: [X]
-- **Status**: [Pass/Fail]
+### Integrationstests
+- **Testszenarien**: [X]
+- **Bestanden**: [X]
+- **Fehlgeschlagen**: [X]
+- **Status**: [Bestanden/Fehlgeschlagen]
 
-### Performance Tests
-- **Response Time**: [Actual] (Target: [Expected])
-- **Throughput**: [Actual] (Target: [Expected])
-- **Error Rate**: [Actual] (Target: [Expected])
-- **Status**: [Pass/Fail]
+### Performance-Tests
+- **Antwortzeit**: [Ist] (Ziel: [Soll])
+- **Durchsatz**: [Ist] (Ziel: [Soll])
+- **Fehlerrate**: [Ist] (Ziel: [Soll])
+- **Status**: [Bestanden/Fehlgeschlagen]
 
-### Additional Tests
-- **Contract Tests**: [Pass/Fail/N/A]
-- **Security Tests**: [Pass/Fail/N/A]
-- **E2E Tests**: [Pass/Fail/N/A]
+### Zusaetzliche Tests
+- **Contract-Tests**: [Bestanden/Fehlgeschlagen/N/A]
+- **Sicherheitstests**: [Bestanden/Fehlgeschlagen/N/A]
+- **E2E-Tests**: [Bestanden/Fehlgeschlagen/N/A]
 
-## Overall Status
-- **Build**: [Success/Failed]
-- **All Tests**: [Pass/Fail]
-- **Ready for Operations**: [Yes/No]
+## Gesamtstatus
+- **Build**: [Erfolgreich/Fehlgeschlagen]
+- **Alle Tests**: [Bestanden/Fehlgeschlagen]
+- **Bereit fuer Operations**: [Ja/Nein]
 
-## Next Steps
-[If all pass]: Ready to proceed to Operations phase for deployment planning
-[If failures]: Address failing tests and rebuild
+## Naechste Schritte
+[Wenn alle bestehen]: Bereit fuer Operations-Phase zur Deployment-Planung
+[Bei Fehlern]: Fehlgeschlagene Tests beheben und erneut bauen
 ```
 
 ---
 
-## Step 8: Update State Tracking
+## Schritt 8: Status-Tracking aktualisieren
 
-Update `aidlc-docs/aidlc-state.md`:
-- Mark Build and Test stage as complete
-- Update current status
+`aidlc-docs/aidlc-state.md` aktualisieren:
+- Build-und-Test-Stufe als abgeschlossen markieren
+- Aktuellen Status aktualisieren
 
 ---
 
-## Step 9: Present Results to User
+## Schritt 9: Ergebnisse dem Benutzer praesentieren
 
-Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 🔨 Build and Test Complete
+# 🔨 Build und Test abgeschlossen
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of build and test results
-        - Format: "Build and test has completed with the following results:"
-        - List build status and artifacts
-        - List test results by category (unit, integration, performance, etc.)
-        - List generated instruction files
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung der Build- und Testergebnisse in Aufzaehlungspunkten
+        - Format: "Build und Test wurden mit folgenden Ergebnissen abgeschlossen:"
+        - Build-Status und Artefakte auflisten
+        - Testergebnisse nach Kategorie auflisten (Unit, Integration, Performance usw.)
+        - Generierte Anweisungsdateien auflisten
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the build and test summary at: `aidlc-docs/construction/build-and-test/build-and-test-summary.md`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie die Build- und Testzusammenfassung unter: `aidlc-docs/construction/build-and-test/build-and-test-summary.md`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the build and test instructions based on your review
-> ✅ **Approve & Continue** - Approve build and test results and proceed to **Operations**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen an den Build- und Testanweisungen anfordern
+> ✅ **Genehmigen & Fortfahren** - Build- und Testergebnisse genehmigen und zu **Operations** fortfahren
 
 ---
 ```
 
 ---
 
-## Step 10: Log Interaction
+## Schritt 10: Interaktion protokollieren
 
-**MANDATORY**: Log the stage completion in `aidlc-docs/audit.md`:
+**VERPFLICHTEND**: Stufenabschluss in `aidlc-docs/audit.md` protokollieren:
 
 ```markdown
-## Build and Test Stage
-**Timestamp**: [ISO timestamp]
-**Build Status**: [Success/Failed]
-**Test Status**: [Pass/Fail]
-**Files Generated**:
+## Build-und-Test-Stufe
+**Zeitstempel**: [ISO-Zeitstempel]
+**Build-Status**: [Erfolgreich/Fehlgeschlagen]
+**Test-Status**: [Bestanden/Fehlgeschlagen]
+**Generierte Dateien**:
 - build-instructions.md
 - unit-test-instructions.md
 - integration-test-instructions.md

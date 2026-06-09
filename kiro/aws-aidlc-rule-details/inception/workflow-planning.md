@@ -1,206 +1,206 @@
-# Workflow Planning
+# Workflow-Planung
 
-**Purpose**: Determine which phases to execute and create comprehensive execution plan
+**Zweck**: Bestimmen, welche Phasen ausgefuehrt werden, und umfassenden Ausfuehrungsplan erstellen
 
-**Always Execute**: This phase always runs after understanding requirements and scope
+**Immer ausfuehren**: Diese Phase laeuft immer nach dem Verstaendnis von Anforderungen und Umfang
 
-## Step 1: Load All Prior Context
+## Schritt 1: Gesamten vorherigen Kontext laden
 
-### 1.1 Load Reverse Engineering Artifacts (if brownfield)
+### 1.1 Reverse-Engineering-Artefakte laden (falls Brownfield)
 - architecture.md
 - component-inventory.md
 - technology-stack.md
 - dependencies.md
 
-### 1.2 Load Requirements Analysis
-- requirements.md (includes intent analysis)
-- requirement-verification-questions.md (with answers)
+### 1.2 Anforderungsanalyse laden
+- requirements.md (einschliesslich Absichtsanalyse)
+- requirement-verification-questions.md (mit Antworten)
 
-### 1.3 Load User Stories (if executed)
+### 1.3 User Stories laden (falls ausgefuehrt)
 - stories.md
 - personas.md
 
-## Step 2: Detailed Scope and Impact Analysis
+## Schritt 2: Detaillierte Umfangs- und Auswirkungsanalyse
 
-**Now that we have complete context (requirements + stories), perform detailed analysis:**
+**Jetzt, da wir vollstaendigen Kontext haben (Anforderungen + Stories), detaillierte Analyse durchfuehren:**
 
-### 2.1 Transformation Scope Detection (Brownfield Only)
+### 2.1 Transformationsumfang-Erkennung (nur Brownfield)
 
-**IF brownfield project**, analyze transformation scope:
+**WENN Brownfield-Projekt**, Transformationsumfang analysieren:
 
-#### Architectural Transformation
-- **Single component change** vs **architectural transformation**
-- **Infrastructure changes** vs **application changes**
-- **Deployment model changes** (Lambda→Container, EC2→Serverless, etc.)
+#### Architektonische Transformation
+- **Einzelkomponentenaenderung** vs. **architektonische Transformation**
+- **Infrastrukturaenderungen** vs. **Anwendungsaenderungen**
+- **Deployment-Modellaenderungen** (Lambda->Container, EC2->Serverless usw.)
 
-#### Related Component Identification
-For transformations, identify:
-- **Infrastructure code** that needs updates
-- **CDK stacks** requiring changes
-- **API Gateway** configurations
-- **Load balancer** requirements
-- **Networking** changes needed
-- **Monitoring/logging** adaptations
+#### Verwandte Komponentenidentifikation
+Fuer Transformationen identifizieren:
+- **Infrastrukturcode**, der Aktualisierungen benoetigt
+- **CDK-Stacks**, die Aenderungen erfordern
+- **API-Gateway**-Konfigurationen
+- **Load-Balancer**-Anforderungen
+- **Netzwerk**-Aenderungen
+- **Monitoring/Logging**-Anpassungen
 
-#### Cross-Package Impact
-- **CDK infrastructure** packages requiring updates
-- **Shared models** needing version updates
-- **Client libraries** requiring endpoint changes
-- **Test packages** needing new test scenarios
+#### Paketuebergreifende Auswirkung
+- **CDK-Infrastruktur**-Pakete, die Aktualisierungen erfordern
+- **Geteilte Modelle**, die Versionsaktualisierungen benoetigen
+- **Client-Bibliotheken**, die Endpunktaenderungen erfordern
+- **Testpakete**, die neue Testszenarien benoetigen
 
-### 2.2 Change Impact Assessment
+### 2.2 Aenderungsauswirkungsbewertung
 
-#### Impact Areas
-1. **User-facing changes**: Does this affect user experience?
-2. **Structural changes**: Does this change system architecture?
-3. **Data model changes**: Does this affect database schemas or data structures?
-4. **API changes**: Does this affect interfaces or contracts?
-5. **NFR impact**: Does this affect performance, security, or scalability?
+#### Auswirkungsbereiche
+1. **Benutzer-sichtbare Aenderungen**: Betrifft dies die Benutzererfahrung?
+2. **Strukturelle Aenderungen**: Aendert dies die Systemarchitektur?
+3. **Datenmodelaenderungen**: Betrifft dies Datenbankschemata oder Datenstrukturen?
+4. **API-Aenderungen**: Betrifft dies Schnittstellen oder Vertraege?
+5. **NFR-Auswirkung**: Betrifft dies Performance, Sicherheit oder Skalierbarkeit?
 
-#### Application Layer Impact (if applicable)
-- **Code changes**: New entry points, adapters, configurations
-- **Dependencies**: New libraries, framework changes
-- **Configuration**: Environment variables, config files
-- **Testing**: Unit tests, integration tests
+#### Anwendungsschicht-Auswirkung (falls zutreffend)
+- **Codeaenderungen**: Neue Einstiegspunkte, Adapter, Konfigurationen
+- **Abhaengigkeiten**: Neue Bibliotheken, Framework-Aenderungen
+- **Konfiguration**: Umgebungsvariablen, Konfigurationsdateien
+- **Tests**: Unit-Tests, Integrationstests
 
-#### Infrastructure Layer Impact (if applicable)
-- **Deployment model**: Lambda→ECS, EC2→Fargate, etc.
-- **Networking**: VPC, security groups, load balancers
-- **Storage**: Persistent volumes, shared storage
-- **Scaling**: Auto-scaling policies, capacity planning
+#### Infrastrukturschicht-Auswirkung (falls zutreffend)
+- **Deployment-Modell**: Lambda->ECS, EC2->Fargate usw.
+- **Netzwerk**: VPC, Security Groups, Load Balancer
+- **Speicher**: Persistente Volumes, geteilter Speicher
+- **Skalierung**: Auto-Scaling-Richtlinien, Kapazitaetsplanung
 
-#### Operations Layer Impact (if applicable)
-- **Monitoring**: CloudWatch, custom metrics, dashboards
-- **Logging**: Log aggregation, structured logging
-- **Alerting**: Alarm configurations, notification channels
-- **Deployment**: CI/CD pipeline changes, rollback strategies
+#### Betriebsschicht-Auswirkung (falls zutreffend)
+- **Monitoring**: CloudWatch, benutzerdefinierte Metriken, Dashboards
+- **Logging**: Log-Aggregation, strukturierte Protokollierung
+- **Alarmierung**: Alarm-Konfigurationen, Benachrichtigungskanaele
+- **Deployment**: CI/CD-Pipeline-Aenderungen, Rollback-Strategien
 
-### 2.3 Component Relationship Mapping (Brownfield Only)
+### 2.3 Komponentenbeziehungs-Mapping (nur Brownfield)
 
-**IF brownfield project**, create component dependency graph:
+**WENN Brownfield-Projekt**, Komponentenabhaengigkeitsgraph erstellen:
 
 ```markdown
-## Component Relationships
-- **Primary Component**: [Package being changed]
-- **Infrastructure Components**: [CDK/Terraform packages]
-- **Shared Components**: [Models, utilities, clients]
-- **Dependent Components**: [Services that call this component]
-- **Supporting Components**: [Monitoring, logging, deployment]
+## Komponentenbeziehungen
+- **Primaere Komponente**: [Paket, das geaendert wird]
+- **Infrastrukturkomponenten**: [CDK/Terraform-Pakete]
+- **Geteilte Komponenten**: [Modelle, Utilities, Clients]
+- **Abhaengige Komponenten**: [Services, die diese Komponente aufrufen]
+- **Unterstuetzende Komponenten**: [Monitoring, Logging, Deployment]
 ```
 
-For each related component:
-- **Change Type**: Major, Minor, Configuration-only
-- **Change Reason**: Direct dependency, deployment model, networking
-- **Change Priority**: Critical, Important, Optional
+Fuer jede verwandte Komponente:
+- **Aenderungstyp**: Major, Minor, Nur-Konfiguration
+- **Aenderungsgrund**: Direkte Abhaengigkeit, Deployment-Modell, Netzwerk
+- **Aenderungsprioritaet**: Kritisch, Wichtig, Optional
 
-### 2.4 Risk Assessment
+### 2.4 Risikobewertung
 
-Evaluate risk level:
-1. **Low**: Isolated change, easy rollback, well-understood
-2. **Medium**: Multiple components, moderate rollback, some unknowns
-3. **High**: System-wide impact, complex rollback, significant unknowns
-4. **Critical**: Production-critical, difficult rollback, high uncertainty
+Risikoniveau evaluieren:
+1. **Niedrig**: Isolierte Aenderung, einfacher Rollback, gut verstanden
+2. **Mittel**: Mehrere Komponenten, moderater Rollback, einige Unbekannte
+3. **Hoch**: Systemweite Auswirkung, komplexer Rollback, erhebliche Unbekannte
+4. **Kritisch**: Produktionskritisch, schwieriger Rollback, hohe Unsicherheit
 
-## Step 3: Phase Determination
+## Schritt 3: Phasenbestimmung
 
-### 3.1 User Stories - Already Executed or Skip?
-**Already executed**: Move to next determination
-**Not executed - Execute IF**:
-- Multiple user personas
-- User experience impact
-- Acceptance criteria needed
-- Team collaboration required
+### 3.1 User Stories - Bereits ausgefuehrt oder ueberspringen?
+**Bereits ausgefuehrt**: Zur naechsten Bestimmung weitergehen
+**Nicht ausgefuehrt - Ausfuehren WENN**:
+- Mehrere Benutzer-Personas
+- Benutzererfahrungsauswirkung
+- Akzeptanzkriterien benoetigt
+- Team-Zusammenarbeit erforderlich
 
-**Skip IF**:
-- Internal refactoring
-- Bug fix with clear reproduction
-- Technical debt reduction
-- Infrastructure changes
+**Ueberspringen WENN**:
+- Internes Refactoring
+- Bugfix mit klarer Reproduktion
+- Technische Schuldenreduktion
+- Infrastrukturaenderungen
 
-### 3.2 Application Design - Execute IF:
-- New components or services needed
-- Component methods and business rules need definition
-- Service layer design required
-- Component dependencies need clarification
+### 3.2 Anwendungsdesign - Ausfuehren WENN:
+- Neue Komponenten oder Services benoetigt
+- Komponentenmethoden und Geschaeftsregeln muessen definiert werden
+- Service-Layer-Design erforderlich
+- Komponentenabhaengigkeiten muessen geklaert werden
 
-**Skip IF**:
-- Changes within existing component boundaries
-- No new components or methods
-- Pure implementation changes
+**Ueberspringen WENN**:
+- Aenderungen innerhalb bestehender Komponentengrenzen
+- Keine neuen Komponenten oder Methoden
+- Reine Implementierungsaenderungen
 
-### 3.3 Units Generation - Execute IF:
-- New data models or schemas
-- API changes or new endpoints
-- Complex algorithms or business logic
-- State management changes
-- Multiple packages require changes
-- Infrastructure-as-code updates needed
+### 3.3 Units-Generierung - Ausfuehren WENN:
+- Neue Datenmodelle oder Schemata
+- API-Aenderungen oder neue Endpunkte
+- Komplexe Algorithmen oder Geschaeftslogik
+- Zustandsverwaltungsaenderungen
+- Mehrere Pakete erfordern Aenderungen
+- Infrastructure-as-Code-Aktualisierungen benoetigt
 
-**Skip IF**:
-- Simple logic changes
-- UI-only changes
-- Configuration updates
-- Straightforward implementations
+**Ueberspringen WENN**:
+- Einfache Logik-Aenderungen
+- Nur UI-Aenderungen
+- Konfigurationsaktualisierungen
+- Unkomplizierte Implementierungen
 
-### 3.4 NFR Implementation - Execute IF:
-- Performance requirements
-- Security considerations
-- Scalability concerns
-- Monitoring/observability needed
+### 3.4 NFR-Implementierung - Ausfuehren WENN:
+- Performance-Anforderungen
+- Sicherheitsueberlegungen
+- Skalierbarkeitsbedenken
+- Monitoring/Observability benoetigt
 
-**Skip IF**:
-- Existing NFR setup sufficient
-- No new NFR requirements
-- Simple changes with no NFR impact
+**Ueberspringen WENN**:
+- Bestehendes NFR-Setup ausreichend
+- Keine neuen NFR-Anforderungen
+- Einfache Aenderungen ohne NFR-Auswirkung
 
-## Step 4: Note Adaptive Detail
+## Schritt 4: Adaptive Tiefe vermerken
 
-**See [depth-levels.md](../common/depth-levels.md) for adaptive depth explanation**
+**Siehe [depth-levels.md](../common/depth-levels.md) fuer Erklaerung der adaptiven Tiefe**
 
-For each stage that will execute:
-- All defined artifacts will be created
-- Detail level within artifacts adapts to problem complexity
-- Model determines appropriate detail based on problem characteristics
+Fuer jede Stufe, die ausgefuehrt wird:
+- Alle definierten Artefakte werden erstellt
+- Detaillierungsgrad innerhalb der Artefakte passt sich der Problemkomplexitaet an
+- Modell bestimmt angemessenen Detail basierend auf Problemeigenschaften
 
-## Step 5: Multi-Module Coordination Analysis (Brownfield Only)
+## Schritt 5: Multi-Modul-Koordinationsanalyse (nur Brownfield)
 
-**IF brownfield with multiple modules/packages**, analyze dependencies and determine optimal update strategy:
+**WENN Brownfield mit mehreren Modulen/Paketen**, Abhaengigkeiten analysieren und optimale Aktualisierungsstrategie bestimmen:
 
-### 5.1 Analyze Module Dependencies
-- Examine build system dependencies and dependency manifests
-- Identify build-time vs runtime dependencies
-- Map API contracts and shared interfaces between modules
+### 5.1 Modulabhaengigkeiten analysieren
+- Build-System-Abhaengigkeiten und Abhaengigkeitsmanifeste untersuchen
+- Build-Time- vs. Runtime-Abhaengigkeiten identifizieren
+- API-Vertraege und geteilte Schnittstellen zwischen Modulen abbilden
 
-### 5.2 Determine Update Strategy
-Based on dependency analysis, decide:
-- **Update sequence**: Which modules must be updated first due to dependencies
-- **Parallelization opportunities**: Which modules can be updated simultaneously
-- **Coordination requirements**: Version compatibility, API contracts, deployment order
-- **Testing strategy**: Per-module vs integrated testing approach
-- **Rollback strategy**: Recovery plan if mid-sequence failures occur
+### 5.2 Aktualisierungsstrategie bestimmen
+Basierend auf Abhaengigkeitsanalyse entscheiden:
+- **Aktualisierungssequenz**: Welche Module muessen aufgrund von Abhaengigkeiten zuerst aktualisiert werden
+- **Parallelisierungsmoeglichkeiten**: Welche Module koennen gleichzeitig aktualisiert werden
+- **Koordinationsanforderungen**: Versionskompatibilitaet, API-Vertraege, Deployment-Reihenfolge
+- **Teststrategie**: Pro-Modul vs. integrierter Testansatz
+- **Rollback-Strategie**: Wiederherstellungsplan bei Fehlern waehrend der Sequenz
 
-### 5.3 Document Coordination Plan
+### 5.3 Koordinationsplan dokumentieren
 ```markdown
-## Module Update Strategy
-- **Update Approach**: [Sequential/Parallel/Hybrid]
-- **Critical Path**: [Modules that block other updates]
-- **Coordination Points**: [Shared APIs, infrastructure, data contracts]
-- **Testing Checkpoints**: [When to validate integration]
+## Modul-Aktualisierungsstrategie
+- **Aktualisierungsansatz**: [Sequentiell/Parallel/Hybrid]
+- **Kritischer Pfad**: [Module, die andere Aktualisierungen blockieren]
+- **Koordinationspunkte**: [Geteilte APIs, Infrastruktur, Datenvertraege]
+- **Test-Checkpoints**: [Wann Integration validieren]
 ```
 
-Identify for each affected module:
-- **Update priority**: Must-update-first vs can-update-later
-- **Dependency constraints**: What it depends on, what depends on it
-- **Change scope**: Major (breaking), Minor (compatible), Patch (fixes)
+Fuer jedes betroffene Modul identifizieren:
+- **Aktualisierungsprioritaet**: Muss-zuerst-aktualisiert-werden vs. kann-spaeter-aktualisiert-werden
+- **Abhaengigkeitseinschraenkungen**: Wovon es abhaengt, was davon abhaengt
+- **Aenderungsumfang**: Major (brechend), Minor (kompatibel), Patch (Fixes)
 
-## Step 6: Generate Workflow Visualization
+## Schritt 6: Workflow-Visualisierung generieren
 
-Create Mermaid flowchart showing:
-- All phases in sequence
-- EXECUTE or SKIP decision for each conditional phase
-- Proper styling for each phase state
+Mermaid-Flowchart erstellen, das zeigt:
+- Alle Phasen in Sequenz
+- AUSFUEHREN oder UEBERSPRINGEN-Entscheidung fuer jede bedingte Phase
+- Korrekte Formatierung fuer jeden Phasenstatus
 
-**Styling rules** (add after flowchart):
+**Formatierungsregeln** (nach dem Flowchart hinzufuegen):
 ```
 style WD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
 style CG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
@@ -212,258 +212,99 @@ style End fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000
 linkStyle default stroke:#333,stroke-width:2px
 ```
 
-**Style Guidelines**:
-- Completed/Always execute: `fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff` (Material Green with white text)
-- Conditional EXECUTE: `fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000` (Material Orange with black text)
-- Conditional SKIP: `fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000` (Material Gray with black text)
-- Start/End: `fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000` (Material Purple with black text)
-- Phase containers: Use lighter Material colors (INCEPTION: #BBDEFB, CONSTRUCTION: #C8E6C9, OPERATIONS: #FFF59D)
+**Stil-Richtlinien**:
+- Abgeschlossen/Immer ausfuehren: `fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff` (Material Green mit weissem Text)
+- Bedingt AUSFUEHREN: `fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000` (Material Orange mit schwarzem Text)
+- Bedingt UEBERSPRINGEN: `fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000` (Material Gray mit schwarzem Text)
+- Start/Ende: `fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000` (Material Purple mit schwarzem Text)
+- Phasencontainer: Hellere Material-Farben verwenden (INCEPTION: #BBDEFB, CONSTRUCTION: #C8E6C9, OPERATIONS: #FFF59D)
 
-## Step 7: Create Execution Plan Document
+## Schritt 7: Ausfuehrungsplan-Dokument erstellen
 
-Create `aidlc-docs/inception/plans/execution-plan.md`:
+`aidlc-docs/inception/plans/execution-plan.md` erstellen mit detaillierter Analysezusammenfassung, Workflow-Visualisierung (Mermaid-Diagramm), auszufuehrenden Phasen mit Begruendungen und Erfolgskriterien.
 
-```markdown
-# Execution Plan
+## Schritt 8: Status-Tracking initialisieren
 
-## Detailed Analysis Summary
+`aidlc-docs/aidlc-state.md` mit Projektinformationen, Ausfuehrungsplan-Zusammenfassung und Stufenfortschritt aktualisieren.
 
-### Transformation Scope (Brownfield Only)
-- **Transformation Type**: [Single component/Architectural/Infrastructure]
-- **Primary Changes**: [Description]
-- **Related Components**: [List]
-
-### Change Impact Assessment
-- **User-facing changes**: [Yes/No - Description]
-- **Structural changes**: [Yes/No - Description]
-- **Data model changes**: [Yes/No - Description]
-- **API changes**: [Yes/No - Description]
-- **NFR impact**: [Yes/No - Description]
-
-### Component Relationships (Brownfield Only)
-[Component dependency graph]
-
-### Risk Assessment
-- **Risk Level**: [Low/Medium/High/Critical]
-- **Rollback Complexity**: [Easy/Moderate/Difficult]
-- **Testing Complexity**: [Simple/Moderate/Complex]
-
-## Workflow Visualization
-
-```mermaid
-flowchart TD
-    Start(["User Request"])
-    
-    subgraph INCEPTION["🔵 INCEPTION PHASE"]
-        WD["Workspace Detection<br/><b>STATUS</b>"]
-        RE["Reverse Engineering<br/><b>STATUS</b>"]
-        RA["Requirements Analysis<br/><b>STATUS</b>"]
-        US["User Stories<br/><b>STATUS</b>"]
-        WP["Workflow Planning<br/><b>STATUS</b>"]
-        AD["Application Design<br/><b>STATUS</b>"]
-        UG["Units Generation<br/>(Planning + Generation)<br/><b>STATUS</b>"]
-    end
-    
-    subgraph CONSTRUCTION["🟢 CONSTRUCTION PHASE"]
-        FD["Functional Design<br/><b>STATUS</b>"]
-        NFRA["NFR Requirements<br/><b>STATUS</b>"]
-        NFRD["NFR Design<br/><b>STATUS</b>"]
-        ID["Infrastructure Design<br/><b>STATUS</b>"]
-        CG["Code Generation<br/>(Planning + Generation)<br/><b>EXECUTE</b>"]
-        BT["Build and Test<br/><b>EXECUTE</b>"]
-    end
-    
-    subgraph OPERATIONS["🟡 OPERATIONS PHASE"]
-        OPS["Operations<br/><b>PLACEHOLDER</b>"]
-    end
-    
-    Start --> WD
-    WD --> RA
-    RA --> WP
-    WP --> CG
-    CG --> BT
-    BT --> End(["Complete"])
-    
-    %% Replace STATUS with COMPLETED, SKIP, EXECUTE as appropriate
-    %% Apply styling based on status
-```
-
-**Note**: Replace STATUS placeholders with actual phase status (COMPLETED/SKIP/EXECUTE) and apply appropriate styling
-
-## Phases to Execute
-
-### 🔵 INCEPTION PHASE
-- [x] Workspace Detection (COMPLETED)
-- [x] Reverse Engineering (COMPLETED/SKIPPED)
-- [x] Requirements Analysis (COMPLETED)
-- [x] User Stories (COMPLETED/SKIPPED)
-- [x] Execution Plan (IN PROGRESS)
-- [ ] Application Design - [EXECUTE/SKIP]
-  - **Rationale**: [Why executing or skipping]
-- [ ] Units Generation - [EXECUTE/SKIP]
-  - **Rationale**: [Why executing or skipping]
-
-### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design - [EXECUTE/SKIP]
-  - **Rationale**: [Why executing or skipping]
-- [ ] NFR Requirements - [EXECUTE/SKIP]
-  - **Rationale**: [Why executing or skipping]
-- [ ] NFR Design - [EXECUTE/SKIP]
-  - **Rationale**: [Why executing or skipping]
-- [ ] Infrastructure Design - [EXECUTE/SKIP]
-  - **Rationale**: [Why executing or skipping]
-- [ ] Code Generation - EXECUTE (ALWAYS)
-  - **Rationale**: Implementation planning and code generation needed
-- [ ] Build and Test - EXECUTE (ALWAYS)
-  - **Rationale**: Build, test, and verification needed
-
-### 🟡 OPERATIONS PHASE
-- [ ] Operations - PLACEHOLDER
-  - **Rationale**: Future deployment and monitoring workflows
-
-## Package Change Sequence (Brownfield Only)
-[If applicable, list package update sequence with dependencies]
-
-## Estimated Timeline
-- **Total Phases**: [Number]
-- **Estimated Duration**: [Time estimate]
-
-## Success Criteria
-- **Primary Goal**: [Main objective]
-- **Key Deliverables**: [List]
-- **Quality Gates**: [List]
-
-[IF brownfield]
-- **Integration Testing**: All components working together
-- **Operational Readiness**: Monitoring, logging, alerting working
-```
-
-## Step 8: Initialize State Tracking
-
-Update `aidlc-docs/aidlc-state.md`:
+## Schritt 9: Plan dem Benutzer praesentieren
 
 ```markdown
-# AI-DLC State Tracking
+# 📋 Workflow-Planung abgeschlossen
 
-## Project Information
-- **Project Type**: [Greenfield/Brownfield]
-- **Start Date**: [ISO timestamp]
-- **Current Stage**: INCEPTION - Workflow Planning
+Ich habe einen umfassenden Ausfuehrungsplan erstellt basierend auf:
+- Ihre Anfrage: [Zusammenfassung]
+- Bestehendes System: [Zusammenfassung falls Brownfield]
+- Anforderungen: [Zusammenfassung falls ausgefuehrt]
+- User Stories: [Zusammenfassung falls ausgefuehrt]
 
-## Execution Plan Summary
-- **Total Stages**: [Number]
-- **Stages to Execute**: [List]
-- **Stages to Skip**: [List with reasons]
+**Detaillierte Analyse**:
+- Risikoniveau: [Stufe]
+- Auswirkung: [Zusammenfassung der wichtigsten Auswirkungen]
+- Betroffene Komponenten: [Liste]
 
-## Stage Progress
+**Empfohlener Ausfuehrungsplan**:
 
-### 🔵 INCEPTION PHASE
-- [x] Workspace Detection
-- [x] Reverse Engineering (if applicable)
-- [x] Requirements Analysis
-- [x] User Stories (if applicable)
-- [x] Workflow Planning
-- [ ] Application Design - [EXECUTE/SKIP]
-- [ ] Units Generation - [EXECUTE/SKIP]
+Ich empfehle die Ausfuehrung von [X] Stufen:
 
-### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design - [EXECUTE/SKIP]
-- [ ] NFR Requirements - [EXECUTE/SKIP]
-- [ ] NFR Design - [EXECUTE/SKIP]
-- [ ] Infrastructure Design - [EXECUTE/SKIP]
-- [ ] Code Generation - EXECUTE
-- [ ] Build and Test - EXECUTE
-
-### 🟡 OPERATIONS PHASE
-- [ ] Operations - PLACEHOLDER
-
-## Current Status
-- **Lifecycle Phase**: INCEPTION
-- **Current Stage**: Workflow Planning Complete
-- **Next Stage**: [Next stage to execute]
-- **Status**: Ready to proceed
-```
-
-## Step 9: Present Plan to User
-
-```markdown
-# 📋 Workflow Planning Complete
-
-I've created a comprehensive execution plan based on:
-- Your request: [Summary]
-- Existing system: [Summary if brownfield]
-- Requirements: [Summary if executed]
-- User stories: [Summary if executed]
-
-**Detailed Analysis**:
-- Risk level: [Level]
-- Impact: [Summary of key impacts]
-- Components affected: [List]
-
-**Recommended Execution Plan**:
-
-I recommend executing [X] stages:
-
-🔵 **INCEPTION PHASE:**
-1. [Stage name] - *Rationale:* [Why executing]
-2. [Stage name] - *Rationale:* [Why executing]
+🔵 **INCEPTION-PHASE:**
+1. [Stufenname] - *Begruendung:* [Warum ausfuehren]
+2. [Stufenname] - *Begruendung:* [Warum ausfuehren]
 ...
 
-🟢 **CONSTRUCTION PHASE:**
-3. [Stage name] - *Rationale:* [Why executing]
-4. [Stage name] - *Rationale:* [Why executing]
+🟢 **CONSTRUCTION-PHASE:**
+3. [Stufenname] - *Begruendung:* [Warum ausfuehren]
+4. [Stufenname] - *Begruendung:* [Warum ausfuehren]
 ...
 
-I recommend skipping [Y] stages:
+Ich empfehle das Ueberspringen von [Y] Stufen:
 
-🔵 **INCEPTION PHASE:**
-1. [Stage name] - *Rationale:* [Why skipping]
-2. [Stage name] - *Rationale:* [Why skipping]
+🔵 **INCEPTION-PHASE:**
+1. [Stufenname] - *Begruendung:* [Warum ueberspringen]
 ...
 
-🟢 **CONSTRUCTION PHASE:**
-3. [Stage name] - *Rationale:* [Why skipping]
-4. [Stage name] - *Rationale:* [Why skipping]
+🟢 **CONSTRUCTION-PHASE:**
+3. [Stufenname] - *Begruendung:* [Warum ueberspringen]
 ...
 
-[IF brownfield with multiple packages]
-**Recommended Package Update Sequence**:
-1. [Package] - [Reason]
-2. [Package] - [Reason]
+[WENN Brownfield mit mehreren Paketen]
+**Empfohlene Paket-Aktualisierungssequenz**:
+1. [Paket] - [Grund]
+2. [Paket] - [Grund]
 ...
 
-**Estimated Timeline**: [Duration]
+**Geschaetzte Zeitlinie**: [Dauer]
 
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the execution plan at: `aidlc-docs/inception/plans/execution-plan.md`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie den Ausfuehrungsplan unter: `aidlc-docs/inception/plans/execution-plan.md`
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the execution plan if required
-> [IF any stages are skipped:]
-> 📝 **Add Skipped Stages** - Choose to include stages currently marked as SKIP
-> ✅ **Approve & Continue** - Approve plan and proceed to **[Next Stage Name]**
+> 🔧 **Aenderungen anfordern** - Bei Bedarf Aenderungen am Ausfuehrungsplan anfordern
+> [WENN Stufen uebersprungen werden:]
+> 📝 **Uebersprungene Stufen hinzufuegen** - Derzeit als UEBERSPRINGEN markierte Stufen einschliessen
+> ✅ **Genehmigen & Fortfahren** - Plan genehmigen und zu **[Naechster Stufenname]** fortfahren
 ```
 
-## Step 10: Handle User Response
+## Schritt 10: Benutzerantwort behandeln
 
-- **If approved**: Proceed to next stage in execution plan
-- **If changes requested**: Update execution plan and re-confirm
-- **If user wants to force include/exclude stages**: Update plan accordingly
+- **Wenn genehmigt**: Zur naechsten Stufe im Ausfuehrungsplan fortfahren
+- **Wenn Aenderungen angefordert**: Ausfuehrungsplan aktualisieren und erneut bestaetigen
+- **Wenn Benutzer Stufen erzwingen/ausschliessen moechte**: Plan entsprechend aktualisieren
 
-## Step 11: Log Interaction
+## Schritt 11: Interaktion protokollieren
 
-Log in `aidlc-docs/audit.md`:
+In `aidlc-docs/audit.md` protokollieren:
 
 ```markdown
-## Workflow Planning - Approval
-**Timestamp**: [ISO timestamp]
-**AI Prompt**: "Ready to proceed with this plan?"
-**User Response**: "[User's COMPLETE RAW response]"
-**Status**: [Approved/Changes Requested]
-**Context**: Workflow plan created with [X] stages to execute
+## Workflow-Planung - Genehmigung
+**Zeitstempel**: [ISO-Zeitstempel]
+**KI-Aufforderung**: "Bereit, mit diesem Plan fortzufahren?"
+**Benutzerantwort**: "[VOLLSTAENDIGE ROHE Benutzerantwort]"
+**Status**: [Genehmigt/Aenderungen angefordert]
+**Kontext**: Workflow-Plan erstellt mit [X] auszufuehrenden Stufen
 
 ---
 ```

@@ -1,21 +1,21 @@
-# ASCII Diagram Standards
+# ASCII-Diagramm-Standards
 
-## MANDATORY: Use Basic ASCII Only
+## VERPFLICHTEND: Nur grundlegendes ASCII verwenden
 
-**CRITICAL**: ALWAYS use basic ASCII characters for diagrams (maximum compatibility).
+**KRITISCH**: Verwenden Sie IMMER grundlegende ASCII-Zeichen fuer Diagramme (maximale Kompatibilitaet).
 
-### ✅ ALLOWED: `+` `-` `|` `^` `v` `<` `>` and alphanumeric text
+### ✅ ERLAUBT: `+` `-` `|` `^` `v` `<` `>` und alphanumerischer Text
 
-### ❌ FORBIDDEN: Unicode box-drawing characters
-- NO: `┌` `─` `│` `└` `┐` `┘` `├` `┤` `┬` `┴` `┼` `▼` `▲` `►` `◄`
-- Reason: Inconsistent rendering across fonts/platforms
+### ❌ VERBOTEN: Unicode-Rahmenzeichen
+- NEIN: `┌` `─` `│` `└` `┐` `┘` `├` `┤` `┬` `┴` `┼` `▼` `▲` `►` `◄`
+- Grund: Inkonsistente Darstellung ueber verschiedene Schriftarten/Plattformen
 
-## Standard ASCII Diagram Patterns
+## Standard-ASCII-Diagrammmuster
 
-### CRITICAL: Character Width Rule
-**Every line in a box MUST have EXACTLY the same character count (including spaces)**
+### KRITISCH: Zeichenbreite-Regel
+**Jede Zeile in einem Kasten MUSS EXAKT die gleiche Zeichenanzahl haben (einschliesslich Leerzeichen)**
 
-✅ CORRECT (all lines = 67 chars):
+✅ KORREKT (alle Zeilen = 67 Zeichen):
 ```
 +---------------------------------------------------------------+
 |                      Component Name                           |
@@ -23,7 +23,7 @@
 +---------------------------------------------------------------+
 ```
 
-❌ WRONG (inconsistent widths):
+❌ FALSCH (inkonsistente Breiten):
 ```
 +---------------------------------------------------------------+
 |                      Component Name                           |
@@ -31,7 +31,7 @@
 +---------------------------------------------------------------+
 ```
 
-### Box Pattern
+### Kasten-Muster
 ```
 +-----------------------------------------------------+
 |                                                     |
@@ -43,7 +43,7 @@
 +-----------------------------------------------------+
 ```
 
-### Nested Boxes
+### Verschachtelte Kaesten
 ```
 +-------------------------------------------------------+
 |              Web Server (PHP Runtime)                 |
@@ -58,7 +58,7 @@
 +-------------------------------------------------------+
 ```
 
-### Arrows and Connections
+### Pfeile und Verbindungen
 ```
 +----------+
 |  Source  |
@@ -71,14 +71,14 @@
 +----------+
 ```
 
-### Horizontal Flow
+### Horizontaler Fluss
 ```
 +-------+     +-------+     +-------+
 | Step1 | --> | Step2 | --> | Step3 |
 +-------+     +-------+     +-------+
 ```
 
-### Vertical Flow with Labels
+### Vertikaler Fluss mit Beschriftungen
 ```
 User Action Flow:
     |
@@ -100,17 +100,16 @@ User Action Flow:
 +----------+
 ```
 
-## Validation
+## Validierung
 
-Before creating diagrams:
-- [ ] Basic ASCII only: `+` `-` `|` `^` `v` `<` `>`
-- [ ] No Unicode box-drawing
-- [ ] Spaces (not tabs) for alignment
-- [ ] Corners use `+`
-- [ ] **ALL box lines same character width** (count characters including spaces)
-- [ ] Test: Verify corners align vertically in monospace font
+Vor der Erstellung von Diagrammen:
+- [ ] Nur grundlegendes ASCII: `+` `-` `|` `^` `v` `<` `>`
+- [ ] Kein Unicode-Rahmenzeichnen
+- [ ] Leerzeichen (keine Tabulatoren) fuer Ausrichtung
+- [ ] Ecken verwenden `+`
+- [ ] **ALLE Kastenzeilen gleiche Zeichenbreite** (Zeichen einschliesslich Leerzeichen zaehlen)
+- [ ] Test: Ueberpruefen, dass Ecken vertikal in Monospace-Schrift ausgerichtet sind
 
 ## Alternative
 
-For complex diagrams, use Mermaid (see `content-validation.md`)
-
+Fuer komplexe Diagramme verwenden Sie Mermaid (siehe `content-validation.md`)

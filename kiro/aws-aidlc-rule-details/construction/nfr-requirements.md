@@ -1,99 +1,99 @@
-# NFR Requirements
+# NFR-Anforderungen
 
-## Prerequisites
-- Functional Design must be complete for the unit
-- Unit functional design artifacts must be available
-- Execution plan must indicate NFR Requirements stage should execute
+## Voraussetzungen
+- Funktionales Design muss fuer die Unit abgeschlossen sein
+- Funktionale Design-Artefakte der Unit muessen verfuegbar sein
+- Ausfuehrungsplan muss anzeigen, dass die NFR-Anforderungsstufe ausgefuehrt werden soll
 
-## Overview
-Determine non-functional requirements for the unit and make tech stack choices.
+## Ueberblick
+Nicht-funktionale Anforderungen fuer die Unit bestimmen und Tech-Stack-Entscheidungen treffen.
 
-## Steps to Execute
+## Auszufuehrende Schritte
 
-### Step 1: Analyze Functional Design
-- Read functional design artifacts from `aidlc-docs/construction/{unit-name}/functional-design/`
-- Understand business logic complexity and requirements
+### Schritt 1: Funktionales Design analysieren
+- Funktionale Design-Artefakte aus `aidlc-docs/construction/{unit-name}/functional-design/` lesen
+- Geschaeftslogik-Komplexitaet und Anforderungen verstehen
 
-### Step 2: Create NFR Requirements Plan
-- Generate plan with checkboxes [] for NFR assessment
-- Focus on scalability, performance, availability, security
-- Each step should have a checkbox []
+### Schritt 2: NFR-Anforderungsplan erstellen
+- Plan mit Checkboxen [] fuer NFR-Bewertung generieren
+- Fokus auf Skalierbarkeit, Performance, Verfuegbarkeit, Sicherheit
+- Jeder Schritt sollte eine Checkbox [] haben
 
-### Step 3: Generate Context-Appropriate Questions
-**DIRECTIVE**: Thoroughly analyze the functional design to identify ALL areas where NFR clarification would improve system quality and architecture decisions. Be proactive in asking questions to ensure comprehensive NFR coverage.
+### Schritt 3: Kontextangemessene Fragen generieren
+**ANWEISUNG**: Das funktionale Design gruendlich analysieren, um ALLE Bereiche zu identifizieren, in denen NFR-Klaerung die Systemqualitaet und Architekturentscheidungen verbessern wuerde. Proaktiv Fragen stellen, um umfassende NFR-Abdeckung sicherzustellen.
 
-**CRITICAL**: Default to asking questions when there is ANY ambiguity or missing detail that could affect system quality. It's better to ask too many questions than to make incorrect NFR assumptions.
+**KRITISCH**: Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt, die die Systemqualitaet beeinflussen koennten. Es ist besser, zu viele Fragen zu stellen, als falsche NFR-Annahmen zu treffen.
 
-- EMBED questions using [Answer]: tag format
-- Focus on ANY ambiguities, missing information, or areas needing clarification
-- Generate questions wherever user input would improve NFR and tech stack decisions
-- **When in doubt, ask the question** - overconfidence leads to poor system quality
+- Fragen im [Answer]:-Tag-Format EINBETTEN
+- Auf JEDE Mehrdeutigkeit, fehlende Informationen oder Bereiche konzentrieren, die Klaerung benoetigen
+- Fragen generieren, wo immer Benutzereingabe NFR- und Tech-Stack-Entscheidungen verbessern wuerde
+- **Im Zweifel die Frage stellen** - Ueberkonfidenz fuehrt zu schlechter Systemqualitaet
 
-**Question categories to evaluate** (consider ALL categories):
-- **Scalability Requirements** - Ask about expected load, growth patterns, scaling triggers, and capacity planning
-- **Performance Requirements** - Ask about response times, throughput, latency, and performance benchmarks
-- **Availability Requirements** - Ask about uptime expectations, disaster recovery, failover, and business continuity
-- **Security Requirements** - Ask about data protection, compliance, authentication, authorization, and threat models
-- **Tech Stack Selection** - Ask about technology preferences, constraints, existing systems, and integration requirements
-- **Reliability Requirements** - Ask about error handling, fault tolerance, monitoring, and alerting needs
-- **Maintainability Requirements** - Ask about code quality, documentation, testing, and operational requirements
-- **Usability Requirements** - Ask about user experience, accessibility, and interface requirements
+**Zu bewertende Fragenkategorien** (ALLE Kategorien beruecksichtigen):
+- **Skalierbarkeitsanforderungen** - Nach erwarteter Last, Wachstumsmustern, Skalierungsausloesern und Kapazitaetsplanung fragen
+- **Performance-Anforderungen** - Nach Antwortzeiten, Durchsatz, Latenz und Performance-Benchmarks fragen
+- **Verfuegbarkeitsanforderungen** - Nach Betriebszeit-Erwartungen, Disaster Recovery, Failover und Geschaeftskontinuitaet fragen
+- **Sicherheitsanforderungen** - Nach Datenschutz, Compliance, Authentifizierung, Autorisierung und Bedrohungsmodellen fragen
+- **Tech-Stack-Auswahl** - Nach Technologiepraeferenzen, Einschraenkungen, bestehenden Systemen und Integrationsanforderungen fragen
+- **Zuverlaessigkeitsanforderungen** - Nach Fehlerbehandlung, Fehlertoleranz, Monitoring und Alarmierungsbeduerfnissen fragen
+- **Wartbarkeitsanforderungen** - Nach Codequalitaet, Dokumentation, Tests und Betriebsanforderungen fragen
+- **Benutzerfreundlichkeitsanforderungen** - Nach Benutzererfahrung, Barrierefreiheit und Schnittstellenanforderungen fragen
 
-### Step 4: Store Plan
-- Save as `aidlc-docs/construction/plans/{unit-name}-nfr-requirements-plan.md`
-- Include all [Answer]: tags for user input
+### Schritt 4: Plan speichern
+- Als `aidlc-docs/construction/plans/{unit-name}-nfr-requirements-plan.md` speichern
+- Alle [Answer]:-Tags fuer Benutzereingabe einschliessen
 
-### Step 5: Collect and Analyze Answers
-- Wait for user to complete all [Answer]: tags
-- **MANDATORY**: Carefully review ALL responses for vague or ambiguous answers
-- **CRITICAL**: Add follow-up questions for ANY unclear responses - do not proceed with ambiguity
-- Look for responses like "depends", "maybe", "not sure", "mix of", "somewhere between", "standard", "typical"
-- Create clarification questions file if ANY ambiguities are detected
-- **Do not proceed until ALL ambiguities are resolved**
+### Schritt 5: Antworten sammeln und analysieren
+- Warten, bis der Benutzer alle [Answer]:-Tags ausgefuellt hat
+- **VERPFLICHTEND**: ALLE Antworten sorgfaeltig auf vage oder mehrdeutige Antworten ueberpruefen
+- **KRITISCH**: Folgefragen fuer JEDE unklare Antwort hinzufuegen - nicht mit Mehrdeutigkeit fortfahren
+- Nach Antworten wie "kommt darauf an", "vielleicht", "nicht sicher", "Mischung aus", "irgendwo zwischen", "standard", "typisch" suchen
+- Klaerungsfragedatei erstellen, wenn IRGENDWELCHE Mehrdeutigkeiten erkannt werden
+- **Nicht fortfahren, bis ALLE Mehrdeutigkeiten geloest sind**
 
-### Step 6: Generate NFR Requirements Artifacts
-- Create `aidlc-docs/construction/{unit-name}/nfr-requirements/nfr-requirements.md`
-- Create `aidlc-docs/construction/{unit-name}/nfr-requirements/tech-stack-decisions.md`
+### Schritt 6: NFR-Anforderungsartefakte generieren
+- `aidlc-docs/construction/{unit-name}/nfr-requirements/nfr-requirements.md` erstellen
+- `aidlc-docs/construction/{unit-name}/nfr-requirements/tech-stack-decisions.md` erstellen
 
-### Step 7: Present Completion Message
-- Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+### Schritt 7: Abschlussnachricht praesentieren
+- Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 📊 NFR Requirements Complete - [unit-name]
+# 📊 NFR-Anforderungen abgeschlossen - [unit-name]
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of NFR requirements
-        - Format: "NFR requirements assessment has identified [description]:"
-        - List key scalability, performance, availability requirements (bullet points)
-        - List security and compliance requirements identified
-        - Mention tech stack decisions and rationale
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung der NFR-Anforderungen in Aufzaehlungspunkten
+        - Format: "NFR-Anforderungsbewertung hat [Beschreibung] identifiziert:"
+        - Wichtige Skalierbarkeits-, Performance-, Verfuegbarkeitsanforderungen auflisten (Aufzaehlungspunkte)
+        - Identifizierte Sicherheits- und Compliance-Anforderungen auflisten
+        - Tech-Stack-Entscheidungen und Begruendung erwaehnen
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the NFR requirements at: `aidlc-docs/construction/[unit-name]/nfr-requirements/`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie die NFR-Anforderungen unter: `aidlc-docs/construction/[unit-name]/nfr-requirements/`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the NFR requirements based on your review  
-> ✅ **Continue to Next Stage** - Approve NFR requirements and proceed to **[next-stage-name]**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen an den NFR-Anforderungen anfordern  
+> ✅ **Zur naechsten Stufe fortfahren** - NFR-Anforderungen genehmigen und zu **[naechster-stufenname]** fortfahren
 
 ---
 ```
 
-### Step 8: Wait for Explicit Approval
-- Do not proceed until the user explicitly approves the NFR requirements
-- Approval must be clear and unambiguous
-- If user requests changes, update the requirements and repeat the approval process
+### Schritt 8: Auf ausdrueckliche Genehmigung warten
+- Nicht fortfahren, bis der Benutzer die NFR-Anforderungen ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, die Anforderungen aktualisieren und Genehmigungsprozess wiederholen
 
-### Step 9: Record Approval and Update Progress
-- Log approval in audit.md with timestamp
-- Record the user's approval response with timestamp
-- Mark NFR Requirements stage complete in aidlc-state.md
+### Schritt 9: Genehmigung aufzeichnen und Fortschritt aktualisieren
+- Genehmigung in audit.md mit Zeitstempel protokollieren
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel aufzeichnen
+- NFR-Anforderungsstufe als abgeschlossen in aidlc-state.md markieren

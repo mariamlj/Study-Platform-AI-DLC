@@ -1,22 +1,22 @@
-# Property-Based Testing — Opt-In
+# Eigenschaftsbasiertes Testen - Opt-In
 
-**Extension**: Property-Based Testing
+**Erweiterung**: Eigenschaftsbasiertes Testen
 
-## Opt-In Prompt
+## Opt-In-Aufforderung
 
-The following question is automatically included in the Requirements Analysis clarifying questions when this extension is loaded:
+Die folgende Frage wird automatisch in die Klaerungsfragen der Anforderungsanalyse aufgenommen, wenn diese Erweiterung geladen ist:
 
 ```markdown
-## Question: Property-Based Testing Extension
-Should property-based testing (PBT) rules be enforced for this project?
+## Frage: Erweiterung fuer eigenschaftsbasiertes Testen
+Sollen Regeln fuer eigenschaftsbasiertes Testen (PBT) fuer dieses Projekt durchgesetzt werden?
 
-A) Yes — enforce all PBT rules as blocking constraints (recommended for projects with business logic, data transformations, serialization, or stateful components)
+A) Ja - alle PBT-Regeln als blockierende Einschraenkungen durchsetzen (empfohlen fuer Projekte mit Geschaeftslogik, Datentransformationen, Serialisierung oder zustandsbehafteten Komponenten)
 
-B) Partial — enforce PBT rules only for pure functions and serialization round-trips (suitable for projects with limited algorithmic complexity)
+B) Teilweise - PBT-Regeln nur fuer reine Funktionen und Serialisierungs-Roundtrips durchsetzen (geeignet fuer Projekte mit begrenzter algorithmischer Komplexitaet)
 
-C) No — skip all PBT rules (suitable for simple CRUD applications, UI-only projects, or thin integration layers with no significant business logic)
+C) Nein - alle PBT-Regeln ueberspringen (geeignet fuer einfache CRUD-Anwendungen, reine UI-Projekte oder duenne Integrationsschichten ohne signifikante Geschaeftslogik)
 
-X) Other (please describe after [Answer]: tag below)
+X) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```

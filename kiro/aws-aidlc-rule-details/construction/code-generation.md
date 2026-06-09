@@ -1,217 +1,217 @@
-# Code Generation - Detailed Steps
+# Code-Generierung - Detaillierte Schritte
 
-## Overview
-This stage generates code for each unit of work through two integrated parts:
-- **Part 1 - Planning**: Create detailed code generation plan with explicit steps
-- **Part 2 - Generation**: Execute approved plan to generate code, tests, and artifacts
+## Ueberblick
+Diese Stufe generiert Code fuer jede Arbeitseinheit durch zwei integrierte Teile:
+- **Teil 1 - Planung**: Detaillierten Code-Generierungsplan mit expliziten Schritten erstellen
+- **Teil 2 - Generierung**: Genehmigten Plan ausfuehren, um Code, Tests und Artefakte zu generieren
 
-**Note**: For brownfield projects, "generate" means modify existing files when appropriate, not create duplicates.
+**Hinweis**: Bei Brownfield-Projekten bedeutet "generieren" das Modifizieren bestehender Dateien, wenn angemessen, nicht das Erstellen von Duplikaten.
 
-## Prerequisites
-- Unit Design Generation must be complete for the unit
-- NFR Implementation (if executed) must be complete for the unit
-- All unit design artifacts must be available
-- Unit is ready for code generation
-
----
-
-# PART 1: PLANNING
-
-## Step 1: Analyze Unit Context
-- [ ] Read unit design artifacts from Unit Design Generation
-- [ ] Read unit story map to understand assigned stories
-- [ ] Identify unit dependencies and interfaces
-- [ ] Validate unit is ready for code generation
-
-## Step 2: Create Detailed Unit Code Generation Plan
-- [ ] Read workspace root and project type from `aidlc-docs/aidlc-state.md`
-- [ ] Determine code location (see Critical Rules for structure patterns)
-- [ ] **Brownfield only**: Review reverse engineering code-structure.md for existing files to modify
-- [ ] Document exact paths (never aidlc-docs/)
-- [ ] Create explicit steps for unit generation:
-  - Project Structure Setup (greenfield only)
-  - Business Logic Generation
-  - Business Logic Unit Testing
-  - Business Logic Summary
-  - API Layer Generation
-  - API Layer Unit Testing
-  - API Layer Summary
-  - Repository Layer Generation
-  - Repository Layer Unit Testing
-  - Repository Layer Summary
-  - Frontend Components Generation (if applicable)
-  - Frontend Components Unit Testing (if applicable)
-  - Frontend Components Summary (if applicable)
-  - Database Migration Scripts (if data models exist)
-  - Documentation Generation (API docs, README updates)
-  - Deployment Artifacts Generation
-- [ ] Number each step sequentially
-- [ ] Include story mapping references
-- [ ] Add checkboxes [ ] for each step
-
-## Step 3: Include Unit Generation Context
-- [ ] For this unit, include:
-  - Stories implemented by this unit
-  - Dependencies on other units/services
-  - Expected interfaces and contracts
-  - Database entities owned by this unit
-  - Service boundaries and responsibilities
-
-## Step 4: Create Unit Plan Document
-- [ ] Save complete plan as `aidlc-docs/construction/plans/{unit-name}-code-generation-plan.md`
-- [ ] Include step numbering (Step 1, Step 2, etc.)
-- [ ] Include unit context and dependencies
-- [ ] Include story traceability
-- [ ] Ensure plan is executable step-by-step
-- [ ] Emphasize that this plan is the single source of truth for Code Generation
-
-## Step 5: Summarize Unit Plan
-- [ ] Provide summary of the unit code generation plan to the user
-- [ ] Highlight unit generation approach
-- [ ] Explain step sequence and story coverage
-- [ ] Note total number of steps and estimated scope
-
-## Step 6: Log Approval Prompt
-- [ ] Before asking for approval, log the prompt with timestamp in `aidlc-docs/audit.md`
-- [ ] Include reference to the complete unit code generation plan
-- [ ] Use ISO 8601 timestamp format
-
-## Step 7: Wait for Explicit Approval
-- [ ] Do not proceed until the user explicitly approves the unit code generation plan
-- [ ] Approval must cover the entire plan and generation sequence
-- [ ] If user requests changes, update the plan and repeat approval process
-
-## Step 8: Record Approval Response
-- [ ] Log the user's approval response with timestamp in `aidlc-docs/audit.md`
-- [ ] Include the exact user response text
-- [ ] Mark the approval status clearly
-
-## Step 9: Update Progress
-- [ ] Mark Code Generation Part 1 (Planning) complete in `aidlc-state.md`
-- [ ] Update the "Current Status" section
-- [ ] Prepare for transition to Code Generation
+## Voraussetzungen
+- Unit-Design-Generierung muss fuer die Unit abgeschlossen sein
+- NFR-Implementierung (falls ausgefuehrt) muss fuer die Unit abgeschlossen sein
+- Alle Unit-Design-Artefakte muessen verfuegbar sein
+- Unit ist bereit fuer Code-Generierung
 
 ---
 
-# PART 2: GENERATION
+# TEIL 1: PLANUNG
 
-## Step 10: Load Unit Code Generation Plan
-- [ ] Read the complete plan from `aidlc-docs/construction/plans/{unit-name}-code-generation-plan.md`
-- [ ] Identify the next uncompleted step (first [ ] checkbox)
-- [ ] Load the context for that step (unit, dependencies, stories)
+## Schritt 1: Unit-Kontext analysieren
+- [ ] Unit-Design-Artefakte aus der Unit-Design-Generierung lesen
+- [ ] Unit-Story-Map lesen, um zugewiesene Stories zu verstehen
+- [ ] Unit-Abhaengigkeiten und Schnittstellen identifizieren
+- [ ] Validieren, dass die Unit bereit fuer Code-Generierung ist
 
-## Step 11: Execute Current Step
-- [ ] Verify target directory from plan (never aidlc-docs/)
-- [ ] **Brownfield only**: Check if target file exists
-- [ ] Generate exactly what the current step describes:
-  - **If file exists**: Modify it in-place (never create `ClassName_modified.java`, `ClassName_new.java`, etc.)
-  - **If file doesn't exist**: Create new file
-- [ ] Write to correct locations:
-  - **Application Code**: Workspace root per project structure
-  - **Documentation**: `aidlc-docs/construction/{unit-name}/code/` (markdown only)
-  - **Build/Config Files**: Workspace root
-- [ ] Follow unit story requirements
-- [ ] Respect dependencies and interfaces
+## Schritt 2: Detaillierten Unit-Code-Generierungsplan erstellen
+- [ ] Workspace-Root und Projekttyp aus `aidlc-docs/aidlc-state.md` lesen
+- [ ] Code-Speicherort bestimmen (siehe Kritische Regeln fuer Strukturmuster)
+- [ ] **Nur Brownfield**: Reverse-Engineering code-structure.md auf bestehende zu modifizierende Dateien ueberpruefen
+- [ ] Genaue Pfade dokumentieren (niemals aidlc-docs/)
+- [ ] Explizite Schritte fuer die Unit-Generierung erstellen:
+  - Projektstruktur-Setup (nur Greenfield)
+  - Geschaeftslogik-Generierung
+  - Geschaeftslogik Unit-Testing
+  - Geschaeftslogik-Zusammenfassung
+  - API-Layer-Generierung
+  - API-Layer Unit-Testing
+  - API-Layer-Zusammenfassung
+  - Repository-Layer-Generierung
+  - Repository-Layer Unit-Testing
+  - Repository-Layer-Zusammenfassung
+  - Frontend-Komponenten-Generierung (falls zutreffend)
+  - Frontend-Komponenten Unit-Testing (falls zutreffend)
+  - Frontend-Komponenten-Zusammenfassung (falls zutreffend)
+  - Datenbank-Migrationsskripte (falls Datenmodelle existieren)
+  - Dokumentations-Generierung (API-Docs, README-Aktualisierungen)
+  - Deployment-Artefakte-Generierung
+- [ ] Jeden Schritt sequentiell nummerieren
+- [ ] Story-Mapping-Referenzen einschliessen
+- [ ] Checkboxen [ ] fuer jeden Schritt hinzufuegen
 
-## Step 12: Update Progress
-- [ ] Mark the completed step as [x] in the unit code generation plan
-- [ ] Mark associated unit stories as [x] when their generation is finished
-- [ ] Update `aidlc-docs/aidlc-state.md` current status
-- [ ] **Brownfield only**: Verify no duplicate files created (e.g., no `ClassName_modified.java` alongside `ClassName.java`)
-- [ ] Save all generated artifacts
+## Schritt 3: Unit-Generierungskontext einschliessen
+- [ ] Fuer diese Unit einschliessen:
+  - Von dieser Unit implementierte Stories
+  - Abhaengigkeiten von anderen Units/Services
+  - Erwartete Schnittstellen und Vertraege
+  - Datenbankentitaeten im Besitz dieser Unit
+  - Service-Grenzen und Verantwortlichkeiten
 
-## Step 13: Continue or Complete Generation
-- [ ] If more steps remain, return to Step 10
-- [ ] If all steps complete, proceed to present completion message
+## Schritt 4: Unit-Plan-Dokument erstellen
+- [ ] Vollstaendigen Plan als `aidlc-docs/construction/plans/{unit-name}-code-generation-plan.md` speichern
+- [ ] Schrittnummerierung einschliessen (Schritt 1, Schritt 2 usw.)
+- [ ] Unit-Kontext und Abhaengigkeiten einschliessen
+- [ ] Story-Rueckverfolgbarkeit einschliessen
+- [ ] Sicherstellen, dass der Plan Schritt fuer Schritt ausfuehrbar ist
+- [ ] Betonen, dass dieser Plan die einzige Wahrheitsquelle fuer die Code-Generierung ist
 
-## Step 14: Present Completion Message
-- Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+## Schritt 5: Unit-Plan zusammenfassen
+- [ ] Dem Benutzer eine Zusammenfassung des Unit-Code-Generierungsplans bereitstellen
+- [ ] Unit-Generierungsansatz hervorheben
+- [ ] Schrittsequenz und Story-Abdeckung erklaeren
+- [ ] Gesamtanzahl der Schritte und geschaetzten Umfang notieren
+
+## Schritt 6: Genehmigungsaufforderung protokollieren
+- [ ] Vor der Genehmigungsanfrage die Aufforderung mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- [ ] Verweis auf den vollstaendigen Unit-Code-Generierungsplan einschliessen
+- [ ] ISO-8601-Zeitstempelformat verwenden
+
+## Schritt 7: Auf ausdrueckliche Genehmigung warten
+- [ ] Nicht fortfahren, bis der Benutzer den Unit-Code-Generierungsplan ausdruecklich genehmigt
+- [ ] Die Genehmigung muss den gesamten Plan und die Generierungssequenz abdecken
+- [ ] Wenn der Benutzer Aenderungen wuenscht, den Plan aktualisieren und Genehmigungsprozess wiederholen
+
+## Schritt 8: Genehmigungsantwort aufzeichnen
+- [ ] Die Genehmigungsantwort des Benutzers mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- [ ] Den genauen Antworttext des Benutzers einschliessen
+- [ ] Den Genehmigungsstatus klar markieren
+
+## Schritt 9: Fortschritt aktualisieren
+- [ ] Code-Generierung Teil 1 (Planung) als abgeschlossen in `aidlc-state.md` markieren
+- [ ] Den Abschnitt "Aktueller Status" aktualisieren
+- [ ] Fuer den Uebergang zur Code-Generierung vorbereiten
+
+---
+
+# TEIL 2: GENERIERUNG
+
+## Schritt 10: Unit-Code-Generierungsplan laden
+- [ ] Den vollstaendigen Plan aus `aidlc-docs/construction/plans/{unit-name}-code-generation-plan.md` lesen
+- [ ] Den naechsten unvollstaendigen Schritt identifizieren (erste [ ] Checkbox)
+- [ ] Den Kontext fuer diesen Schritt laden (Unit, Abhaengigkeiten, Stories)
+
+## Schritt 11: Aktuellen Schritt ausfuehren
+- [ ] Zielverzeichnis aus Plan ueberpruefen (niemals aidlc-docs/)
+- [ ] **Nur Brownfield**: Pruefen, ob Zieldatei existiert
+- [ ] Genau das generieren, was der aktuelle Schritt beschreibt:
+  - **Wenn Datei existiert**: In-Place modifizieren (niemals `ClassName_modified.java`, `ClassName_new.java` usw. erstellen)
+  - **Wenn Datei nicht existiert**: Neue Datei erstellen
+- [ ] An korrekte Speicherorte schreiben:
+  - **Anwendungscode**: Workspace-Root gemaess Projektstruktur
+  - **Dokumentation**: `aidlc-docs/construction/{unit-name}/code/` (nur Markdown)
+  - **Build-/Konfigurationsdateien**: Workspace-Root
+- [ ] Unit-Story-Anforderungen folgen
+- [ ] Abhaengigkeiten und Schnittstellen respektieren
+
+## Schritt 12: Fortschritt aktualisieren
+- [ ] Den abgeschlossenen Schritt als [x] im Unit-Code-Generierungsplan markieren
+- [ ] Zugehoerige Unit-Stories als [x] markieren, wenn ihre Generierung abgeschlossen ist
+- [ ] `aidlc-docs/aidlc-state.md` aktuellen Status aktualisieren
+- [ ] **Nur Brownfield**: Ueberpruefen, dass keine doppelten Dateien erstellt wurden (z.B. kein `ClassName_modified.java` neben `ClassName.java`)
+- [ ] Alle generierten Artefakte speichern
+
+## Schritt 13: Generierung fortsetzen oder abschliessen
+- [ ] Wenn weitere Schritte verbleiben, zu Schritt 10 zurueckkehren
+- [ ] Wenn alle Schritte abgeschlossen sind, mit Abschlussnachricht fortfahren
+
+## Schritt 14: Abschlussnachricht praesentieren
+- Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 💻 Code Generation Complete - [unit-name]
+# 💻 Code-Generierung abgeschlossen - [unit-name]
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary
-        - **Brownfield**: Distinguish modified vs created files (e.g., "• Modified: `src/services/user-service.ts`", "• Created: `src/services/auth-service.ts`")
-        - **Greenfield**: List created files with paths (e.g., "• Created: `src/services/user-service.ts`")
-        - List tests, documentation, deployment artifacts with paths
-        - Keep factual, no workflow instructions
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung in Aufzaehlungspunkten
+        - **Brownfield**: Modifizierte vs. erstellte Dateien unterscheiden (z.B. "* Modifiziert: `src/services/user-service.ts`", "* Erstellt: `src/services/auth-service.ts`")
+        - **Greenfield**: Erstellte Dateien mit Pfaden auflisten (z.B. "* Erstellt: `src/services/user-service.ts`")
+        - Tests, Dokumentation, Deployment-Artefakte mit Pfaden auflisten
+        - Sachlich bleiben, keine Workflow-Anweisungen
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the generated code at:
-> - **Application Code**: `[actual-workspace-path]`
-> - **Documentation**: `aidlc-docs/construction/[unit-name]/code/`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie den generierten Code unter:
+> - **Anwendungscode**: `[tatsaechlicher-workspace-pfad]`
+> - **Dokumentation**: `aidlc-docs/construction/[unit-name]/code/`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the generated code based on your review  
-> ✅ **Continue to Next Stage** - Approve code generation and proceed to **[next-unit/Build & Test]**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen am generierten Code anfordern  
+> ✅ **Zur naechsten Stufe fortfahren** - Code-Generierung genehmigen und zu **[naechste-unit/Build & Test]** fortfahren
 
 ---
 ```
 
-## Step 15: Wait for Explicit Approval
-- Do not proceed until the user explicitly approves the generated code
-- Approval must be clear and unambiguous
-- If user requests changes, update the code and repeat the approval process
+## Schritt 15: Auf ausdrueckliche Genehmigung warten
+- Nicht fortfahren, bis der Benutzer den generierten Code ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, den Code aktualisieren und Genehmigungsprozess wiederholen
 
-## Step 16: Record Approval and Update Progress
-- Log approval in audit.md with timestamp
-- Record the user's approval response with timestamp
-- Mark Code Generation stage as complete for this unit in aidlc-state.md
+## Schritt 16: Genehmigung aufzeichnen und Fortschritt aktualisieren
+- Genehmigung in audit.md mit Zeitstempel protokollieren
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel aufzeichnen
+- Code-Generierungsstufe als abgeschlossen fuer diese Unit in aidlc-state.md markieren
 
 ---
 
-## Critical Rules
+## Kritische Regeln
 
-### Code Location Rules
-- **Application code**: Workspace root only (NEVER aidlc-docs/)
-- **Documentation**: aidlc-docs/ only (markdown summaries)
-- **Read workspace root** from aidlc-state.md before generating code
+### Code-Speicherort-Regeln
+- **Anwendungscode**: Nur Workspace-Root (NIEMALS aidlc-docs/)
+- **Dokumentation**: Nur aidlc-docs/ (Markdown-Zusammenfassungen)
+- **Workspace-Root** aus aidlc-state.md lesen, bevor Code generiert wird
 
-**Structure patterns by project type**:
-- **Brownfield**: Use existing structure (e.g., `src/main/java/`, `lib/`, `pkg/`)
-- **Greenfield single unit**: `src/`, `tests/`, `config/` in workspace root
-- **Greenfield multi-unit (microservices)**: `{unit-name}/src/`, `{unit-name}/tests/`
-- **Greenfield multi-unit (monolith)**: `src/{unit-name}/`, `tests/{unit-name}/`
+**Strukturmuster nach Projekttyp**:
+- **Brownfield**: Bestehende Struktur verwenden (z.B. `src/main/java/`, `lib/`, `pkg/`)
+- **Greenfield einzelne Unit**: `src/`, `tests/`, `config/` im Workspace-Root
+- **Greenfield Multi-Unit (Microservices)**: `{unit-name}/src/`, `{unit-name}/tests/`
+- **Greenfield Multi-Unit (Monolith)**: `src/{unit-name}/`, `tests/{unit-name}/`
 
-### Brownfield File Modification Rules
-- Check if file exists before generating
-- If exists: Modify in-place (never create copies like `ClassName_modified.java`)
-- If doesn't exist: Create new file
-- Verify no duplicate files after generation (Step 12)
+### Brownfield-Dateimodifikationsregeln
+- Pruefen, ob Datei existiert, bevor generiert wird
+- Wenn existiert: In-Place modifizieren (niemals Kopien wie `ClassName_modified.java` erstellen)
+- Wenn nicht existiert: Neue Datei erstellen
+- Nach der Generierung ueberpruefen, dass keine doppelten Dateien erstellt wurden (Schritt 12)
 
-### Planning Phase Rules
-- Create explicit, numbered steps for all generation activities
-- Include story traceability in the plan
-- Document unit context and dependencies
-- Get explicit user approval before generation
+### Planungsphase-Regeln
+- Explizite, nummerierte Schritte fuer alle Generierungsaktivitaeten erstellen
+- Story-Rueckverfolgbarkeit in den Plan einschliessen
+- Unit-Kontext und Abhaengigkeiten dokumentieren
+- Ausdrueckliche Benutzergenehmigung vor der Generierung einholen
 
-### Generation Phase Rules
-- **NO HARDCODED LOGIC**: Only execute what's written in the unit plan
-- **FOLLOW PLAN EXACTLY**: Do not deviate from the step sequence
-- **UPDATE CHECKBOXES**: Mark [x] immediately after completing each step
-- **STORY TRACEABILITY**: Mark unit stories [x] when functionality is implemented
-- **RESPECT DEPENDENCIES**: Only implement when unit dependencies are satisfied
+### Generierungsphase-Regeln
+- **KEINE HARDCODIERTE LOGIK**: Nur ausfuehren, was im Unit-Plan geschrieben steht
+- **PLAN GENAU FOLGEN**: Nicht von der Schrittsequenz abweichen
+- **CHECKBOXEN AKTUALISIEREN**: [x] sofort nach Abschluss jedes Schritts markieren
+- **STORY-RUECKVERFOLGBARKEIT**: Unit-Stories [x] markieren, wenn Funktionalitaet implementiert ist
+- **ABHAENGIGKEITEN RESPEKTIEREN**: Nur implementieren, wenn Unit-Abhaengigkeiten erfuellt sind
 
-### Automation Friendly Code Rules
-When generating UI code (web, mobile, desktop), ensure elements are automation-friendly:
-- Add `data-testid` attributes to interactive elements (buttons, inputs, links, forms)
-- Use consistent naming: `{component}-{element-role}` (e.g., `login-form-submit-button`, `user-list-search-input`)
-- Avoid dynamic or auto-generated IDs that change between renders
-- Keep `data-testid` values stable across code changes (only change when element purpose changes)
+### Automatisierungsfreundliche Code-Regeln
+Beim Generieren von UI-Code (Web, Mobil, Desktop) sicherstellen, dass Elemente automatisierungsfreundlich sind:
+- `data-testid`-Attribute zu interaktiven Elementen hinzufuegen (Buttons, Inputs, Links, Formulare)
+- Konsistente Benennung verwenden: `{komponente}-{element-rolle}` (z.B. `login-form-submit-button`, `user-list-search-input`)
+- Dynamische oder automatisch generierte IDs vermeiden, die sich zwischen Renders aendern
+- `data-testid`-Werte stabil ueber Code-Aenderungen halten (nur aendern, wenn sich der Elementzweck aendert)
 
-## Completion Criteria
-- Complete unit code generation plan created and approved
-- All steps in unit code generation plan marked [x]
-- All unit stories implemented according to plan
-- All code and tests generated (tests will be executed in Build & Test phase)
-- Deployment artifacts generated
-- Complete unit ready for build and verification
+## Abschlusskriterien
+- Vollstaendiger Unit-Code-Generierungsplan erstellt und genehmigt
+- Alle Schritte im Unit-Code-Generierungsplan mit [x] markiert
+- Alle Unit-Stories gemaess Plan implementiert
+- Gesamter Code und Tests generiert (Tests werden in der Build-&-Test-Phase ausgefuehrt)
+- Deployment-Artefakte generiert
+- Vollstaendige Unit bereit fuer Build und Verifizierung
