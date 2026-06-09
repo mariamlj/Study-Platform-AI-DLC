@@ -1,0 +1,7 @@
+{
+  "task_id": "task-translate-docs-to-german",
+  "task_description": "Translate all markdown documentation files in the repository from Portuguese/English to German. 67 files total across root, aidlc-docs/, and kiro/ directories.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

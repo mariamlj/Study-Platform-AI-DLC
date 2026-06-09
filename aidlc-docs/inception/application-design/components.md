@@ -1,107 +1,107 @@
-# Components — Plataforma de Estudo para Vestibular
+# Komponenten -- Lernplattform fuer Vestibular
 
-## Backend Components (Spring Boot — organização por camada)
+## Backend-Komponenten (Spring Boot -- Organisation nach Schicht)
 
-### Controllers (Camada de Apresentação)
+### Controller (Praesentationsschicht)
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| AuthController | Endpoints de cadastro, login, logout, perfil |
-| ContentController | Endpoints de listagem e visualização de materiais |
-| QuizController | Endpoints de listagem, execução e resultado de quizzes |
-| UploadController | Endpoints de upload de material e geração de quiz |
-| FlashcardController | Endpoints CRUD de flashcards e sessão de revisão |
-| ProgressController | Endpoints de consulta de progresso semanal |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| AuthController | Endpunkte fuer Registrierung, Anmeldung, Abmeldung, Profil |
+| ContentController | Endpunkte fuer Auflistung und Anzeige von Materialien |
+| QuizController | Endpunkte fuer Auflistung, Ausfuehrung und Ergebnis von Quizzes |
+| UploadController | Endpunkte fuer Material-Upload und Quiz-Generierung |
+| FlashcardController | CRUD-Endpunkte fuer Karteikarten und Wiederholungssitzung |
+| ProgressController | Endpunkte fuer Abfrage des woechentlichen Fortschritts |
 
-### Services (Camada de Negócio)
+### Services (Geschaeftsschicht)
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| AuthService | Lógica de autenticação, hashing de senha, validação de sessão |
-| ContentService | Lógica de busca e registro de acesso a materiais |
-| QuizService | Lógica de execução de quiz, cálculo de resultado, registro de histórico |
-| QuizGeneratorService | Lógica de geração de questões por regras (cloze, V/F) a partir de texto |
-| FlashcardService | Lógica CRUD de flashcards e algoritmo SM-2 de repetição espaçada |
-| ProgressService | Lógica de cálculo de métricas semanais (quizzes, acertos, acessos, revisões) |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| AuthService | Authentifizierungslogik, Passwort-Hashing, Session-Validierung |
+| ContentService | Logik fuer Suche und Aufzeichnung von Materialzugriffen |
+| QuizService | Logik fuer Quiz-Ausfuehrung, Ergebnisberechnung, Verlaufsaufzeichnung |
+| QuizGeneratorService | Logik fuer regelbasierte Fragengenerierung (Lueckentext, Wahr/Falsch) aus Text |
+| FlashcardService | CRUD-Logik fuer Karteikarten und SM-2-Algorithmus fuer verteilte Wiederholung |
+| ProgressService | Logik fuer Berechnung woechentlicher Metriken (Quizzes, Trefferquote, Zugriffe, Wiederholungen) |
 
-### Repositories (Camada de Dados)
+### Repositories (Datenschicht)
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| UserRepository | CRUD de usuários |
-| ContentRepository | Consulta de materiais por disciplina |
-| QuizRepository | Consulta de quizzes e questões por disciplina |
-| QuizResultRepository | Persistência de resultados de quizzes |
-| UploadedMaterialRepository | Persistência de materiais enviados pelo estudante |
-| GeneratedQuestionRepository | Persistência de questões geradas por upload |
-| FlashcardRepository | CRUD de flashcards com dados de repetição espaçada |
-| ContentAccessRepository | Registro de acessos a materiais |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| UserRepository | CRUD fuer Benutzer |
+| ContentRepository | Abfrage von Materialien nach Fachbereich |
+| QuizRepository | Abfrage von Quizzes und Fragen nach Fachbereich |
+| QuizResultRepository | Persistierung von Quiz-Ergebnissen |
+| UploadedMaterialRepository | Persistierung von hochgeladenen Materialien des Studenten |
+| GeneratedQuestionRepository | Persistierung von durch Upload generierten Fragen |
+| FlashcardRepository | CRUD fuer Karteikarten mit Daten zur verteilten Wiederholung |
+| ContentAccessRepository | Aufzeichnung von Materialzugriffen |
 
-### Models (Camada de Domínio)
+### Models (Domain-Schicht)
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| User | Entidade de usuário (id, nome, email, passwordHash) |
-| Content | Entidade de material de estudo (id, título, texto, disciplina) |
-| Quiz | Entidade de quiz (id, título, disciplina, lista de questões) |
-| Question | Entidade de questão (id, enunciado, alternativas, resposta, explicação) |
-| QuizResult | Resultado de quiz (id, userId, quizId, acertos, total, data) |
-| UploadedMaterial | Material enviado (id, userId, texto, dataUpload) |
-| GeneratedQuestion | Questão gerada (id, materialId, tipo, enunciado, resposta) |
-| Flashcard | Flashcard (id, userId, frente, verso, disciplina, dados SM-2) |
-| ContentAccess | Registro de acesso (id, userId, contentId, dataAcesso) |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| User | Benutzer-Entitaet (id, Name, E-Mail, passwordHash) |
+| Content | Lernmaterial-Entitaet (id, Titel, Text, Fachbereich) |
+| Quiz | Quiz-Entitaet (id, Titel, Fachbereich, Fragenliste) |
+| Question | Fragen-Entitaet (id, Aufgabenstellung, Alternativen, Antwort, Erklaerung) |
+| QuizResult | Quiz-Ergebnis (id, userId, quizId, Richtige, Gesamt, Datum) |
+| UploadedMaterial | Hochgeladenes Material (id, userId, Text, Upload-Datum) |
+| GeneratedQuestion | Generierte Frage (id, materialId, Typ, Aufgabenstellung, Antwort) |
+| Flashcard | Karteikarte (id, userId, Vorderseite, Rueckseite, Fachbereich, SM-2-Daten) |
+| ContentAccess | Zugriffsdatensatz (id, userId, contentId, Zugriffsdatum) |
 
 ---
 
-## Frontend Components (React CRA — organização por tipo)
+## Frontend-Komponenten (React CRA -- Organisation nach Typ)
 
-### Pages
+### Seiten
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| LoginPage | Tela de login |
-| RegisterPage | Tela de cadastro |
-| HomePage | Página principal com conteúdo por disciplina |
-| ContentPage | Visualização de material individual |
-| QuizListPage | Lista de quizzes por disciplina |
-| QuizPage | Execução de quiz (questão a questão) |
-| QuizResultPage | Resultado final do quiz |
-| FlashcardListPage | Lista de flashcards do usuário |
-| FlashcardReviewPage | Sessão de revisão com repetição espaçada |
-| UploadPage | Upload de material e visualização de quizzes gerados |
-| ProfilePage | Perfil com painel de progresso |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| LoginPage | Anmeldebildschirm |
+| RegisterPage | Registrierungsbildschirm |
+| HomePage | Hauptseite mit Inhalten nach Fachbereich |
+| ContentPage | Anzeige einzelner Materialien |
+| QuizListPage | Liste von Quizzes nach Fachbereich |
+| QuizPage | Quiz-Ausfuehrung (Frage fuer Frage) |
+| QuizResultPage | Endergebnis des Quiz |
+| FlashcardListPage | Liste der Karteikarten des Benutzers |
+| FlashcardReviewPage | Wiederholungssitzung mit verteilter Wiederholung |
+| UploadPage | Material-Upload und Anzeige generierter Quizzes |
+| ProfilePage | Profil mit Fortschritts-Dashboard |
 
-### Components (Reutilizáveis)
+### Komponenten (Wiederverwendbar)
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| Sidebar | Menu lateral de navegação |
-| ContentCard | Card de preview de material |
-| QuestionCard | Card de questão com alternativas |
-| FlashcardCard | Card flip (frente/verso) |
-| ProgressCounter | Contador individual de métrica |
-| DisciplineFilter | Filtro por disciplina (4 áreas ENEM) |
-| ProtectedRoute | Wrapper de rota autenticada |
-| LoadingSpinner | Indicador de carregamento |
-| ErrorMessage | Exibição de mensagens de erro |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| Sidebar | Seitennavigationsmenue |
+| ContentCard | Material-Vorschaukarte |
+| QuestionCard | Fragenkarte mit Alternativen |
+| FlashcardCard | Flip-Karte (Vorderseite/Rueckseite) |
+| ProgressCounter | Einzelner Metrik-Zaehler |
+| DisciplineFilter | Filter nach Fachbereich (4 ENEM-Bereiche) |
+| ProtectedRoute | Wrapper fuer authentifizierte Routen |
+| LoadingSpinner | Ladeindikator |
+| ErrorMessage | Anzeige von Fehlermeldungen |
 
 ### Hooks
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| useAuth | Gerenciamento de autenticação (login, logout, user state) |
-| useApi | Wrapper para chamadas HTTP com tratamento de erro |
-| useQuiz | Estado e lógica de execução de quiz |
-| useFlashcardReview | Estado e lógica de sessão de revisão SM-2 |
-| useProgress | Busca e cache de dados de progresso |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| useAuth | Authentifizierungsverwaltung (Anmeldung, Abmeldung, Benutzerstatus) |
+| useApi | Wrapper fuer HTTP-Aufrufe mit Fehlerbehandlung |
+| useQuiz | Status und Logik der Quiz-Ausfuehrung |
+| useFlashcardReview | Status und Logik der SM-2-Wiederholungssitzung |
+| useProgress | Abruf und Caching von Fortschrittsdaten |
 
-### Services (API calls)
+### Services (API-Aufrufe)
 
-| Componente | Responsabilidade |
-|-----------|-----------------|
-| authService | Chamadas para /api/users (register, login, logout, profile) |
-| contentService | Chamadas para /api/contents |
-| quizService | Chamadas para /api/quizzes, /api/quiz-results |
-| uploadService | Chamadas para /api/uploads, /api/generated-questions |
-| flashcardService | Chamadas para /api/flashcards |
-| progressService | Chamadas para /api/progress |
+| Komponente | Verantwortlichkeit |
+|-----------|-------------------|
+| authService | Aufrufe an /api/users (Registrierung, Anmeldung, Abmeldung, Profil) |
+| contentService | Aufrufe an /api/contents |
+| quizService | Aufrufe an /api/quizzes, /api/quiz-results |
+| uploadService | Aufrufe an /api/uploads, /api/generated-questions |
+| flashcardService | Aufrufe an /api/flashcards |
+| progressService | Aufrufe an /api/progress |

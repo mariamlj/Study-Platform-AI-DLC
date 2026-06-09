@@ -1,0 +1,36 @@
+{
+  "id": "FEAT-001",
+  "type": "docs",
+  "description": "Translate root-level and aidlc-docs markdown files from Portuguese/English to German. This covers README.md, vision.md, and all files under aidlc-docs/ (state, audit, workflow diagrams, construction, inception). Total: ~40 files.",
+  "status": "in_progress",
+  "steps": [
+    "Translate README.md to German (preserve code blocks, file paths, and technical terms like Java, React, etc.)",
+    "Translate vision.md to German (preserve tables, technical context section structure)",
+    "Translate aidlc-docs/aidlc-state.md to German (preserve markdown checkboxes, tables, dates, technical terms)",
+    "Translate aidlc-docs/audit.md to German",
+    "Translate aidlc-docs/workflow-diagrams.md to German (preserve Mermaid diagram syntax, only translate labels/descriptions)",
+    "Translate all files in aidlc-docs/construction/build-and-test/ to German (4 files: build-and-test-summary.md, build-instructions.md, integration-test-instructions.md, unit-test-instructions.md)",
+    "Translate all files in aidlc-docs/construction/plans/ to German (3 files: unit-1-code-generation-plan.md, unit-1-functional-design-plan.md, unit-1-nfr-requirements-plan.md)",
+    "Translate all files in aidlc-docs/construction/unit-1-core-de-estudo/functional-design/ to German (4 files: business-logic-model.md, business-rules.md, domain-entities.md, frontend-components.md)",
+    "Translate all files in aidlc-docs/construction/unit-1-core-de-estudo/nfr-design/ to German (2 files: logical-components.md, nfr-design-patterns.md)",
+    "Translate all files in aidlc-docs/construction/unit-1-core-de-estudo/nfr-requirements/ to German (2 files: nfr-requirements.md, tech-stack-decisions.md)",
+    "Translate all files in aidlc-docs/construction/unit-2-pratica-personalizada/functional-design/ to German (2 files: business-rules.md, domain-entities.md)",
+    "Translate all files in aidlc-docs/inception/application-design/ to German (8 files: application-design.md, component-dependency.md, component-methods.md, components.md, services.md, unit-of-work-dependency.md, unit-of-work-story-map.md, unit-of-work.md)",
+    "Translate all files in aidlc-docs/inception/plans/ to German (5 files: application-design-plan.md, execution-plan.md, story-generation-plan.md, unit-of-work-plan.md, user-stories-assessment.md)",
+    "Translate all files in aidlc-docs/inception/requirements/ to German (2 files: requirement-verification-questions.md, requirements.md)",
+    "Translate all files in aidlc-docs/inception/user-stories/ to German (2 files: personas.md, stories.md)"
+  ],
+  "acceptance_criteria": [
+    "All 40 files in root and aidlc-docs/ are fully translated to German",
+    "Markdown formatting (headers, lists, tables, code blocks, links) is preserved",
+    "Code blocks, file paths, commands, and technical identifiers remain unchanged",
+    "Mermaid diagrams preserve their syntax with only human-readable labels translated"
+  ],
+  "verification": [
+    "Check that README.md contains German text (e.g. headings in German)",
+    "Check that vision.md contains German text",
+    "Spot-check several files in aidlc-docs/ subdirectories for German content"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

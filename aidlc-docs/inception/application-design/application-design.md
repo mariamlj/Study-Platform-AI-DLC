@@ -1,6 +1,6 @@
-# Application Design — Plataforma de Estudo para Vestibular (Consolidado)
+# Application Design -- Lernplattform fuer Vestibular (Konsolidiert)
 
-## Visão Geral da Arquitetura
+## Architektur-Uebersicht
 
 ```
 +-------------------+          +-------------------+          +--------+
@@ -11,21 +11,21 @@
      Port 3000                      Port 8080                   File
 ```
 
-### Decisões Arquiteturais
+### Architekturentscheidungen
 
-| Decisão | Escolha | Justificativa |
-|---------|---------|---------------|
-| Backend packages | Por camada (controller/service/repository/model) | Padrão clássico Spring Boot, simples para MVP |
-| API style | REST por recurso | Simples, previsível, fácil de testar |
-| Frontend state | useState/useContext nativos | Sem dependência extra, suficiente para MVP |
-| Frontend structure | Por tipo (components/pages/hooks/services/utils) | Organização clara e familiar |
-| Spaced repetition | SM-2 simplificado | Algoritmo comprovado (Anki), boa relação complexidade/resultado |
+| Entscheidung | Wahl | Begruendung |
+|-------------|------|-------------|
+| Backend-Pakete | Nach Schicht (controller/service/repository/model) | Klassisches Spring Boot-Muster, einfach fuer MVP |
+| API-Stil | REST nach Ressource | Einfach, vorhersagbar, leicht testbar |
+| Frontend-State | Native useState/useContext | Keine zusaetzliche Abhaengigkeit, ausreichend fuer MVP |
+| Frontend-Struktur | Nach Typ (components/pages/hooks/services/utils) | Klare und vertraute Organisation |
+| Verteilte Wiederholung | Vereinfachtes SM-2 | Bewaehrter Algorithmus (Anki), gutes Verhaeltnis Komplexitaet/Ergebnis |
 
 ---
 
 ## Backend (Spring Boot)
 
-### Estrutura de Pacotes
+### Paketstruktur
 ```
 com.vestibular.app/
 +-- controller/
@@ -61,9 +61,9 @@ com.vestibular.app/
 |   +-- GeneratedQuestion.java
 |   +-- Flashcard.java
 |   +-- ContentAccess.java
-|   +-- Discipline.java (enum)
+|   +-- Discipline.java (Enum)
 +-- dto/
-|   +-- (DTOs por domínio)
+|   +-- (DTOs nach Domain)
 +-- config/
 |   +-- SecurityConfig.java
 |   +-- CorsConfig.java
@@ -72,20 +72,20 @@ com.vestibular.app/
 |   +-- GlobalExceptionHandler.java
 ```
 
-### Camadas e Responsabilidades
-- **Controller**: Validação de input, conversão DTO ↔ Model, HTTP status codes
-- **Service**: Lógica de negócio, orquestração, regras de domínio
-- **Repository**: Acesso a dados (Spring Data JPA / JDBC)
-- **Model**: Entidades de domínio (JPA entities)
-- **DTO**: Objetos de transferência (request/response)
-- **Config**: Configurações de segurança, CORS, web
-- **Exception**: Tratamento global de erros
+### Schichten und Verantwortlichkeiten
+- **Controller**: Eingabevalidierung, DTO-Model-Konvertierung, HTTP-Statuscodes
+- **Service**: Geschaeftslogik, Orchestrierung, Domain-Regeln
+- **Repository**: Datenzugriff (Spring Data JPA / JDBC)
+- **Model**: Domain-Entitaeten (JPA Entities)
+- **DTO**: Transferobjekte (Request/Response)
+- **Config**: Sicherheits-, CORS-, Web-Konfigurationen
+- **Exception**: Globale Fehlerbehandlung
 
 ---
 
 ## Frontend (React CRA)
 
-### Estrutura de Diretórios
+### Verzeichnisstruktur
 ```
 src/
 +-- pages/
@@ -135,62 +135,62 @@ src/
 
 ---
 
-## API Endpoints (17 endpoints)
+## API-Endpunkte (17 Endpunkte)
 
-| # | Method | Endpoint | Auth | Descrição |
-|---|--------|----------|------|-----------|
-| 1 | POST | /api/users/register | No | Cadastro |
-| 2 | POST | /api/users/login | No | Login |
-| 3 | POST | /api/users/logout | Yes | Logout |
-| 4 | GET | /api/users/me | Yes | Perfil |
-| 5 | GET | /api/contents | Yes | Listar materiais |
-| 6 | GET | /api/contents/:id | Yes | Ver material |
-| 7 | GET | /api/quizzes | Yes | Listar quizzes |
-| 8 | GET | /api/quizzes/:id | Yes | Ver quiz |
-| 9 | POST | /api/quiz-results | Yes | Submeter resultado |
-| 10 | POST | /api/uploads | Yes | Upload material |
-| 11 | GET | /api/uploads | Yes | Listar meus uploads |
-| 12 | GET | /api/uploads/:id/quiz | Yes | Quiz gerado |
-| 13 | POST | /api/flashcards | Yes | Criar flashcard |
-| 14 | GET | /api/flashcards | Yes | Listar flashcards |
-| 15 | PUT | /api/flashcards/:id | Yes | Atualizar flashcard |
-| 16 | DELETE | /api/flashcards/:id | Yes | Deletar flashcard |
-| 17 | GET | /api/flashcards/review | Yes | Fila de revisão |
-| 18 | POST | /api/flashcards/:id/review | Yes | Submeter revisão |
-| 19 | GET | /api/progress/weekly | Yes | Progresso semanal |
+| # | Methode | Endpunkt | Auth | Beschreibung |
+|---|---------|----------|------|--------------|
+| 1 | POST | /api/users/register | Nein | Registrierung |
+| 2 | POST | /api/users/login | Nein | Anmeldung |
+| 3 | POST | /api/users/logout | Ja | Abmeldung |
+| 4 | GET | /api/users/me | Ja | Profil |
+| 5 | GET | /api/contents | Ja | Materialien auflisten |
+| 6 | GET | /api/contents/:id | Ja | Material anzeigen |
+| 7 | GET | /api/quizzes | Ja | Quizzes auflisten |
+| 8 | GET | /api/quizzes/:id | Ja | Quiz anzeigen |
+| 9 | POST | /api/quiz-results | Ja | Ergebnis einreichen |
+| 10 | POST | /api/uploads | Ja | Material hochladen |
+| 11 | GET | /api/uploads | Ja | Meine Uploads auflisten |
+| 12 | GET | /api/uploads/:id/quiz | Ja | Generiertes Quiz |
+| 13 | POST | /api/flashcards | Ja | Karteikarte erstellen |
+| 14 | GET | /api/flashcards | Ja | Karteikarten auflisten |
+| 15 | PUT | /api/flashcards/:id | Ja | Karteikarte aktualisieren |
+| 16 | DELETE | /api/flashcards/:id | Ja | Karteikarte loeschen |
+| 17 | GET | /api/flashcards/review | Ja | Wiederholungswarteschlange |
+| 18 | POST | /api/flashcards/:id/review | Ja | Wiederholung einreichen |
+| 19 | GET | /api/progress/weekly | Ja | Woechentlicher Fortschritt |
 
 ---
 
-## Algoritmo SM-2 (Repetição Espaçada)
+## SM-2-Algorithmus (Verteilte Wiederholung)
 
-### Parâmetros por Flashcard
-- **interval**: dias até próxima revisão (inicial: 1)
-- **easeFactor**: fator de facilidade (inicial: 2.5, mínimo: 1.3)
-- **repetitions**: número de revisões consecutivas com quality >= 3
-- **nextReviewDate**: data da próxima revisão
+### Parameter pro Karteikarte
+- **interval**: Tage bis zur naechsten Wiederholung (Anfangswert: 1)
+- **easeFactor**: Leichtigkeitsfaktor (Anfangswert: 2.5, Minimum: 1.3)
+- **repetitions**: Anzahl aufeinanderfolgender Wiederholungen mit quality >= 3
+- **nextReviewDate**: Datum der naechsten Wiederholung
 
-### Fórmula
+### Formel
 ```
-Se quality >= 3 (resposta aceitável):
-  Se repetitions == 0: interval = 1
-  Se repetitions == 1: interval = 6
-  Senão: interval = interval * easeFactor
+Falls quality >= 3 (akzeptable Antwort):
+  Falls repetitions == 0: interval = 1
+  Falls repetitions == 1: interval = 6
+  Sonst: interval = interval * easeFactor
   repetitions++
 
-Se quality < 3 (resposta ruim):
+Falls quality < 3 (schlechte Antwort):
   repetitions = 0
   interval = 1
 
 easeFactor = easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
 easeFactor = max(1.3, easeFactor)
 
-nextReviewDate = hoje + interval dias
+nextReviewDate = heute + interval Tage
 ```
 
 ---
 
-## Referências
-- Detalhes: [components.md](components.md)
-- Métodos: [component-methods.md](component-methods.md)
-- Serviços: [services.md](services.md)
-- Dependências: [component-dependency.md](component-dependency.md)
+## Referenzen
+- Details: [components.md](components.md)
+- Methoden: [component-methods.md](component-methods.md)
+- Services: [services.md](services.md)
+- Abhaengigkeiten: [component-dependency.md](component-dependency.md)

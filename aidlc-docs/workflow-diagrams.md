@@ -1,35 +1,35 @@
-# Diagramas do Workflow AI-DLC
+# AI-DLC Workflow-Diagramme
 
-Gerados a partir do `audit.md` — documentam o fluxo completo do projeto Vestibular App.
+Generiert aus `audit.md` -- dokumentieren den vollstaendigen Ablauf des Vestibular-App-Projekts.
 
 ---
 
-## 1. Visão Geral das Fases do AI-DLC
+## 1. Uebersicht der AI-DLC-Phasen
 
 ```mermaid
 flowchart LR
     subgraph INCEPTION["🔵 INCEPTION"]
         direction TB
-        WD[Workspace Detection]
-        RA[Requirements Analysis]
+        WD[Workspace-Erkennung]
+        RA[Anforderungsanalyse]
         US[User Stories]
-        WP[Workflow Planning]
+        WP[Workflow-Planung]
         AD[Application Design]
-        UG[Units Generation]
+        UG[Einheiten-Generierung]
         WD --> RA --> US --> WP --> AD --> UG
     end
 
     subgraph CONSTRUCTION["🟢 CONSTRUCTION"]
         direction TB
-        U1[Unit 1: Core de Estudo]
-        U2[Unit 2: Prática Personalizada]
-        U3[Unit 3: Progresso e Polimento]
+        U1[Einheit 1: Lernkern]
+        U2[Einheit 2: Personalisierte Uebung]
+        U3[Einheit 3: Fortschritt und Feinschliff]
         BT[Build and Test]
         U1 --> U2 --> U3 --> BT
     end
 
     subgraph OPERATIONS["🟡 OPERATIONS"]
-        OP[Placeholder]
+        OP[Platzhalter]
     end
 
     INCEPTION --> CONSTRUCTION --> OPERATIONS
@@ -37,220 +37,220 @@ flowchart LR
 
 ---
 
-## 2. Fluxo Detalhado da Fase INCEPTION
+## 2. Detaillierter Ablauf der INCEPTION-Phase
 
 ```mermaid
 flowchart TD
-    START([Início: Pedido do Usuário]) --> WD
+    START([Start: Benutzeranfrage]) --> WD
 
-    subgraph WD["Workspace Detection"]
-        WD1[Scan workspace] --> WD2{Código existente?}
-        WD2 -->|Não| WD3[Greenfield]
-        WD2 -->|Sim| WD4[Brownfield → Reverse Engineering]
+    subgraph WD["Workspace-Erkennung"]
+        WD1[Workspace scannen] --> WD2{Vorhandener Code?}
+        WD2 -->|Nein| WD3[Greenfield]
+        WD2 -->|Ja| WD4[Brownfield -> Reverse Engineering]
     end
 
     WD3 --> RA
 
-    subgraph RA["Requirements Analysis"]
-        RA1[Criar perguntas de verificação] --> RA2[12 perguntas geradas]
-        RA2 --> RA3[Aguardar respostas do usuário]
-        RA3 --> RA4[Analisar contradições]
-        RA4 --> RA5[Gerar requirements.md]
-        RA5 --> RA6{Aprovação do usuário?}
-        RA6 -->|Sim| RA7[Aprovado]
+    subgraph RA["Anforderungsanalyse"]
+        RA1[Verifikationsfragen erstellen] --> RA2[12 Fragen generiert]
+        RA2 --> RA3[Auf Benutzerantworten warten]
+        RA3 --> RA4[Widersprueche analysieren]
+        RA4 --> RA5[requirements.md generieren]
+        RA5 --> RA6{Benutzerfreigabe?}
+        RA6 -->|Ja| RA7[Freigegeben]
     end
 
     RA7 --> US
 
     subgraph US["User Stories"]
-        US1[Avaliar necessidade de stories] --> US2[Criar plano com 5 perguntas]
-        US2 --> US3[Aguardar respostas]
-        US3 --> US4[Analisar ambiguidades]
-        US4 --> US5[Gerar personas.md + stories.md]
-        US5 --> US6{Aprovação do usuário?}
-        US6 -->|Sim| US7[Aprovado]
+        US1[Notwendigkeit fuer Stories bewerten] --> US2[Plan mit 5 Fragen erstellen]
+        US2 --> US3[Auf Antworten warten]
+        US3 --> US4[Mehrdeutigkeiten analysieren]
+        US4 --> US5[personas.md + stories.md generieren]
+        US5 --> US6{Benutzerfreigabe?}
+        US6 -->|Ja| US7[Freigegeben]
     end
 
     US7 --> WP
 
-    subgraph WP["Workflow Planning"]
-        WP1[Carregar contexto anterior] --> WP2[Determinar fases necessárias]
-        WP2 --> WP3[Gerar execution-plan.md]
-        WP3 --> WP4{Aprovação do usuário?}
-        WP4 -->|Sim| WP5[Aprovado]
+    subgraph WP["Workflow-Planung"]
+        WP1[Vorherigen Kontext laden] --> WP2[Erforderliche Phasen bestimmen]
+        WP2 --> WP3[execution-plan.md generieren]
+        WP3 --> WP4{Benutzerfreigabe?}
+        WP4 -->|Ja| WP5[Freigegeben]
     end
 
     WP5 --> AD
 
     subgraph AD["Application Design"]
-        AD1[Criar plano com 5 perguntas] --> AD2[Aguardar respostas]
-        AD2 --> AD3[Gerar 5 artefatos de design]
-        AD3 --> AD4{Aprovação do usuário?}
-        AD4 -->|Sim| AD5[Aprovado]
+        AD1[Plan mit 5 Fragen erstellen] --> AD2[Auf Antworten warten]
+        AD2 --> AD3[5 Design-Artefakte generieren]
+        AD3 --> AD4{Benutzerfreigabe?}
+        AD4 -->|Ja| AD5[Freigegeben]
     end
 
     AD5 --> UG
 
-    subgraph UG["Units Generation"]
-        UG1[Criar plano com 3 perguntas] --> UG2[Aguardar respostas]
-        UG2 --> UG3[Gerar 3 unidades de trabalho]
-        UG3 --> UG4{Aprovação do usuário?}
-        UG4 -->|Sim| UG5[Aprovado]
+    subgraph UG["Einheiten-Generierung"]
+        UG1[Plan mit 3 Fragen erstellen] --> UG2[Auf Antworten warten]
+        UG2 --> UG3[3 Arbeitseinheiten generieren]
+        UG3 --> UG4{Benutzerfreigabe?}
+        UG4 -->|Ja| UG5[Freigegeben]
     end
 
-    UG5 --> CONST([→ CONSTRUCTION])
+    UG5 --> CONST([-> CONSTRUCTION])
 ```
 
 ---
 
-## 3. Fluxo por Unidade na Fase CONSTRUCTION
+## 3. Ablauf pro Einheit in der CONSTRUCTION-Phase
 
 ```mermaid
 flowchart TD
-    START([Início da Unidade]) --> FD
+    START([Start der Einheit]) --> FD
 
     subgraph FD["Functional Design"]
-        FD1[Criar perguntas de design] --> FD2[Aguardar respostas]
-        FD2 --> FD3[Gerar artefatos]
-        FD3 --> FD4{Aprovação?}
-        FD4 -->|Sim| FD5[Aprovado]
+        FD1[Design-Fragen erstellen] --> FD2[Auf Antworten warten]
+        FD2 --> FD3[Artefakte generieren]
+        FD3 --> FD4{Freigabe?}
+        FD4 -->|Ja| FD5[Freigegeben]
     end
 
     FD5 --> NFR_REQ
 
     subgraph NFR_REQ["NFR Requirements"]
-        NR1[Criar perguntas técnicas] --> NR2[Aguardar respostas]
-        NR2 --> NR3[Gerar nfr-requirements.md + tech-stack-decisions.md]
-        NR3 --> NR4{Aprovação?}
-        NR4 -->|Sim| NR5[Aprovado]
+        NR1[Technische Fragen erstellen] --> NR2[Auf Antworten warten]
+        NR2 --> NR3[nfr-requirements.md + tech-stack-decisions.md generieren]
+        NR3 --> NR4{Freigabe?}
+        NR4 -->|Ja| NR5[Freigegeben]
     end
 
     NR5 --> NFR_DES
 
     subgraph NFR_DES["NFR Design"]
-        ND1[Derivar padrões de NFR Req] --> ND2[Gerar nfr-design-patterns.md + logical-components.md]
-        ND2 --> ND3{Aprovação?}
-        ND3 -->|Sim| ND4[Aprovado]
+        ND1[Muster aus NFR Req ableiten] --> ND2[nfr-design-patterns.md + logical-components.md generieren]
+        ND2 --> ND3{Freigabe?}
+        ND3 -->|Ja| ND4[Freigegeben]
     end
 
     ND4 --> CG
 
     subgraph CG["Code Generation"]
-        CG1[Criar plano detalhado com steps] --> CG2{Aprovação do plano?}
-        CG2 -->|Sim| CG3[Executar geração de código]
-        CG3 --> CG4[Backend + Frontend + Config]
-        CG4 --> CG5{Aprovação?}
-        CG5 -->|Sim| CG6[Aprovado]
+        CG1[Detaillierten Plan mit Schritten erstellen] --> CG2{Planfreigabe?}
+        CG2 -->|Ja| CG3[Codegenerierung ausfuehren]
+        CG3 --> CG4[Backend + Frontend + Konfiguration]
+        CG4 --> CG5{Freigabe?}
+        CG5 -->|Ja| CG6[Freigegeben]
     end
 
-    CG6 --> NEXT([→ Próxima Unidade ou Build and Test])
+    CG6 --> NEXT([-> Naechste Einheit oder Build and Test])
 ```
 
 ---
 
-## 4. Linha do Tempo Completa — Perguntas, Respostas e Aprovações
+## 4. Vollstaendige Zeitleiste -- Fragen, Antworten und Freigaben
 
 ```mermaid
 sequenceDiagram
-    participant U as Usuário
+    participant U as Benutzer
     participant AI as AI-DLC
-    participant FS as Sistema de Arquivos
+    participant FS as Dateisystem
 
-    Note over U,FS: 🔵 INCEPTION PHASE
+    Note over U,FS: 🔵 INCEPTION-PHASE
 
     U->>AI: "Usando AI-DLC, me auxilie a desenvolver..."
-    AI->>FS: Scan workspace → Greenfield
-    AI->>FS: Criar aidlc-state.md
+    AI->>FS: Workspace scannen -> Greenfield
+    AI->>FS: aidlc-state.md erstellen
 
     rect rgb(200, 220, 255)
-        Note over U,AI: Requirements Analysis
-        AI->>FS: Criar requirement-verification-questions.md (12 perguntas)
-        AI->>U: Apresentar perguntas
-        U->>AI: "Respondido" (12 respostas)
-        AI->>FS: Gerar requirements.md
-        AI->>U: Solicitar aprovação
+        Note over U,AI: Anforderungsanalyse
+        AI->>FS: requirement-verification-questions.md erstellen (12 Fragen)
+        AI->>U: Fragen praesentieren
+        U->>AI: "Respondido" (12 Antworten)
+        AI->>FS: requirements.md generieren
+        AI->>U: Freigabe anfordern
         U->>AI: "prossiga para user stories" ✅
     end
 
     rect rgb(200, 220, 255)
         Note over U,AI: User Stories
-        AI->>FS: Criar story-generation-plan.md (5 perguntas)
-        AI->>U: Apresentar perguntas
-        U->>AI: "Respondido" (5 respostas)
-        AI->>FS: Gerar personas.md + stories.md
-        AI->>U: Solicitar aprovação
+        AI->>FS: story-generation-plan.md erstellen (5 Fragen)
+        AI->>U: Fragen praesentieren
+        U->>AI: "Respondido" (5 Antworten)
+        AI->>FS: personas.md + stories.md generieren
+        AI->>U: Freigabe anfordern
         U->>AI: "pode continuar" ✅
     end
 
     rect rgb(200, 220, 255)
-        Note over U,AI: Workflow Planning
-        AI->>FS: Gerar execution-plan.md
-        AI->>U: Solicitar aprovação
+        Note over U,AI: Workflow-Planung
+        AI->>FS: execution-plan.md generieren
+        AI->>U: Freigabe anfordern
         U->>AI: "pode continuar" ✅
     end
 
     rect rgb(200, 220, 255)
         Note over U,AI: Application Design
-        AI->>FS: Criar application-design-plan.md (5 perguntas)
-        AI->>U: Apresentar perguntas
-        U->>AI: "RESPONDIDO" (5 respostas)
-        AI->>FS: Gerar 5 artefatos de design
-        AI->>U: Solicitar aprovação
+        AI->>FS: application-design-plan.md erstellen (5 Fragen)
+        AI->>U: Fragen praesentieren
+        U->>AI: "RESPONDIDO" (5 Antworten)
+        AI->>FS: 5 Design-Artefakte generieren
+        AI->>U: Freigabe anfordern
         U->>AI: "pode continuar" ✅
     end
 
     rect rgb(200, 220, 255)
-        Note over U,AI: Units Generation
-        AI->>FS: Criar unit-of-work-plan.md (3 perguntas)
-        AI->>U: Apresentar perguntas
-        U->>AI: "Respondido" (3 respostas)
-        AI->>FS: Gerar 3 unidades de trabalho
-        AI->>U: Solicitar aprovação
+        Note over U,AI: Einheiten-Generierung
+        AI->>FS: unit-of-work-plan.md erstellen (3 Fragen)
+        AI->>U: Fragen praesentieren
+        U->>AI: "Respondido" (3 Antworten)
+        AI->>FS: 3 Arbeitseinheiten generieren
+        AI->>U: Freigabe anfordern
         U->>AI: "pode continuar" ✅
     end
 
-    Note over U,FS: 🟢 CONSTRUCTION PHASE
+    Note over U,FS: 🟢 CONSTRUCTION-PHASE
 
     rect rgb(200, 255, 200)
-        Note over U,AI: Unit 1 — Core de Estudo
-        AI->>FS: Functional Design (3 perguntas)
-        U->>AI: "Respondido" → "pode continuar" ✅
-        AI->>FS: NFR Requirements (4 perguntas)
-        U->>AI: "Respondido" → "pode continuar" ✅
-        AI->>FS: NFR Design (sem perguntas)
+        Note over U,AI: Einheit 1 -- Lernkern
+        AI->>FS: Functional Design (3 Fragen)
+        U->>AI: "Respondido" -> "pode continuar" ✅
+        AI->>FS: NFR Requirements (4 Fragen)
+        U->>AI: "Respondido" -> "pode continuar" ✅
+        AI->>FS: NFR Design (keine Fragen)
         U->>AI: "ok!" ✅
-        AI->>FS: Code Gen Plan (16 steps)
+        AI->>FS: Code Gen Plan (16 Schritte)
         U->>AI: "pode prosseguir" ✅
-        AI->>FS: Code Gen Execution (backend + frontend)
+        AI->>FS: Code Gen Ausfuehrung (Backend + Frontend)
         U->>AI: "proxima unit" ✅
     end
 
     rect rgb(200, 255, 200)
-        Note over U,AI: Unit 2 — Prática Personalizada
+        Note over U,AI: Einheit 2 -- Personalisierte Uebung
         AI->>FS: Functional Design + NFR + Code Gen
         U->>AI: "proxima unit" ✅
     end
 
     rect rgb(200, 255, 200)
-        Note over U,AI: Unit 3 — Progresso e Polimento
+        Note over U,AI: Einheit 3 -- Fortschritt und Feinschliff
         AI->>FS: Functional Design + NFR + Code Gen
         U->>AI: "pode prosseguir para build e test" ✅
     end
 
     rect rgb(255, 255, 200)
         Note over U,AI: Build and Test
-        AI->>FS: Gerar instruções de build e teste
-        Note over AI: Workflow AI-DLC Completo ✅
+        AI->>FS: Build- und Testanweisungen generieren
+        Note over AI: AI-DLC-Workflow abgeschlossen ✅
     end
 ```
 
 ---
 
-## 5. Mapa de Artefatos Gerados por Estágio
+## 5. Karte der generierten Artefakte nach Phase
 
 ```mermaid
 flowchart LR
-    subgraph INCEPTION_ARTIFACTS["Artefatos INCEPTION"]
+    subgraph INCEPTION_ARTIFACTS["INCEPTION-Artefakte"]
         direction TB
         A1[aidlc-state.md]
         A2[requirement-verification-questions.md]
@@ -272,7 +272,7 @@ flowchart LR
         A18[unit-of-work-story-map.md]
     end
 
-    subgraph CONSTRUCTION_ARTIFACTS["Artefatos CONSTRUCTION"]
+    subgraph CONSTRUCTION_ARTIFACTS["CONSTRUCTION-Artefakte"]
         direction TB
         B1[unit-1-functional-design-plan.md]
         B2[domain-entities.md]
@@ -285,8 +285,8 @@ flowchart LR
         B9[nfr-design-patterns.md]
         B10[logical-components.md]
         B11[unit-1-code-generation-plan.md]
-        B12[Código Backend - Java/Spring Boot]
-        B13[Código Frontend - React]
+        B12[Code Backend - Java/Spring Boot]
+        B13[Code Frontend - React]
         B14[build-instructions.md]
         B15[unit-test-instructions.md]
         B16[integration-test-instructions.md]
@@ -296,102 +296,102 @@ flowchart LR
 
 ---
 
-## 6. Resumo de Decisões do Usuário
+## 6. Zusammenfassung der Benutzerentscheidungen
 
 ```mermaid
 flowchart TD
-    subgraph DECISIONS["Decisões-Chave do Projeto"]
+    subgraph DECISIONS["Wichtige Projektentscheidungen"]
         direction TB
-        D1["Auth: Email/Senha com sessão in-memory"]
-        D2["Conteúdo: Seed data (não CMS)"]
-        D3["Quiz: Rule-based generation"]
-        D4["Flashcards: CRUD + SM-2 spaced repetition"]
+        D1["Auth: E-Mail/Passwort mit In-Memory-Session"]
+        D2["Inhalte: Seed-Daten (kein CMS)"]
+        D3["Quiz: Regelbasierte Generierung"]
+        D4["Karteikarten: CRUD + SM-2 verteilte Wiederholung"]
         D5["Backend: Spring Boot + Java 21 + Maven"]
         D6["Frontend: CRA + useState/useContext"]
         D7["DB: SQLite + Spring Data JPA"]
-        D8["Idioma: pt-BR + estrutura i18n"]
-        D9["Segurança: Extension habilitada"]
-        D10["PBT: Extension habilitada (full)"]
-        D11["Decomposição: 3 unidades verticais por feature"]
-        D12["Priorização: Valor primeiro"]
-        D13["Quiz UX: Uma pergunta por vez com feedback"]
-        D14["Algoritmo: SM-2 para repetição espaçada"]
+        D8["Sprache: pt-BR + i18n-Struktur"]
+        D9["Sicherheit: Extension aktiviert"]
+        D10["PBT: Extension aktiviert (vollstaendig)"]
+        D11["Zerlegung: 3 vertikale Einheiten nach Feature"]
+        D12["Priorisierung: Wert zuerst"]
+        D13["Quiz-UX: Eine Frage auf einmal mit Feedback"]
+        D14["Algorithmus: SM-2 fuer verteilte Wiederholung"]
     end
 ```
 
 ---
 
-## 7. Fluxo de Aprovações (Gate Pattern)
+## 7. Freigabeablauf (Gate Pattern)
 
 ```mermaid
 stateDiagram-v2
     [*] --> WorkspaceDetection
-    WorkspaceDetection --> RequirementsAnalysis: Auto
+    WorkspaceDetection --> RequirementsAnalysis: Automatisch
 
-    RequirementsAnalysis --> RequirementsGate: Artefatos prontos
+    RequirementsAnalysis --> RequirementsGate: Artefakte bereit
     RequirementsGate --> UserStories: "prossiga para user stories" ✅
 
-    UserStories --> StoriesGate: Artefatos prontos
+    UserStories --> StoriesGate: Artefakte bereit
     StoriesGate --> WorkflowPlanning: "pode continuar" ✅
 
-    WorkflowPlanning --> PlanningGate: Plano pronto
+    WorkflowPlanning --> PlanningGate: Plan bereit
     PlanningGate --> ApplicationDesign: "pode continuar" ✅
 
-    ApplicationDesign --> DesignGate: Artefatos prontos
+    ApplicationDesign --> DesignGate: Artefakte bereit
     DesignGate --> UnitsGeneration: "pode continuar" ✅
 
-    UnitsGeneration --> UnitsGate: Unidades definidas
+    UnitsGeneration --> UnitsGate: Einheiten definiert
     UnitsGate --> Unit1_FD: "pode continuar" ✅
 
-    Unit1_FD --> Unit1_FD_Gate: Artefatos prontos
+    Unit1_FD --> Unit1_FD_Gate: Artefakte bereit
     Unit1_FD_Gate --> Unit1_NFR_Req: "pode continuar" ✅
 
-    Unit1_NFR_Req --> Unit1_NFR_Gate: Artefatos prontos
+    Unit1_NFR_Req --> Unit1_NFR_Gate: Artefakte bereit
     Unit1_NFR_Gate --> Unit1_NFR_Design: "pode continuar" ✅
 
-    Unit1_NFR_Design --> Unit1_NFR_D_Gate: Artefatos prontos
+    Unit1_NFR_Design --> Unit1_NFR_D_Gate: Artefakte bereit
     Unit1_NFR_D_Gate --> Unit1_CodeGen_Plan: "ok!" ✅
 
-    Unit1_CodeGen_Plan --> Unit1_CG_Plan_Gate: Plano pronto
+    Unit1_CodeGen_Plan --> Unit1_CG_Plan_Gate: Plan bereit
     Unit1_CG_Plan_Gate --> Unit1_CodeGen_Exec: "pode prosseguir" ✅
 
-    Unit1_CodeGen_Exec --> Unit1_CG_Gate: Código gerado
+    Unit1_CodeGen_Exec --> Unit1_CG_Gate: Code generiert
     Unit1_CG_Gate --> Unit2: "proxima unit" ✅
 
-    Unit2 --> Unit2_Gate: Código gerado
+    Unit2 --> Unit2_Gate: Code generiert
     Unit2_Gate --> Unit3: "proxima unit" ✅
 
-    Unit3 --> Unit3_Gate: Código gerado
+    Unit3 --> Unit3_Gate: Code generiert
     Unit3_Gate --> BuildAndTest: "pode prosseguir para build e test" ✅
 
-    BuildAndTest --> [*]: Workflow Completo ✅
+    BuildAndTest --> [*]: Workflow abgeschlossen ✅
 ```
 
 ---
 
-## 8. Estatísticas do Workflow
+## 8. Workflow-Statistiken
 
-| Métrica | Valor |
-|---------|-------|
-| Total de estágios executados | 15 |
-| Total de perguntas feitas ao usuário | 32 |
-| Total de aprovações solicitadas | 12 |
-| Total de artefatos de documentação | ~35 |
-| Unidades de trabalho | 3 |
-| Fases do workflow | 3 (Inception, Construction, Operations) |
-| Extensions habilitadas | 2 (Security Baseline, PBT Full) |
-| Tipo de projeto | Greenfield |
-| Estágios pulados | 2 (Reverse Engineering, Infrastructure Design) |
+| Metrik | Wert |
+|--------|------|
+| Gesamtzahl ausgefuehrter Phasen | 15 |
+| Gesamtzahl gestellter Fragen an den Benutzer | 32 |
+| Gesamtzahl angeforderter Freigaben | 12 |
+| Gesamtzahl der Dokumentationsartefakte | ~35 |
+| Arbeitseinheiten | 3 |
+| Workflow-Phasen | 3 (Inception, Construction, Operations) |
+| Aktivierte Extensions | 2 (Security Baseline, PBT Full) |
+| Projekttyp | Greenfield |
+| Uebersprungene Phasen | 2 (Reverse Engineering, Infrastructure Design) |
 
 ---
 
-## Legenda
+## Legende
 
-| Símbolo | Significado |
-|---------|-------------|
-| 🔵 | Fase INCEPTION (planejamento) |
-| 🟢 | Fase CONSTRUCTION (implementação) |
-| 🟡 | Fase OPERATIONS (placeholder) |
-| ✅ | Aprovação do usuário |
-| → | Transição automática |
-| ⏸️ | Gate de aprovação (aguarda usuário) |
+| Symbol | Bedeutung |
+|--------|-----------|
+| 🔵 | INCEPTION-Phase (Planung) |
+| 🟢 | CONSTRUCTION-Phase (Implementierung) |
+| 🟡 | OPERATIONS-Phase (Platzhalter) |
+| ✅ | Benutzerfreigabe |
+| -> | Automatischer Uebergang |
+| ⏸️ | Freigabe-Gate (wartet auf Benutzer) |

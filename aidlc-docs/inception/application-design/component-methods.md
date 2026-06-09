@@ -1,139 +1,139 @@
-# Component Methods — Plataforma de Estudo para Vestibular
+# Komponentenmethoden -- Lernplattform fuer Vestibular
 
-> **Nota**: Regras de negócio detalhadas serão definidas em Functional Design (CONSTRUCTION phase). Aqui estão as assinaturas de alto nível.
+> **Hinweis**: Detaillierte Geschaeftsregeln werden im Functional Design (CONSTRUCTION-Phase) definiert. Hier stehen die uebergeordneten Signaturen.
 
-## Backend — Controllers
+## Backend -- Controller
 
 ### AuthController
-| Método | HTTP | Endpoint | Input | Output |
-|--------|------|----------|-------|--------|
-| register | POST | /api/users/register | RegisterDTO (nome, email, senha) | UserDTO |
-| login | POST | /api/users/login | LoginDTO (email, senha) | TokenDTO |
-| logout | POST | /api/users/logout | - (session cookie) | void |
-| getProfile | GET | /api/users/me | - (auth header) | UserDTO |
+| Methode | HTTP | Endpunkt | Eingabe | Ausgabe |
+|---------|------|----------|---------|---------|
+| register | POST | /api/users/register | RegisterDTO (Name, E-Mail, Passwort) | UserDTO |
+| login | POST | /api/users/login | LoginDTO (E-Mail, Passwort) | TokenDTO |
+| logout | POST | /api/users/logout | - (Session-Cookie) | void |
+| getProfile | GET | /api/users/me | - (Auth-Header) | UserDTO |
 
 ### ContentController
-| Método | HTTP | Endpoint | Input | Output |
-|--------|------|----------|-------|--------|
-| listByDiscipline | GET | /api/contents?discipline={d} | discipline (query param) | List of ContentSummaryDTO |
-| getById | GET | /api/contents/{id} | id (path param) | ContentDTO |
+| Methode | HTTP | Endpunkt | Eingabe | Ausgabe |
+|---------|------|----------|---------|---------|
+| listByDiscipline | GET | /api/contents?discipline={d} | discipline (Query-Parameter) | Liste von ContentSummaryDTO |
+| getById | GET | /api/contents/{id} | id (Pfad-Parameter) | ContentDTO |
 
 ### QuizController
-| Método | HTTP | Endpoint | Input | Output |
-|--------|------|----------|-------|--------|
-| listByDiscipline | GET | /api/quizzes?discipline={d} | discipline (query param) | List of QuizSummaryDTO |
-| getById | GET | /api/quizzes/{id} | id (path param) | QuizDTO (com questões) |
-| submitResult | POST | /api/quiz-results | QuizResultDTO (quizId, respostas) | QuizResultResponseDTO |
+| Methode | HTTP | Endpunkt | Eingabe | Ausgabe |
+|---------|------|----------|---------|---------|
+| listByDiscipline | GET | /api/quizzes?discipline={d} | discipline (Query-Parameter) | Liste von QuizSummaryDTO |
+| getById | GET | /api/quizzes/{id} | id (Pfad-Parameter) | QuizDTO (mit Fragen) |
+| submitResult | POST | /api/quiz-results | QuizResultDTO (quizId, Antworten) | QuizResultResponseDTO |
 
 ### UploadController
-| Método | HTTP | Endpoint | Input | Output |
-|--------|------|----------|-------|--------|
-| uploadMaterial | POST | /api/uploads | file (multipart) | UploadedMaterialDTO |
-| listMyMaterials | GET | /api/uploads | - (auth) | List of UploadedMaterialDTO |
-| getGeneratedQuiz | GET | /api/uploads/{id}/quiz | materialId (path) | List of GeneratedQuestionDTO |
+| Methode | HTTP | Endpunkt | Eingabe | Ausgabe |
+|---------|------|----------|---------|---------|
+| uploadMaterial | POST | /api/uploads | file (Multipart) | UploadedMaterialDTO |
+| listMyMaterials | GET | /api/uploads | - (Auth) | Liste von UploadedMaterialDTO |
+| getGeneratedQuiz | GET | /api/uploads/{id}/quiz | materialId (Pfad) | Liste von GeneratedQuestionDTO |
 
 ### FlashcardController
-| Método | HTTP | Endpoint | Input | Output |
-|--------|------|----------|-------|--------|
-| create | POST | /api/flashcards | FlashcardCreateDTO (frente, verso, disciplina) | FlashcardDTO |
-| list | GET | /api/flashcards | - (auth) | List of FlashcardDTO |
+| Methode | HTTP | Endpunkt | Eingabe | Ausgabe |
+|---------|------|----------|---------|---------|
+| create | POST | /api/flashcards | FlashcardCreateDTO (Vorderseite, Rueckseite, Fachbereich) | FlashcardDTO |
+| list | GET | /api/flashcards | - (Auth) | Liste von FlashcardDTO |
 | update | PUT | /api/flashcards/{id} | FlashcardUpdateDTO | FlashcardDTO |
-| delete | DELETE | /api/flashcards/{id} | id (path) | void |
-| getReviewQueue | GET | /api/flashcards/review | - (auth) | List of FlashcardDTO (pendentes) |
-| submitReview | POST | /api/flashcards/{id}/review | ReviewDTO (quality: 0-5) | FlashcardDTO (atualizado) |
+| delete | DELETE | /api/flashcards/{id} | id (Pfad) | void |
+| getReviewQueue | GET | /api/flashcards/review | - (Auth) | Liste von FlashcardDTO (ausstehend) |
+| submitReview | POST | /api/flashcards/{id}/review | ReviewDTO (quality: 0-5) | FlashcardDTO (aktualisiert) |
 
 ### ProgressController
-| Método | HTTP | Endpoint | Input | Output |
-|--------|------|----------|-------|--------|
-| getWeeklyProgress | GET | /api/progress/weekly | - (auth) | WeeklyProgressDTO |
+| Methode | HTTP | Endpunkt | Eingabe | Ausgabe |
+|---------|------|----------|---------|---------|
+| getWeeklyProgress | GET | /api/progress/weekly | - (Auth) | WeeklyProgressDTO |
 
 ---
 
-## Backend — Services
+## Backend -- Services
 
 ### AuthService
-| Método | Input | Output | Propósito |
-|--------|-------|--------|-----------|
-| register(dto) | RegisterDTO | User | Criar usuário com senha hasheada |
-| authenticate(dto) | LoginDTO | Token | Validar credenciais, gerar token/sessão |
-| invalidateSession(token) | String | void | Encerrar sessão |
-| getCurrentUser(token) | String | User | Buscar usuário pela sessão |
+| Methode | Eingabe | Ausgabe | Zweck |
+|---------|---------|---------|-------|
+| register(dto) | RegisterDTO | User | Benutzer mit gehashtem Passwort erstellen |
+| authenticate(dto) | LoginDTO | Token | Zugangsdaten validieren, Token/Session generieren |
+| invalidateSession(token) | String | void | Session beenden |
+| getCurrentUser(token) | String | User | Benutzer ueber Session abrufen |
 
 ### ContentService
-| Método | Input | Output | Propósito |
-|--------|-------|--------|-----------|
-| findByDiscipline(discipline) | String | List of Content | Listar materiais por disciplina |
-| findById(id, userId) | Long, Long | Content | Buscar material e registrar acesso |
+| Methode | Eingabe | Ausgabe | Zweck |
+|---------|---------|---------|-------|
+| findByDiscipline(discipline) | String | Liste von Content | Materialien nach Fachbereich auflisten |
+| findById(id, userId) | Long, Long | Content | Material abrufen und Zugriff aufzeichnen |
 
 ### QuizService
-| Método | Input | Output | Propósito |
-|--------|-------|--------|-----------|
-| findByDiscipline(discipline) | String | List of Quiz | Listar quizzes por disciplina |
-| findById(id) | Long | Quiz | Buscar quiz com questões |
-| submitResult(userId, dto) | Long, QuizResultDTO | QuizResult | Calcular e salvar resultado |
+| Methode | Eingabe | Ausgabe | Zweck |
+|---------|---------|---------|-------|
+| findByDiscipline(discipline) | String | Liste von Quiz | Quizzes nach Fachbereich auflisten |
+| findById(id) | Long | Quiz | Quiz mit Fragen abrufen |
+| submitResult(userId, dto) | Long, QuizResultDTO | QuizResult | Ergebnis berechnen und speichern |
 
 ### QuizGeneratorService
-| Método | Input | Output | Propósito |
-|--------|-------|--------|-----------|
-| generateFromText(text, materialId) | String, Long | List of GeneratedQuestion | Gerar questões cloze e V/F |
-| extractSentences(text) | String | List of String | Extrair sentenças do texto |
-| generateCloze(sentence) | String | GeneratedQuestion | Gerar questão de lacuna |
-| generateTrueFalse(sentence) | String | GeneratedQuestion | Gerar questão V/F |
+| Methode | Eingabe | Ausgabe | Zweck |
+|---------|---------|---------|-------|
+| generateFromText(text, materialId) | String, Long | Liste von GeneratedQuestion | Lueckentext- und Wahr/Falsch-Fragen generieren |
+| extractSentences(text) | String | Liste von String | Saetze aus Text extrahieren |
+| generateCloze(sentence) | String | GeneratedQuestion | Lueckentextfrage generieren |
+| generateTrueFalse(sentence) | String | GeneratedQuestion | Wahr/Falsch-Frage generieren |
 
 ### FlashcardService
-| Método | Input | Output | Propósito |
-|--------|-------|--------|-----------|
-| create(userId, dto) | Long, FlashcardCreateDTO | Flashcard | Criar flashcard |
-| findByUser(userId) | Long | List of Flashcard | Listar flashcards do usuário |
-| update(id, userId, dto) | Long, Long, FlashcardUpdateDTO | Flashcard | Atualizar flashcard |
-| delete(id, userId) | Long, Long | void | Deletar flashcard |
-| getReviewQueue(userId) | Long | List of Flashcard | Cards com nextReview <= hoje |
-| submitReview(id, userId, quality) | Long, Long, int | Flashcard | Aplicar SM-2 e atualizar |
+| Methode | Eingabe | Ausgabe | Zweck |
+|---------|---------|---------|-------|
+| create(userId, dto) | Long, FlashcardCreateDTO | Flashcard | Karteikarte erstellen |
+| findByUser(userId) | Long | Liste von Flashcard | Karteikarten des Benutzers auflisten |
+| update(id, userId, dto) | Long, Long, FlashcardUpdateDTO | Flashcard | Karteikarte aktualisieren |
+| delete(id, userId) | Long, Long | void | Karteikarte loeschen |
+| getReviewQueue(userId) | Long | Liste von Flashcard | Karten mit nextReview <= heute |
+| submitReview(id, userId, quality) | Long, Long, int | Flashcard | SM-2 anwenden und aktualisieren |
 
 ### ProgressService
-| Método | Input | Output | Propósito |
-|--------|-------|--------|-----------|
-| getWeeklyProgress(userId) | Long | WeeklyProgress | Calcular métricas dos últimos 7 dias |
+| Methode | Eingabe | Ausgabe | Zweck |
+|---------|---------|---------|-------|
+| getWeeklyProgress(userId) | Long | WeeklyProgress | Metriken der letzten 7 Tage berechnen |
 
 ---
 
-## Frontend — Hooks
+## Frontend -- Hooks
 
 ### useAuth
-| Método/Estado | Tipo | Propósito |
-|--------------|------|-----------|
-| user | User or null | Usuário logado atual |
-| isAuthenticated | boolean | Se está autenticado |
-| login(email, password) | async function | Fazer login |
-| register(name, email, password) | async function | Cadastrar |
-| logout() | async function | Fazer logout |
+| Methode/Status | Typ | Zweck |
+|---------------|-----|-------|
+| user | User oder null | Aktuell angemeldeter Benutzer |
+| isAuthenticated | boolean | Ob authentifiziert |
+| login(email, password) | async function | Anmelden |
+| register(name, email, password) | async function | Registrieren |
+| logout() | async function | Abmelden |
 
 ### useApi
-| Método | Tipo | Propósito |
-|--------|------|-----------|
-| get(url) | async function | GET com auth header |
-| post(url, data) | async function | POST com auth header |
-| put(url, data) | async function | PUT com auth header |
-| del(url) | async function | DELETE com auth header |
-| loading | boolean | Estado de carregamento |
-| error | string or null | Mensagem de erro |
+| Methode | Typ | Zweck |
+|---------|-----|-------|
+| get(url) | async function | GET mit Auth-Header |
+| post(url, data) | async function | POST mit Auth-Header |
+| put(url, data) | async function | PUT mit Auth-Header |
+| del(url) | async function | DELETE mit Auth-Header |
+| loading | boolean | Ladezustand |
+| error | string oder null | Fehlermeldung |
 
 ### useQuiz
-| Método/Estado | Tipo | Propósito |
-|--------------|------|-----------|
-| currentQuestion | number | Índice da questão atual |
-| answers | Map | Respostas selecionadas |
-| selectAnswer(questionId, answer) | function | Registrar resposta |
-| nextQuestion() | function | Avançar para próxima |
-| submitQuiz() | async function | Enviar respostas |
-| result | QuizResult or null | Resultado após submit |
+| Methode/Status | Typ | Zweck |
+|---------------|-----|-------|
+| currentQuestion | number | Index der aktuellen Frage |
+| answers | Map | Ausgewaehlte Antworten |
+| selectAnswer(questionId, answer) | function | Antwort registrieren |
+| nextQuestion() | function | Zur naechsten Frage |
+| submitQuiz() | async function | Antworten absenden |
+| result | QuizResult oder null | Ergebnis nach Absenden |
 
 ### useFlashcardReview
-| Método/Estado | Tipo | Propósito |
-|--------------|------|-----------|
-| currentCard | Flashcard or null | Card atual da revisão |
-| isFlipped | boolean | Se está mostrando verso |
-| flip() | function | Virar card |
-| submitQuality(quality) | async function | Enviar avaliação (0-5) |
-| remaining | number | Cards restantes na sessão |
-| completed | boolean | Se sessão terminou |
+| Methode/Status | Typ | Zweck |
+|---------------|-----|-------|
+| currentCard | Flashcard oder null | Aktuelle Karte der Wiederholung |
+| isFlipped | boolean | Ob Rueckseite angezeigt wird |
+| flip() | function | Karte umdrehen |
+| submitQuality(quality) | async function | Bewertung absenden (0-5) |
+| remaining | number | Verbleibende Karten in der Sitzung |
+| completed | boolean | Ob Sitzung beendet |

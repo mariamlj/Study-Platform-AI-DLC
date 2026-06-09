@@ -1,72 +1,72 @@
-# NFR Requirements Plan — Unit 1: Core de Estudo
+# NFR Requirements Plan -- Einheit 1: Lernkern
 
-## Context
-NFRs de alto nível já definidos em requirements.md (NFR-01 a NFR-06). Este stage detalha decisões técnicas específicas para implementação.
+## Kontext
+Uebergeordnete NFRs bereits in requirements.md definiert (NFR-01 bis NFR-06). Diese Phase detailliert spezifische technische Entscheidungen fuer die Implementierung.
 
 ---
 
-## Clarifying Questions
+## Klaerungsfragen
 
-Por favor, responda as perguntas abaixo preenchendo a letra da opção escolhida após a tag [Answer]:
+Bitte beantworten Sie die folgenden Fragen, indem Sie den Buchstaben der gewaehlten Option nach dem Tag [Answer] eintragen:
 
-### Question 1
-Sobre a versão do Java para o backend Spring Boot:
+### Frage 1
+Bezueglich der Java-Version fuer das Spring Boot Backend:
 
-A) Java 17 (LTS, amplamente suportado, mínimo para Spring Boot 3.x)
+A) Java 17 (LTS, breit unterstuetzt, Minimum fuer Spring Boot 3.x)
 
-B) Java 21 (LTS mais recente, virtual threads, pattern matching)
+B) Java 21 (neuestes LTS, Virtual Threads, Pattern Matching)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
-### Question 2
-Sobre o build tool do backend:
+### Frage 2
+Bezueglich des Build-Tools fuer das Backend:
 
-A) Maven (XML, mais comum, vasta documentação)
+A) Maven (XML, am weitesten verbreitet, umfangreiche Dokumentation)
 
-B) Gradle (Groovy/Kotlin DSL, mais conciso, builds mais rápidos)
+B) Gradle (Groovy/Kotlin DSL, kompakter, schnellere Builds)
 
-X) Other (please describe after [Answer]: tag below)
-
-[Answer]: A
-
-### Question 3
-Sobre o acesso a dados com SQLite no Spring Boot:
-
-A) Spring Data JPA + Hibernate (ORM completo, entities anotadas, queries derivadas)
-
-B) Spring JDBC Template (SQL direto, mais controle, menos abstração)
-
-C) JOOQ (type-safe SQL, geração de código a partir do schema)
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 4
-Sobre logging no backend:
+### Frage 3
+Bezueglich des Datenzugriffs mit SQLite in Spring Boot:
 
-A) SLF4J + Logback (padrão Spring Boot, configuração XML)
+A) Spring Data JPA + Hibernate (vollstaendiges ORM, annotierte Entities, abgeleitete Queries)
 
-B) SLF4J + Log4j2 (mais features, async logging)
+B) Spring JDBC Template (direktes SQL, mehr Kontrolle, weniger Abstraktion)
 
-X) Other (please describe after [Answer]: tag below)
+C) JOOQ (typsicheres SQL, Code-Generierung aus dem Schema)
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
+
+[Answer]: A
+
+### Frage 4
+Bezueglich Logging im Backend:
+
+A) SLF4J + Logback (Spring Boot Standard, XML-Konfiguration)
+
+B) SLF4J + Log4j2 (mehr Features, Async-Logging)
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
 ---
 
-## Execution Plan
+## Ausfuehrungsplan
 
-### Phase 1: NFR Assessment
-- [x] Detalhar requisitos de performance para Unit 1
-- [x] Detalhar requisitos de segurança para Unit 1
-- [x] Detalhar requisitos de testabilidade (PBT-09 framework selection)
-- [x] Documentar em nfr-requirements.md
+### Phase 1: NFR-Bewertung
+- [x] Performance-Anforderungen fuer Einheit 1 detaillieren
+- [x] Sicherheitsanforderungen fuer Einheit 1 detaillieren
+- [x] Testbarkeitsanforderungen detaillieren (PBT-09 Framework-Auswahl)
+- [x] In nfr-requirements.md dokumentieren
 
-### Phase 2: Tech Stack Decisions
-- [x] Definir versões específicas de todas as dependências
-- [x] Definir configurações de segurança (headers, CORS, session)
-- [x] Definir frameworks de teste (JUnit 5, jqwik, Jest, fast-check)
-- [x] Documentar em tech-stack-decisions.md
+### Phase 2: Tech-Stack-Entscheidungen
+- [x] Spezifische Versionen aller Abhaengigkeiten festlegen
+- [x] Sicherheitskonfigurationen definieren (Header, CORS, Session)
+- [x] Test-Frameworks definieren (JUnit 5, jqwik, Jest, fast-check)
+- [x] In tech-stack-decisions.md dokumentieren

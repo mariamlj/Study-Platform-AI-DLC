@@ -1,124 +1,124 @@
-# Units of Work — Plataforma de Estudo para Vestibular
+# Arbeitseinheiten -- Lernplattform fuer Vestibular
 
-## Decomposition Strategy
-- **Abordagem**: Feature vertical (full-stack) — cada unit implementa backend + frontend + testes
-- **Ordem**: Valor primeiro — features que entregam mais valor ao estudante são implementadas antes
-- **Quantidade**: 3 unidades de trabalho
+## Zerlegungsstrategie
+- **Ansatz**: Feature-vertikaler Full-Stack -- jede Einheit implementiert Backend + Frontend + Tests
+- **Reihenfolge**: Wert zuerst -- Features, die dem Studenten den meisten Wert liefern, werden zuerst implementiert
+- **Anzahl**: 3 Arbeitseinheiten
 
 ---
 
-## Unit 1: Core de Estudo (Conteúdo + Quizzes)
+## Einheit 1: Lernkern (Inhalte + Quizzes)
 
-### Escopo
-Implementa o fluxo principal de valor: estudante acessa conteúdo organizado por disciplina e pratica com quizzes recebendo feedback imediato. Inclui autenticação (pré-requisito técnico) e navegação (shell da aplicação).
+### Umfang
+Implementiert den Hauptwertfluss: Student greift auf nach Fachbereich organisierte Inhalte zu und uebt mit Quizzes mit sofortigem Feedback. Beinhaltet Authentifizierung (technische Voraussetzung) und Navigation (Anwendungs-Shell).
 
-### Componentes Backend
-| Camada | Componentes |
-|--------|------------|
-| Controllers | AuthController, ContentController, QuizController |
+### Backend-Komponenten
+| Schicht | Komponenten |
+|---------|------------|
+| Controller | AuthController, ContentController, QuizController |
 | Services | AuthService, ContentService, QuizService |
 | Repositories | UserRepository, ContentRepository, QuizRepository, QuizResultRepository, ContentAccessRepository |
-| Models | User, Content, Quiz, Question, QuizResult, ContentAccess, Discipline (enum) |
+| Models | User, Content, Quiz, Question, QuizResult, ContentAccess, Discipline (Enum) |
 | Config | SecurityConfig, CorsConfig, WebConfig, GlobalExceptionHandler |
 
-### Componentes Frontend
-| Tipo | Componentes |
-|------|------------|
-| Pages | LoginPage, RegisterPage, HomePage, ContentPage, QuizListPage, QuizPage, QuizResultPage |
-| Components | Sidebar, ContentCard, QuestionCard, DisciplineFilter, ProtectedRoute, LoadingSpinner, ErrorMessage |
+### Frontend-Komponenten
+| Typ | Komponenten |
+|-----|------------|
+| Seiten | LoginPage, RegisterPage, HomePage, ContentPage, QuizListPage, QuizPage, QuizResultPage |
+| Komponenten | Sidebar, ContentCard, QuestionCard, DisciplineFilter, ProtectedRoute, LoadingSpinner, ErrorMessage |
 | Hooks | useAuth, useApi, useQuiz |
 | Services | authService, contentService, quizService |
 
-### Entregáveis
-- Cadastro e login funcional
-- Catálogo de conteúdo por disciplina (seed data)
-- Quizzes com feedback imediato (seed data)
-- Navegação com menu lateral responsivo
-- Registro de acessos e resultados
-- Seed data: materiais e quizzes para as 4 áreas ENEM
+### Lieferergebnisse
+- Funktionierende Registrierung und Anmeldung
+- Inhaltskatalog nach Fachbereich (Seed-Daten)
+- Quizzes mit sofortigem Feedback (Seed-Daten)
+- Navigation mit responsivem Seitenmenue
+- Aufzeichnung von Zugriffen und Ergebnissen
+- Seed-Daten: Materialien und Quizzes fuer die 4 ENEM-Bereiche
 
 ---
 
-## Unit 2: Prática Personalizada (Upload + Flashcards)
+## Einheit 2: Personalisierte Uebung (Upload + Karteikarten)
 
-### Escopo
-Implementa as funcionalidades de personalização: estudante faz upload de material para gerar quizzes automaticamente e cria/revisa flashcards com repetição espaçada SM-2.
+### Umfang
+Implementiert die Personalisierungsfunktionen: Student laedt Material hoch um automatisch Quizzes zu generieren und erstellt/wiederholt Karteikarten mit verteilter Wiederholung SM-2.
 
-### Componentes Backend
-| Camada | Componentes |
-|--------|------------|
-| Controllers | UploadController, FlashcardController |
+### Backend-Komponenten
+| Schicht | Komponenten |
+|---------|------------|
+| Controller | UploadController, FlashcardController |
 | Services | QuizGeneratorService, FlashcardService |
 | Repositories | UploadedMaterialRepository, GeneratedQuestionRepository, FlashcardRepository |
 | Models | UploadedMaterial, GeneratedQuestion, Flashcard |
 
-### Componentes Frontend
-| Tipo | Componentes |
-|------|------------|
-| Pages | UploadPage, FlashcardListPage, FlashcardReviewPage |
-| Components | FlashcardCard |
+### Frontend-Komponenten
+| Typ | Komponenten |
+|-----|------------|
+| Seiten | UploadPage, FlashcardListPage, FlashcardReviewPage |
+| Komponenten | FlashcardCard |
 | Hooks | useFlashcardReview |
 | Services | uploadService, flashcardService |
 
-### Entregáveis
-- Upload de texto com geração de questões (cloze + V/F)
-- Execução de quiz gerado com feedback imediato
-- CRUD completo de flashcards
-- Sessão de revisão com algoritmo SM-2
-- Fila de revisão diária (cards pendentes)
+### Lieferergebnisse
+- Text-Upload mit Fragengenerierung (Lueckentext + Wahr/Falsch)
+- Ausfuehrung generierter Quizzes mit sofortigem Feedback
+- Vollstaendiges CRUD fuer Karteikarten
+- Wiederholungssitzung mit SM-2-Algorithmus
+- Taegliche Wiederholungswarteschlange (ausstehende Karten)
 
 ---
 
-## Unit 3: Progresso e Polimento
+## Einheit 3: Fortschritt und Feinschliff
 
-### Escopo
-Implementa o painel de progresso semanal e realiza polimento geral (i18n, acessibilidade, refinamentos de UX).
+### Umfang
+Implementiert das woechentliche Fortschritts-Dashboard und fuehrt allgemeinen Feinschliff durch (i18n, Barrierefreiheit, UX-Verfeinerungen).
 
-### Componentes Backend
-| Camada | Componentes |
-|--------|------------|
-| Controllers | ProgressController |
+### Backend-Komponenten
+| Schicht | Komponenten |
+|---------|------------|
+| Controller | ProgressController |
 | Services | ProgressService |
-| Repositories | (usa repositories existentes: QuizResultRepository, ContentAccessRepository, FlashcardRepository) |
+| Repositories | (verwendet vorhandene Repositories: QuizResultRepository, ContentAccessRepository, FlashcardRepository) |
 
-### Componentes Frontend
-| Tipo | Componentes |
-|------|------------|
-| Pages | ProfilePage |
-| Components | ProgressCounter |
+### Frontend-Komponenten
+| Typ | Komponenten |
+|-----|------------|
+| Seiten | ProfilePage |
+| Komponenten | ProgressCounter |
 | Hooks | useProgress |
 | Services | progressService |
-| i18n | Configuração react-i18next + pt-BR.json |
+| i18n | Konfiguration react-i18next + pt-BR.json |
 
-### Entregáveis
-- Painel de progresso semanal (quizzes, acertos, acessos, revisões)
-- Configuração i18n (pt-BR com estrutura para futuras línguas)
-- Refinamentos de acessibilidade (contraste, alt text, navegação por teclado)
-- Polimento de UX (loading states, error handling, responsividade)
+### Lieferergebnisse
+- Woechentliches Fortschritts-Dashboard (Quizzes, Trefferquote, Zugriffe, Wiederholungen)
+- i18n-Konfiguration (pt-BR mit Struktur fuer zukuenftige Sprachen)
+- Barrierefreiheits-Verfeinerungen (Kontrast, Alt-Text, Tastaturnavigation)
+- UX-Feinschliff (Ladezustaende, Fehlerbehandlung, Responsivitaet)
 
 ---
 
-## Code Organization (Greenfield)
+## Code-Organisation (Greenfield)
 
-### Estrutura de Diretórios do Projeto
+### Projektverzeichnisstruktur
 ```
 /Users/mariamlj/AI-DLC_App/
-+-- backend/                          # Spring Boot application
++-- backend/                          # Spring Boot-Anwendung
 |   +-- pom.xml
 |   +-- src/main/java/com/vestibular/app/
 |   +-- src/main/resources/
 |   +-- src/test/java/com/vestibular/app/
-+-- frontend/                         # React CRA application
++-- frontend/                         # React CRA-Anwendung
 |   +-- package.json
 |   +-- src/
 |   +-- public/
-+-- aidlc-docs/                       # Documentation only
++-- aidlc-docs/                       # Nur Dokumentation
 +-- vision.md
 +-- README.md
 ```
 
-### Convenções
-- Backend: Maven project, Java 17+, Spring Boot 3.x
+### Konventionen
+- Backend: Maven-Projekt, Java 17+, Spring Boot 3.x
 - Frontend: CRA, JavaScript, npm
-- Banco: SQLite file em `backend/data/vestibular.db`
-- Testes: colocados junto ao código (src/test/ no backend, __tests__/ ou .test.js no frontend)
+- Datenbank: SQLite-Datei in `backend/data/vestibular.db`
+- Tests: neben dem Code platziert (src/test/ im Backend, __tests__/ oder .test.js im Frontend)

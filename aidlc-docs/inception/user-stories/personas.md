@@ -1,54 +1,54 @@
-# Personas — Plataforma de Estudo para Vestibular
+# Personas -- Lernplattform fuer Vestibular
 
-## Persona: Lucas — O Vestibulando Autodidata
+## Persona: Lucas -- Der autodidaktische Vestibular-Student
 
-### Dados Demográficos
-| Atributo | Valor |
-|----------|-------|
-| Nome | Lucas Silva |
-| Idade | 18 anos |
-| Localização | Interior de São Paulo |
-| Escolaridade | 3º ano do Ensino Médio |
-| Renda familiar | Classe C (sem recursos para plataformas pagas) |
-| Dispositivo principal | Notebook básico + celular Android |
+### Demografische Daten
+| Attribut | Wert |
+|----------|------|
+| Name | Lucas Silva |
+| Alter | 18 Jahre |
+| Standort | Landesinnere von Sao Paulo |
+| Bildung | 3. Jahr der Oberschule |
+| Familieneinkommen | Mittelschicht (keine Mittel fuer Bezahlplattformen) |
+| Hauptgeraet | Einfaches Notebook + Android-Handy |
 
-### Características
-- Estuda sozinho em casa, sem cursinho ou professor particular
-- Disciplinado mas sem orientação — não sabe se está evoluindo
-- Confortável com tecnologia básica (redes sociais, YouTube, Google)
-- Prefere conteúdo direto e objetivo (não gosta de enrolação)
-- Estuda em média 4-5 horas por dia
+### Eigenschaften
+- Lernt allein zu Hause, ohne Vorbereitungskurs oder Privatlehrer
+- Diszipliniert aber ohne Orientierung -- weiss nicht ob er sich verbessert
+- Vertraut mit grundlegender Technologie (soziale Netzwerke, YouTube, Google)
+- Bevorzugt direkten und sachlichen Inhalt (mag keine Umschweife)
+- Lernt durchschnittlich 4-5 Stunden pro Tag
 
-### Motivações
-- Passar no vestibular para universidade pública (ENEM/FUVEST)
-- Provar para si mesmo que consegue sem cursinho
-- Ter controle sobre seu próprio progresso
-- Economizar tempo que gasta procurando material
+### Motivationen
+- Vestibular fuer oeffentliche Universitaet bestehen (ENEM/FUVEST)
+- Sich selbst beweisen, dass er es ohne Vorbereitungskurs schafft
+- Kontrolle ueber den eigenen Fortschritt haben
+- Zeit sparen, die er mit Materialsuche verbringt
 
-### Frustrações
-- Perde ~2h/semana buscando material confiável no Google/YouTube
-- Faz questões mas não tem gabarito — não sabe se acertou
-- Não consegue medir se está melhorando ao longo das semanas
-- Plataformas boas são pagas (Descomplica, Stoodi) — não pode pagar
-- Material disperso em dezenas de fontes diferentes
+### Frustrationen
+- Verliert ~2h/Woche mit der Suche nach zuverlaessigem Material auf Google/YouTube
+- Bearbeitet Fragen aber hat keine Loesung -- weiss nicht ob er richtig lag
+- Kann nicht messen ob er sich ueber die Wochen verbessert
+- Gute Plattformen sind kostenpflichtig (Descomplica, Stoodi) -- kann nicht bezahlen
+- Material verstreut ueber Dutzende verschiedener Quellen
 
-### Goals na Plataforma
-1. Encontrar conteúdo de qualidade em menos de 5 minutos
-2. Praticar com quizzes e saber imediatamente se acertou ou errou
-3. Criar flashcards para revisar o que estudou
-4. Ver seu progresso semanal (quizzes feitos, taxa de acerto)
-5. Gerar questões a partir de seus próprios resumos
+### Ziele auf der Plattform
+1. Qualitaetsinhalte in weniger als 5 Minuten finden
+2. Mit Quizzes ueben und sofort wissen ob richtig oder falsch
+3. Karteikarten erstellen um Gelerntes zu wiederholen
+4. Woechentlichen Fortschritt sehen (abgeschlossene Quizzes, Trefferquote)
+5. Fragen aus eigenen Zusammenfassungen generieren
 
-### Cenários de Uso Típicos
+### Typische Nutzungsszenarien
 
-**Cenário 1 — Sessão de estudo matinal:**
-Lucas abre a plataforma, vai até "Ciências da Natureza", lê um material sobre Termodinâmica, depois faz o quiz associado. Recebe feedback imediato e vê que acertou 7/10.
+**Szenario 1 -- Morgendliche Lernsitzung:**
+Lucas oeffnet die Plattform, geht zu "Naturwissenschaften", liest ein Material ueber Thermodynamik und macht dann das zugehoerige Quiz. Er erhaelt sofortiges Feedback und sieht, dass er 7/10 richtig hat.
 
-**Cenário 2 — Revisão noturna com flashcards:**
-Antes de dormir, Lucas abre a seção de flashcards. O sistema mostra os cards pendentes de revisão (repetição espaçada). Ele revisa 15 cards em 10 minutos.
+**Szenario 2 -- Abendliche Wiederholung mit Karteikarten:**
+Vor dem Schlafengehen oeffnet Lucas den Karteikarten-Bereich. Das System zeigt die zur Wiederholung ausstehenden Karten (verteilte Wiederholung). Er wiederholt 15 Karten in 10 Minuten.
 
-**Cenário 3 — Upload de resumo:**
-Lucas terminou de fazer um resumo de História do Brasil. Faz upload do texto na plataforma e o sistema gera automaticamente 5 questões de verdadeiro/falso e 3 de preencher lacunas. Ele pratica imediatamente.
+**Szenario 3 -- Upload einer Zusammenfassung:**
+Lucas hat eine Zusammenfassung zur brasilianischen Geschichte fertiggestellt. Er laedt den Text auf die Plattform hoch und das System generiert automatisch 5 Wahr/Falsch-Fragen und 3 Lueckentextfragen. Er uebt sofort.
 
-**Cenário 4 — Check de progresso semanal:**
-No domingo, Lucas acessa seu perfil e vê: 12 quizzes completados, 78% de acerto, 45 materiais acessados na semana. Sente que está no caminho certo.
+**Szenario 4 -- Woechentlicher Fortschrittscheck:**
+Am Sonntag ruft Lucas sein Profil auf und sieht: 12 abgeschlossene Quizzes, 78% Trefferquote, 45 aufgerufene Materialien in der Woche. Er fuehlt sich auf dem richtigen Weg.

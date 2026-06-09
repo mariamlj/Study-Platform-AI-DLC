@@ -1,59 +1,59 @@
-# NFR Requirements — Unit 1: Core de Estudo
+# NFR-Anforderungen -- Einheit 1: Lernkern
 
-## Performance Requirements
+## Performance-Anforderungen
 
-| Requisito | Target | Medição |
-|-----------|--------|---------|
-| Tempo de resposta API (CRUD simples) | < 200ms (p95) | Tempo entre request e response |
-| Tempo de resposta API (queries com joins) | < 500ms (p95) | Quiz com questões, listagens |
-| Tempo de carregamento página principal | < 3s (first contentful paint) | Lighthouse/DevTools |
-| Tamanho do bundle JS | < 500KB (gzipped) | Build output |
-| Conexões simultâneas | 100 usuários | Teste de carga local |
+| Anforderung | Ziel | Messung |
+|-------------|------|---------|
+| API-Antwortzeit (einfaches CRUD) | < 200ms (p95) | Zeit zwischen Request und Response |
+| API-Antwortzeit (Abfragen mit Joins) | < 500ms (p95) | Quiz mit Fragen, Auflistungen |
+| Ladezeit der Hauptseite | < 3s (First Contentful Paint) | Lighthouse/DevTools |
+| JS-Bundle-Groesse | < 500KB (gzipped) | Build-Ausgabe |
+| Gleichzeitige Verbindungen | 100 Benutzer | Lokaler Lasttest |
 
-## Security Requirements (Security Baseline Compliance)
+## Sicherheitsanforderungen (Security-Baseline-Konformitaet)
 
-| Rule | Requisito para Unit 1 | Status |
-|------|----------------------|--------|
-| SECURITY-01 | SQLite: encryption at rest N/A (local dev). TLS: N/A (localhost). | N/A (local) |
-| SECURITY-02 | Access logging: N/A (sem load balancer/API gateway) | N/A (local) |
-| SECURITY-03 | SLF4J + Logback structured logging. Correlation ID por request. Sem PII nos logs. | Applicable |
-| SECURITY-04 | HTTP headers: CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy | Applicable |
-| SECURITY-05 | Input validation em todos os endpoints (Bean Validation + custom). Queries parametrizadas (JPA). | Applicable |
-| SECURITY-06 | N/A (sem IAM policies — app local) | N/A |
-| SECURITY-07 | N/A (sem network config — localhost) | N/A |
-| SECURITY-08 | Auth filter em todas as rotas (exceto /register, /login). Ownership check em resources. CORS restritivo. Session validation server-side. | Applicable |
-| SECURITY-09 | Error responses genéricas (sem stack traces). Sem default credentials. | Applicable |
-| SECURITY-10 | Dependency pinning (pom.xml versions fixas, package-lock.json). | Applicable |
-| SECURITY-11 | Auth isolada em módulo dedicado. Rate limiting no login. | Applicable |
-| SECURITY-12 | bcrypt password hashing. Session cookies HttpOnly/Secure/SameSite. Brute-force protection (5 attempts → 15min lock). | Applicable |
-| SECURITY-13 | N/A (sem deserialization de dados externos, sem CDN) | N/A |
-| SECURITY-14 | Logging de auth failures. Log retention: arquivo local (dev). | Applicable (simplified) |
-| SECURITY-15 | Global exception handler. Fail-closed on auth errors. Resource cleanup em error paths. | Applicable |
+| Regel | Anforderung fuer Einheit 1 | Status |
+|-------|---------------------------|--------|
+| SECURITY-01 | SQLite: Verschluesselung im Ruhezustand nicht zutreffend (lokale Entwicklung). TLS: nicht zutreffend (localhost). | Nicht zutreffend (lokal) |
+| SECURITY-02 | Zugriffsprotokollierung: nicht zutreffend (kein Load Balancer/API Gateway) | Nicht zutreffend (lokal) |
+| SECURITY-03 | SLF4J + Logback strukturiertes Logging. Korrelations-ID pro Request. Keine PII in Logs. | Anwendbar |
+| SECURITY-04 | HTTP-Header: CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy | Anwendbar |
+| SECURITY-05 | Eingabevalidierung an allen Endpunkten (Bean Validation + benutzerdefiniert). Parametrisierte Abfragen (JPA). | Anwendbar |
+| SECURITY-06 | Nicht zutreffend (keine IAM-Richtlinien -- lokale App) | Nicht zutreffend |
+| SECURITY-07 | Nicht zutreffend (keine Netzwerkkonfiguration -- localhost) | Nicht zutreffend |
+| SECURITY-08 | Auth-Filter an allen Routen (ausser /register, /login). Eigentuemerpruefung bei Ressourcen. Restriktives CORS. Serverseitige Session-Validierung. | Anwendbar |
+| SECURITY-09 | Generische Fehlerantworten (keine Stack-Traces). Keine Standard-Zugangsdaten. | Anwendbar |
+| SECURITY-10 | Abhaengigkeits-Pinning (fixierte pom.xml-Versionen, package-lock.json). | Anwendbar |
+| SECURITY-11 | Auth in dediziertem Modul isoliert. Rate-Limiting beim Login. | Anwendbar |
+| SECURITY-12 | bcrypt-Passwort-Hashing. Session-Cookies HttpOnly/Secure/SameSite. Brute-Force-Schutz (5 Versuche -> 15 Min Sperre). | Anwendbar |
+| SECURITY-13 | Nicht zutreffend (keine Deserialisierung externer Daten, kein CDN) | Nicht zutreffend |
+| SECURITY-14 | Protokollierung von Auth-Fehlern. Log-Aufbewahrung: lokale Datei (Entwicklung). | Anwendbar (vereinfacht) |
+| SECURITY-15 | Globaler Exception-Handler. Fail-Closed bei Auth-Fehlern. Ressourcen-Bereinigung in Fehlerpfaden. | Anwendbar |
 
-## Testability Requirements (PBT Compliance)
+## Testbarkeitsanforderungen (PBT-Konformitaet)
 
-| Rule | Requisito para Unit 1 | Status |
-|------|----------------------|--------|
-| PBT-01 | Properties identificadas no Functional Design (round-trip, invariant, idempotence) | Done |
-| PBT-09 | Framework: jqwik (Java/backend), fast-check (JS/frontend) | Applicable |
-| PBT-07 | Custom generators para domain objects (User, Quiz, Question) | Applicable |
-| PBT-08 | Shrinking enabled, seed logging em CI | Applicable |
-| PBT-10 | PBT complementa example-based tests (não substitui) | Applicable |
+| Regel | Anforderung fuer Einheit 1 | Status |
+|-------|---------------------------|--------|
+| PBT-01 | Eigenschaften im Functional Design identifiziert (Round-Trip, Invariante, Idempotenz) | Erledigt |
+| PBT-09 | Framework: jqwik (Java/Backend), fast-check (JS/Frontend) | Anwendbar |
+| PBT-07 | Benutzerdefinierte Generatoren fuer Domain-Objekte (User, Quiz, Question) | Anwendbar |
+| PBT-08 | Shrinking aktiviert, Seed-Logging in CI | Anwendbar |
+| PBT-10 | PBT ergaenzt beispielbasierte Tests (ersetzt sie nicht) | Anwendbar |
 
-## Reliability Requirements
+## Zuverlaessigkeitsanforderungen
 
-| Requisito | Descrição |
-|-----------|-----------|
-| Error handling | Global exception handler captura todas as exceções não tratadas |
-| Graceful degradation | Se sessão expira, redirect para login (não crash) |
-| Data integrity | Transações em operações de escrita (quiz result, content access) |
-| Input sanitization | Rejeitar HTML/script em inputs de texto |
+| Anforderung | Beschreibung |
+|-------------|--------------|
+| Fehlerbehandlung | Globaler Exception-Handler faengt alle unbehandelten Ausnahmen ab |
+| Graceful Degradation | Bei abgelaufener Session Weiterleitung zum Login (kein Absturz) |
+| Datenintegritaet | Transaktionen bei Schreiboperationen (Quiz-Ergebnis, Inhaltszugriff) |
+| Eingabebereinigung | HTML/Script in Texteingaben ablehnen |
 
-## Maintainability Requirements
+## Wartbarkeitsanforderungen
 
-| Requisito | Descrição |
-|-----------|-----------|
-| Code organization | Camadas separadas (controller/service/repository) |
-| Documentation | Javadoc em services públicos, JSDoc em hooks |
-| Test coverage | Mínimo 70% em services (lógica de negócio) |
-| Dependency management | Versões fixas, sem ranges |
+| Anforderung | Beschreibung |
+|-------------|--------------|
+| Code-Organisation | Getrennte Schichten (Controller/Service/Repository) |
+| Dokumentation | Javadoc an oeffentlichen Services, JSDoc an Hooks |
+| Testabdeckung | Mindestens 70% in Services (Geschaeftslogik) |
+| Abhaengigkeitsverwaltung | Fixierte Versionen, keine Bereiche |

@@ -1,110 +1,110 @@
-# Application Design Plan — Plataforma de Estudo para Vestibular
+# Application Design Plan -- Lernplattform fuer Vestibular
 
-## Objective
-Definir componentes de alto nível, interfaces, serviços e dependências da aplicação.
+## Ziel
+Uebergeordnete Komponenten, Schnittstellen, Services und Abhaengigkeiten der Anwendung definieren.
 
 ---
 
-## Clarifying Questions
+## Klaerungsfragen
 
-Por favor, responda as perguntas abaixo preenchendo a letra da opção escolhida após a tag [Answer]:
+Bitte beantworten Sie die folgenden Fragen, indem Sie den Buchstaben der gewaehlten Option nach dem Tag [Answer] eintragen:
 
-### Question 1
-Sobre a organização do backend Spring Boot, qual padrão de pacotes?
+### Frage 1
+Bezueglich der Organisation des Spring Boot Backends, welches Paketmuster?
 
-A) Por camada (controller/, service/, repository/, model/) — padrão clássico
+A) Nach Schicht (controller/, service/, repository/, model/) -- klassisches Muster
 
-B) Por feature/domínio (auth/, content/, quiz/, flashcard/, progress/) — cada feature tem suas camadas internas
+B) Nach Feature/Domain (auth/, content/, quiz/, flashcard/, progress/) -- jedes Feature hat interne Schichten
 
-C) Híbrido — camadas no topo, mas subpacotes por domínio dentro de service/ e repository/
+C) Hybrid -- Schichten auf oberster Ebene, aber Unterpakete nach Domain innerhalb von service/ und repository/
 
-X) Other (please describe after [Answer]: tag below)
-
-[Answer]: A
-
-### Question 2
-Sobre a comunicação frontend-backend, qual padrão de API?
-
-A) REST puro com endpoints por recurso (GET /api/quizzes, POST /api/flashcards, etc.)
-
-B) REST com agrupamento por domínio (/api/auth/*, /api/content/*, /api/quiz/*, etc.)
-
-C) GraphQL (query flexível, um único endpoint)
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 3
-Sobre o gerenciamento de estado no frontend React, qual abordagem?
+### Frage 2
+Bezueglich der Frontend-Backend-Kommunikation, welches API-Muster?
 
-A) useState/useContext nativos do React (sem biblioteca externa)
+A) Reines REST mit Endpunkten pro Ressource (GET /api/quizzes, POST /api/flashcards, etc.)
 
-B) Redux (store global centralizado)
+B) REST mit Gruppierung nach Domain (/api/auth/*, /api/content/*, /api/quiz/*, etc.)
 
-C) Zustand (leve, simples, sem boilerplate)
+C) GraphQL (flexible Abfragen, ein einzelner Endpunkt)
 
-D) React Query/TanStack Query (foco em server state + cache)
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 4
-Sobre a estrutura de componentes React, qual organização?
+### Frage 3
+Bezueglich des State-Managements im React Frontend, welcher Ansatz?
 
-A) Por tipo (components/, pages/, hooks/, services/, utils/)
+A) Native useState/useContext von React (keine externe Bibliothek)
 
-B) Por feature (auth/, content/, quiz/, flashcard/, progress/ — cada um com seus componentes)
+B) Redux (zentraler globaler Store)
+
+C) Zustand (leichtgewichtig, einfach, ohne Boilerplate)
+
+D) React Query/TanStack Query (Fokus auf Server-State + Cache)
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
+
+[Answer]: A
+
+### Frage 4
+Bezueglich der React-Komponentenstruktur, welche Organisation?
+
+A) Nach Typ (components/, pages/, hooks/, services/, utils/)
+
+B) Nach Feature (auth/, content/, quiz/, flashcard/, progress/ -- jeweils mit eigenen Komponenten)
 
 C) Atomic Design (atoms/, molecules/, organisms/, templates/, pages/)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 5
-Sobre o algoritmo de repetição espaçada para flashcards, qual base?
+### Frage 5
+Bezueglich des Algorithmus fuer verteilte Wiederholung bei Karteikarten, welche Basis?
 
-A) SM-2 simplificado (algoritmo do Anki — intervalos baseados em qualidade da resposta 0-5)
+A) Vereinfachtes SM-2 (Anki-Algorithmus -- Intervalle basierend auf Antwortqualitaet 0-5)
 
-B) Leitner System (caixas 1-5, acertou sobe de caixa, errou volta para caixa 1)
+B) Leitner-System (Kaesten 1-5, richtig steigt auf, falsch zurueck zu Kasten 1)
 
-C) Intervalo fixo progressivo (1 dia → 3 dias → 7 dias → 14 dias → 30 dias)
+C) Festes progressives Intervall (1 Tag -> 3 Tage -> 7 Tage -> 14 Tage -> 30 Tage)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
 ---
 
-## Execution Plan
+## Ausfuehrungsplan
 
-### Phase 1: Component Identification
-- [x] Identificar componentes backend (controllers, services, repositories)
-- [x] Identificar componentes frontend (pages, components, hooks)
-- [x] Definir responsabilidades de cada componente
-- [x] Documentar em components.md
+### Phase 1: Komponentenidentifikation
+- [x] Backend-Komponenten identifizieren (Controller, Services, Repositories)
+- [x] Frontend-Komponenten identifizieren (Seiten, Komponenten, Hooks)
+- [x] Verantwortlichkeiten jeder Komponente definieren
+- [x] In components.md dokumentieren
 
-### Phase 2: Component Methods
-- [x] Definir métodos/endpoints de cada controller
-- [x] Definir interfaces de cada service
-- [x] Definir queries de cada repository
-- [x] Definir hooks e funções utilitárias do frontend
-- [x] Documentar em component-methods.md
+### Phase 2: Komponentenmethoden
+- [x] Methoden/Endpunkte jedes Controllers definieren
+- [x] Schnittstellen jedes Service definieren
+- [x] Abfragen jedes Repository definieren
+- [x] Frontend-Hooks und Hilfsfunktionen definieren
+- [x] In component-methods.md dokumentieren
 
-### Phase 3: Service Layer
-- [x] Definir serviços de orquestração
-- [x] Mapear fluxos de dados entre serviços
-- [x] Definir contratos de comunicação (DTOs)
-- [x] Documentar em services.md
+### Phase 3: Service-Schicht
+- [x] Orchestrierungs-Services definieren
+- [x] Datenfluesse zwischen Services abbilden
+- [x] Kommunikationsvertraege definieren (DTOs)
+- [x] In services.md dokumentieren
 
-### Phase 4: Dependencies
-- [x] Mapear dependências entre componentes backend
-- [x] Mapear dependências entre componentes frontend
-- [x] Mapear comunicação frontend ↔ backend (API contracts)
-- [x] Documentar em component-dependency.md
+### Phase 4: Abhaengigkeiten
+- [x] Abhaengigkeiten zwischen Backend-Komponenten abbilden
+- [x] Abhaengigkeiten zwischen Frontend-Komponenten abbilden
+- [x] Frontend-Backend-Kommunikation abbilden (API-Vertraege)
+- [x] In component-dependency.md dokumentieren
 
-### Phase 5: Consolidation
-- [x] Criar application-design.md consolidando todos os artefatos
-- [x] Validar completude e consistência
+### Phase 5: Konsolidierung
+- [x] application-design.md mit allen konsolidierten Artefakten erstellen
+- [x] Vollstaendigkeit und Konsistenz validieren

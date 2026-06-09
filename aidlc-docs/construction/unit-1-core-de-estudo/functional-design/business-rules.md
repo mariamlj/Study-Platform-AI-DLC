@@ -1,106 +1,106 @@
-# Business Rules — Unit 1: Core de Estudo
+# Geschaeftsregeln -- Einheit 1: Lernkern
 
-## BR-AUTH: Regras de Autenticação
+## BR-AUTH: Authentifizierungsregeln
 
-### BR-AUTH-01: Registro de Usuário
-- Email deve ser formato válido (regex)
-- Email deve ser único no sistema
-- Senha mínimo 8 caracteres
-- Nome não pode ser vazio, máximo 100 caracteres
-- Senha é hasheada com bcrypt (cost factor 10) antes de persistir
-- Após registro bem-sucedido, sessão é criada automaticamente (login implícito)
+### BR-AUTH-01: Benutzerregistrierung
+- E-Mail muss gueltiges Format haben (Regex)
+- E-Mail muss systemweit eindeutig sein
+- Passwort mindestens 8 Zeichen
+- Name darf nicht leer sein, maximal 100 Zeichen
+- Passwort wird mit bcrypt (Cost Factor 10) vor der Speicherung gehasht
+- Nach erfolgreicher Registrierung wird automatisch eine Session erstellt (implizite Anmeldung)
 
-### BR-AUTH-02: Login
-- Busca usuário por email (case-insensitive)
-- Compara senha informada com hash armazenado (bcrypt verify)
-- Se credenciais inválidas: retorna erro genérico "Email ou senha incorretos" (não revela qual campo falhou)
-- Se credenciais válidas: cria sessão (UUID) com expiração de 24h
-- Sessão armazenada em ConcurrentHashMap (sessionId → userId + expiresAt)
-- Cookie HttpOnly, Secure, SameSite=Strict com sessionId
+### BR-AUTH-02: Anmeldung
+- Benutzer wird nach E-Mail gesucht (ohne Beruecksichtigung von Gross-/Kleinschreibung)
+- Eingegebenes Passwort wird mit gespeichertem Hash verglichen (bcrypt verify)
+- Bei ungueltigen Zugangsdaten: generischer Fehler "E-Mail oder Passwort falsch" (verraet nicht welches Feld fehlerhaft ist)
+- Bei gueltigen Zugangsdaten: Session (UUID) mit 24h Ablaufzeit erstellen
+- Session in ConcurrentHashMap gespeichert (sessionId -> userId + expiresAt)
+- HttpOnly-, Secure-, SameSite=Strict-Cookie mit sessionId
 
-### BR-AUTH-03: Validação de Sessão
-- Toda request autenticada deve conter cookie com sessionId
-- Busca sessão no mapa em memória
-- Se sessão não existe ou expirada: retorna 401 Unauthorized
-- Se sessão válida: extrai userId e prossegue
+### BR-AUTH-03: Session-Validierung
+- Jede authentifizierte Anfrage muss ein Cookie mit sessionId enthalten
+- Session wird in der In-Memory-Map nachgeschlagen
+- Falls Session nicht existiert oder abgelaufen: 401 Unauthorized zurueckgeben
+- Falls Session gueltig: userId extrahieren und fortfahren
 
-### BR-AUTH-04: Logout
-- Remove sessão do mapa em memória
-- Limpa cookie no response
-- Retorna 200 OK
+### BR-AUTH-04: Abmeldung
+- Session aus der In-Memory-Map entfernen
+- Cookie in der Antwort loeschen
+- 200 OK zurueckgeben
 
-### BR-AUTH-05: Proteção contra Brute-Force
-- Após 5 tentativas de login falhas consecutivas para o mesmo email: bloqueia por 15 minutos
-- Contador resetado após login bem-sucedido
-- Armazenado em memória (ConcurrentHashMap: email → failCount + lockUntil)
-
----
-
-## BR-CONTENT: Regras de Conteúdo
-
-### BR-CONTENT-01: Listagem por Disciplina
-- Filtra materiais pelo enum Discipline
-- Retorna lista ordenada por createdAt (mais recente primeiro)
-- Retorna apenas campos resumidos (id, title, discipline, createdAt)
-
-### BR-CONTENT-02: Visualização de Material
-- Busca material por ID
-- Se não encontrado: retorna 404
-- Registra acesso (ContentAccess) com userId + contentId + timestamp
-- Não duplica registro se mesmo usuário acessar novamente no mesmo dia (1 acesso/dia/material/usuário)
-- Retorna material completo (id, title, body, discipline, createdAt)
+### BR-AUTH-05: Brute-Force-Schutz
+- Nach 5 aufeinanderfolgenden fehlgeschlagenen Anmeldeversuchen fuer dieselbe E-Mail: 15 Minuten sperren
+- Zaehler wird nach erfolgreicher Anmeldung zurueckgesetzt
+- Im Arbeitsspeicher gespeichert (ConcurrentHashMap: email -> failCount + lockUntil)
 
 ---
 
-## BR-QUIZ: Regras de Quiz
+## BR-CONTENT: Inhaltsregeln
 
-### BR-QUIZ-01: Listagem de Quizzes
-- Filtra quizzes pelo enum Discipline
-- Retorna lista com campos resumidos (id, title, discipline, questionCount)
-- questionCount = contagem de Questions associadas ao Quiz
+### BR-CONTENT-01: Auflistung nach Fachbereich
+- Materialien nach Discipline-Enum filtern
+- Liste sortiert nach createdAt zurueckgeben (neueste zuerst)
+- Nur zusammengefasste Felder zurueckgeben (id, title, discipline, createdAt)
 
-### BR-QUIZ-02: Obter Quiz para Execução
-- Busca quiz por ID com todas as questões
-- Retorna questões SEM a resposta correta e SEM a explicação (para não revelar antes de responder)
-- Ordem das questões: mesma ordem do banco (por question.id)
-
-### BR-QUIZ-03: Submissão de Resposta Individual (Feedback Imediato)
-- Estudante responde uma questão por vez
-- Ao submeter resposta de uma questão:
-  - Compara resposta selecionada com correctAnswer
-  - Retorna: isCorrect (boolean) + correctAnswer + explanation
-- Não persiste respostas individuais — apenas o resultado final
-
-### BR-QUIZ-04: Finalização de Quiz
-- Após responder todas as questões, estudante finaliza o quiz
-- Calcula: correctCount = soma de acertos, totalCount = total de questões
-- percentage = (correctCount / totalCount) * 100, arredondado para 1 casa decimal
-- Persiste QuizResult (userId, quizId, correctCount, totalCount, percentage, completedAt)
-- Retorna resultado completo
-
-### BR-QUIZ-05: Validações de Quiz
-- Não permite finalizar quiz sem responder todas as questões
-- Não permite responder questão que não pertence ao quiz
-- Não permite submeter quiz já finalizado na mesma sessão
+### BR-CONTENT-02: Material-Ansicht
+- Material nach ID suchen
+- Falls nicht gefunden: 404 zurueckgeben
+- Zugriff aufzeichnen (ContentAccess) mit userId + contentId + Zeitstempel
+- Keinen doppelten Eintrag erstellen, wenn derselbe Benutzer am gleichen Tag erneut zugreift (1 Zugriff/Tag/Material/Benutzer)
+- Vollstaendiges Material zurueckgeben (id, title, body, discipline, createdAt)
 
 ---
 
-## BR-VALIDATION: Regras Gerais de Validação
+## BR-QUIZ: Quiz-Regeln
 
-### BR-VAL-01: Input Validation (todos os endpoints)
-- Strings: trim antes de validar, rejeitar se vazio após trim
-- Tamanhos máximos conforme domain-entities.md
-- IDs numéricos: devem ser positivos
-- Enum values: devem ser valores válidos do enum Discipline
+### BR-QUIZ-01: Quiz-Auflistung
+- Quizzes nach Discipline-Enum filtern
+- Liste mit zusammengefassten Feldern zurueckgeben (id, title, discipline, questionCount)
+- questionCount = Anzahl der mit dem Quiz verbundenen Questions
 
-### BR-VAL-02: Error Responses
-- Erros de validação: 400 Bad Request com mensagem descritiva
-- Recurso não encontrado: 404 Not Found
-- Não autenticado: 401 Unauthorized
-- Não autorizado (recurso de outro usuário): 403 Forbidden
-- Erro interno: 500 Internal Server Error com mensagem genérica (sem stack trace)
+### BR-QUIZ-02: Quiz zur Ausfuehrung abrufen
+- Quiz nach ID mit allen Fragen suchen
+- Fragen OHNE korrekte Antwort und OHNE Erklaerung zurueckgeben (um nichts vor der Beantwortung zu verraten)
+- Reihenfolge der Fragen: gleiche Reihenfolge wie in der Datenbank (nach question.id)
 
-### BR-VAL-03: Ownership Validation
-- QuizResult: userId deve corresponder ao usuário autenticado
-- ContentAccess: userId deve corresponder ao usuário autenticado
-- Não é possível acessar dados de outro usuário
+### BR-QUIZ-03: Einzelne Antwort einreichen (Sofortiges Feedback)
+- Student beantwortet eine Frage auf einmal
+- Bei Einreichung einer Antwort fuer eine Frage:
+  - Ausgewaehlte Antwort mit correctAnswer vergleichen
+  - Zurueckgeben: isCorrect (boolean) + correctAnswer + explanation
+- Einzelne Antworten werden nicht persistiert -- nur das Endergebnis
+
+### BR-QUIZ-04: Quiz-Abschluss
+- Nachdem alle Fragen beantwortet sind, schliesst der Student das Quiz ab
+- Berechnung: correctCount = Summe der richtigen Antworten, totalCount = Gesamtzahl der Fragen
+- percentage = (correctCount / totalCount) * 100, gerundet auf 1 Dezimalstelle
+- QuizResult speichern (userId, quizId, correctCount, totalCount, percentage, completedAt)
+- Vollstaendiges Ergebnis zurueckgeben
+
+### BR-QUIZ-05: Quiz-Validierungen
+- Quiz kann nicht ohne Beantwortung aller Fragen abgeschlossen werden
+- Frage, die nicht zum Quiz gehoert, kann nicht beantwortet werden
+- Bereits abgeschlossenes Quiz kann in derselben Session nicht erneut eingereicht werden
+
+---
+
+## BR-VALIDATION: Allgemeine Validierungsregeln
+
+### BR-VAL-01: Eingabevalidierung (alle Endpunkte)
+- Strings: vor der Validierung trimmen, ablehnen falls nach dem Trimmen leer
+- Maximale Laengen gemaess domain-entities.md
+- Numerische IDs: muessen positiv sein
+- Enum-Werte: muessen gueltige Werte des Discipline-Enums sein
+
+### BR-VAL-02: Fehlerantworten
+- Validierungsfehler: 400 Bad Request mit beschreibender Nachricht
+- Ressource nicht gefunden: 404 Not Found
+- Nicht authentifiziert: 401 Unauthorized
+- Nicht autorisiert (Ressource eines anderen Benutzers): 403 Forbidden
+- Interner Fehler: 500 Internal Server Error mit generischer Nachricht (ohne Stack-Trace)
+
+### BR-VAL-03: Eigentuemer-Validierung
+- QuizResult: userId muss mit dem authentifizierten Benutzer uebereinstimmen
+- ContentAccess: userId muss mit dem authentifizierten Benutzer uebereinstimmen
+- Zugriff auf Daten eines anderen Benutzers ist nicht moeglich

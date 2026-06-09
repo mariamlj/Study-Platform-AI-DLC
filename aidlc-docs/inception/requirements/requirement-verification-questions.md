@@ -1,175 +1,175 @@
-# Perguntas de Verificação de Requisitos
+# Fragen zur Anforderungsverifikation
 
-Por favor, responda as perguntas abaixo preenchendo a letra da opção escolhida após a tag [Answer]:. Se nenhuma opção se encaixar, escolha a última opção (Other) e descreva sua preferência.
+Bitte beantworten Sie die folgenden Fragen, indem Sie den Buchstaben der gewaehlten Option nach dem Tag [Answer]: eintragen. Falls keine Option passt, waehlen Sie die letzte Option (Other) und beschreiben Sie Ihre Praeferenz.
 
-## Question 1
-Qual modelo de autenticação de usuário será utilizado na plataforma?
+## Frage 1
+Welches Benutzer-Authentifizierungsmodell soll auf der Plattform verwendet werden?
 
-A) Cadastro com email e senha (formulário próprio)
+A) Registrierung mit E-Mail und Passwort (eigenes Formular)
 
-B) Login social (Google, Facebook)
+B) Social Login (Google, Facebook)
 
-C) Ambos (email/senha + login social)
+C) Beides (E-Mail/Passwort + Social Login)
 
-D) Sem autenticação na v1 (acesso livre, sem perfil individual)
+D) Keine Authentifizierung in v1 (freier Zugang, ohne individuelles Profil)
 
-X) Other (please describe after [Answer]: tag below)
-
-[Answer]: A
-
-## Question 2
-Sobre o conteúdo curado da plataforma (materiais de estudo organizados por disciplina), como ele será gerenciado na v1?
-
-A) Conteúdo estático pré-carregado no banco (seed de dados com materiais iniciais)
-
-B) Painel administrativo para cadastro de conteúdo por um admin
-
-C) Conteúdo gerado/curado via integração com IA (ex: resumos automáticos)
-
-D) Links para conteúdo externo (YouTube, artigos) organizados por disciplina
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-## Question 3
-Sobre os quizzes prontos da plataforma (não os gerados por upload), como serão criados?
+## Frage 2
+Bezueglich der kuratierten Plattforminhalte (nach Fachbereich organisierte Lernmaterialien), wie werden diese in v1 verwaltet?
 
-A) Banco de questões pré-carregado (seed com questões e gabaritos)
+A) Statische, in der Datenbank vorgeladene Inhalte (Seed-Daten mit Anfangsmaterialien)
 
-B) Painel admin para cadastro manual de questões
+B) Administrationspanel zur Inhaltspflege durch einen Admin
 
-C) Importação de questões de fontes externas (ex: ENEM anteriores)
+C) Ueber KI-Integration generierte/kuratierte Inhalte (z.B.: automatische Zusammenfassungen)
 
-D) Combinação de seed inicial + painel admin para expansão
+D) Links zu externen Inhalten (YouTube, Artikel) organisiert nach Fachbereich
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-## Question 4
-Sobre a funcionalidade de "upload de material pelo estudante para gerar quizzes automaticamente", qual abordagem na v1?
+## Frage 3
+Bezueglich der fertigen Plattform-Quizzes (nicht die durch Upload generierten), wie werden diese erstellt?
 
-A) Integração com LLM/IA (ex: OpenAI API) para gerar questões a partir do texto
+A) Vorgeladene Fragendatenbank (Seed mit Fragen und Loesungen)
 
-B) Geração simples baseada em regras (ex: preencher lacunas, verdadeiro/falso extraído do texto)
+B) Admin-Panel zur manuellen Fragenerfassung
 
-C) Funcionalidade adiada para v2 — focar apenas em quizzes prontos e flashcards manuais na v1
+C) Import von Fragen aus externen Quellen (z.B.: fruehere ENEM-Pruefungen)
 
-D) Upload de material apenas para leitura/organização, sem geração automática de quiz
+D) Kombination aus anfaenglichem Seed + Admin-Panel zur Erweiterung
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
+
+[Answer]: A
+
+## Frage 4
+Bezueglich der Funktion "Material-Upload durch den Studenten zur automatischen Quiz-Generierung", welcher Ansatz in v1?
+
+A) Integration mit LLM/KI (z.B.: OpenAI API) zur Fragengenerierung aus dem Text
+
+B) Einfache regelbasierte Generierung (z.B.: Lueckentext, Wahr/Falsch extrahiert aus dem Text)
+
+C) Funktionalitaet auf v2 verschoben -- in v1 nur auf fertige Quizzes und manuelle Karteikarten fokussieren
+
+D) Material-Upload nur zum Lesen/Organisieren, ohne automatische Quiz-Generierung
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
-## Question 5
-Sobre os flashcards criados pelo estudante, qual nível de funcionalidade na v1?
+## Frage 5
+Bezueglich der vom Studenten erstellten Karteikarten, welcher Funktionsumfang in v1?
 
-A) CRUD básico (criar, editar, deletar) com visualização frente/verso
+A) Einfaches CRUD (Erstellen, Bearbeiten, Loeschen) mit Vorder-/Rueckseitenansicht
 
-B) CRUD + sistema de repetição espaçada (spaced repetition como Anki)
+B) CRUD + System fuer verteilte Wiederholung (Spaced Repetition wie Anki)
 
-C) CRUD + organização por tags/disciplinas + busca
+C) CRUD + Organisation nach Tags/Fachbereichen + Suche
 
-D) CRUD + repetição espaçada + organização por tags
+D) CRUD + verteilte Wiederholung + Organisation nach Tags
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
-## Question 6
-Sobre o painel de progresso semanal, quais métricas devem ser exibidas na v1?
+## Frage 6
+Bezueglich des woechentlichen Fortschritts-Dashboards, welche Metriken sollen in v1 angezeigt werden?
 
-A) Apenas contadores básicos (quizzes feitos, taxa de acerto, materiais acessados)
+A) Nur einfache Zaehler (abgeschlossene Quizzes, Trefferquote, aufgerufene Materialien)
 
-B) Contadores + gráfico de evolução semanal (linha do tempo)
+B) Zaehler + woechentliches Entwicklungsdiagramm (Zeitachse)
 
-C) Contadores + gráfico + metas configuráveis pelo estudante
+C) Zaehler + Diagramm + vom Studenten konfigurierbare Ziele
 
-D) Dashboard completo com comparação entre semanas e sugestões de estudo
+D) Vollstaendiges Dashboard mit Wochenvergleich und Lernvorschlaegen
 
-X) Other (please describe after [Answer]: tag below)
-
-[Answer]: A
-
-## Question 7
-Qual framework Java será utilizado no backend?
-
-A) Spring Boot (ecossistema completo, mais comum no mercado)
-
-B) Quarkus (leve, rápido para iniciar)
-
-C) Micronaut (leve, compilação AOT)
-
-D) Java puro com Servlets (sem framework)
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-## Question 8
-Sobre a estrutura do frontend React, qual abordagem?
+## Frage 7
+Welches Java-Framework wird im Backend verwendet?
 
-A) Create React App (CRA) com JavaScript
+A) Spring Boot (vollstaendiges Oekosystem, am weitesten verbreitet)
 
-B) Vite + React com JavaScript
+B) Quarkus (leichtgewichtig, schneller Start)
 
-C) Vite + React com TypeScript
+C) Micronaut (leichtgewichtig, AOT-Kompilierung)
+
+D) Reines Java mit Servlets (ohne Framework)
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
+
+[Answer]: A
+
+## Frage 8
+Bezueglich der React-Frontend-Struktur, welcher Ansatz?
+
+A) Create React App (CRA) mit JavaScript
+
+B) Vite + React mit JavaScript
+
+C) Vite + React mit TypeScript
 
 D) Next.js (SSR/SSG)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-## Question 9
-Quantas disciplinas/matérias devem ser suportadas na v1 do MVP?
+## Frage 9
+Wie viele Fachbereiche/Faecher sollen in v1 des MVP unterstuetzt werden?
 
-A) Apenas as 4 principais do ENEM (Linguagens, Matemática, Ciências Humanas, Ciências da Natureza)
+A) Nur die 4 Hauptbereiche des ENEM (Sprachen, Mathematik, Humanwissenschaften, Naturwissenschaften)
 
-B) Subdivisão por matérias específicas (Português, Matemática, História, Geografia, Física, Química, Biologia, etc.)
+B) Unterteilung in spezifische Faecher (Portugiesisch, Mathematik, Geschichte, Geografie, Physik, Chemie, Biologie, etc.)
 
-C) Estrutura flexível — admin define disciplinas livremente
+C) Flexible Struktur -- Admin definiert Fachbereiche frei
 
-D) Começar com 2-3 disciplinas piloto para validar
+D) Mit 2-3 Pilotfachbereichen zur Validierung beginnen
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-## Question 10
-Sobre internacionalização e idioma da interface:
+## Frage 10
+Bezueglich Internationalisierung und Oberflaechensprache:
 
-A) Apenas português brasileiro (pt-BR)
+A) Nur brasilianisches Portugiesisch (pt-BR)
 
-B) Português com possibilidade futura de outros idiomas (estrutura i18n)
+B) Portugiesisch mit zukuenftiger Moeglichkeit fuer andere Sprachen (i18n-Struktur)
 
-C) Multilíngue desde a v1
+C) Mehrsprachig ab v1
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
-## Question 11: Security Extensions
-As regras de extensão de segurança (Security Baseline) devem ser aplicadas neste projeto?
+## Frage 11: Sicherheits-Extensions
+Sollen die Sicherheits-Extension-Regeln (Security Baseline) in diesem Projekt angewandt werden?
 
-A) Sim — aplicar todas as regras de SEGURANÇA como restrições obrigatórias (recomendado para aplicações de produção)
+A) Ja -- alle SICHERHEITS-Regeln als verbindliche Einschraenkungen anwenden (empfohlen fuer Produktionsanwendungen)
 
-B) Não — pular regras de SEGURANÇA (adequado para PoCs, protótipos e projetos experimentais)
+B) Nein -- SICHERHEITS-Regeln ueberspringen (geeignet fuer PoCs, Prototypen und experimentelle Projekte)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-## Question 12: Property-Based Testing Extension
-As regras de Property-Based Testing (PBT) devem ser aplicadas neste projeto?
+## Frage 12: Property-Based Testing Extension
+Sollen die Property-Based Testing (PBT) Regeln in diesem Projekt angewandt werden?
 
-A) Sim — aplicar todas as regras de PBT como restrições obrigatórias (recomendado para projetos com lógica de negócio, transformações de dados, serialização ou componentes com estado)
+A) Ja -- alle PBT-Regeln als verbindliche Einschraenkungen anwenden (empfohlen fuer Projekte mit Geschaeftslogik, Datentransformationen, Serialisierung oder zustandsbehafteten Komponenten)
 
-B) Parcial — aplicar regras de PBT apenas para funções puras e round-trips de serialização (adequado para projetos com complexidade algorítmica limitada)
+B) Teilweise -- PBT-Regeln nur fuer reine Funktionen und Serialisierungs-Round-Trips anwenden (geeignet fuer Projekte mit begrenzter algorithmischer Komplexitaet)
 
-C) Não — pular regras de PBT (adequado para aplicações CRUD simples, projetos apenas UI, ou camadas de integração finas sem lógica de negócio significativa)
+C) Nein -- PBT-Regeln ueberspringen (geeignet fuer einfache CRUD-Anwendungen, reine UI-Projekte oder duenne Integrationsschichten ohne bedeutende Geschaeftslogik)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A

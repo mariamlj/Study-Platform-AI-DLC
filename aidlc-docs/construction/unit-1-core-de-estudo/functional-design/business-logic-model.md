@@ -1,246 +1,246 @@
-# Business Logic Model — Unit 1: Core de Estudo
+# Geschaeftslogik-Modell -- Einheit 1: Lernkern
 
-## Flow 1: User Registration
+## Ablauf 1: Benutzerregistrierung
 
 ```
-Input: name, email, password
+Eingabe: name, email, password
   |
   v
-[Validate input]
-  - name: not empty, max 100 chars
-  - email: valid format, max 255 chars
-  - password: min 8 chars
+[Eingabe validieren]
+  - name: nicht leer, max 100 Zeichen
+  - email: gueltiges Format, max 255 Zeichen
+  - password: min 8 Zeichen
   |
   v
-[Check email uniqueness]
-  - Query UserRepository.findByEmail(email.toLowerCase())
-  - If exists → 409 Conflict "Email já cadastrado"
+[E-Mail-Eindeutigkeit pruefen]
+  - Abfrage UserRepository.findByEmail(email.toLowerCase())
+  - Falls vorhanden -> 409 Conflict "E-Mail bereits registriert"
   |
   v
-[Hash password]
-  - bcrypt(password, cost=10) → passwordHash
+[Passwort hashen]
+  - bcrypt(password, cost=10) -> passwordHash
   |
   v
-[Persist user]
+[Benutzer speichern]
   - UserRepository.save(User{name, email, passwordHash, createdAt=now})
   |
   v
-[Create session]
+[Session erstellen]
   - sessionId = UUID.randomUUID()
-  - Store in memory: sessionId → {userId, expiresAt=now+24h}
-  - Set cookie: SESSION_ID=sessionId; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400
+  - Im Arbeitsspeicher speichern: sessionId -> {userId, expiresAt=now+24h}
+  - Cookie setzen: SESSION_ID=sessionId; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400
   |
   v
-Output: UserDTO{id, name, email} + session cookie
+Ausgabe: UserDTO{id, name, email} + Session-Cookie
 ```
 
-## Flow 2: User Login
+## Ablauf 2: Benutzeranmeldung
 
 ```
-Input: email, password
+Eingabe: email, password
   |
   v
-[Check brute-force lock]
-  - Lookup failedAttempts map by email.toLowerCase()
-  - If locked (lockUntil > now) → 429 Too Many Requests "Tente novamente em X minutos"
+[Brute-Force-Sperre pruefen]
+  - failedAttempts-Map nach email.toLowerCase() durchsuchen
+  - Falls gesperrt (lockUntil > now) -> 429 Too Many Requests "Versuchen Sie es in X Minuten erneut"
   |
   v
-[Find user]
+[Benutzer finden]
   - UserRepository.findByEmail(email.toLowerCase())
-  - If not found → increment fail counter, return 401 "Email ou senha incorretos"
+  - Falls nicht gefunden -> Fehlzaehler erhoehen, 401 "E-Mail oder Passwort falsch" zurueckgeben
   |
   v
-[Verify password]
+[Passwort verifizieren]
   - bcrypt.verify(password, user.passwordHash)
-  - If mismatch → increment fail counter (if >= 5: lock 15min), return 401 "Email ou senha incorretos"
+  - Falls nicht uebereinstimmend -> Fehlzaehler erhoehen (falls >= 5: 15 Min sperren), 401 "E-Mail oder Passwort falsch" zurueckgeben
   |
   v
-[Reset fail counter]
-  - Remove email from failedAttempts map
+[Fehlzaehler zuruecksetzen]
+  - E-Mail aus failedAttempts-Map entfernen
   |
   v
-[Create session]
-  - Same as registration flow
+[Session erstellen]
+  - Gleich wie beim Registrierungsablauf
   |
   v
-Output: UserDTO{id, name, email} + session cookie
+Ausgabe: UserDTO{id, name, email} + Session-Cookie
 ```
 
-## Flow 3: Session Validation (Interceptor/Filter)
+## Ablauf 3: Session-Validierung (Interceptor/Filter)
 
 ```
-Input: HTTP Request with SESSION_ID cookie
+Eingabe: HTTP-Request mit SESSION_ID-Cookie
   |
   v
-[Extract session ID from cookie]
-  - If no cookie → 401 Unauthorized
+[Session-ID aus Cookie extrahieren]
+  - Falls kein Cookie -> 401 Unauthorized
   |
   v
-[Lookup session]
+[Session nachschlagen]
   - sessionMap.get(sessionId)
-  - If not found → 401 Unauthorized
+  - Falls nicht gefunden -> 401 Unauthorized
   |
   v
-[Check expiration]
-  - If session.expiresAt < now → remove from map, 401 Unauthorized
+[Ablauf pruefen]
+  - Falls session.expiresAt < now -> aus Map entfernen, 401 Unauthorized
   |
   v
-[Set user context]
-  - Attach userId to request context (ThreadLocal or request attribute)
+[Benutzerkontext setzen]
+  - userId an Request-Kontext anhaengen (ThreadLocal oder Request-Attribut)
   |
   v
-Output: Request proceeds with authenticated userId
+Ausgabe: Request wird mit authentifizierter userId fortgesetzt
 ```
 
-## Flow 4: Content Listing
+## Ablauf 4: Inhaltsauflistung
 
 ```
-Input: discipline (query param, optional)
+Eingabe: discipline (Query-Parameter, optional)
   |
   v
-[Validate discipline]
-  - If provided: must be valid Discipline enum value
-  - If not provided: return all disciplines
+[Fachbereich validieren]
+  - Falls angegeben: muss gueltiger Discipline-Enum-Wert sein
+  - Falls nicht angegeben: alle Fachbereiche zurueckgeben
   |
   v
-[Query contents]
-  - ContentRepository.findByDiscipline(discipline) ordered by createdAt DESC
-  - Or ContentRepository.findAll() ordered by createdAt DESC
+[Inhalte abfragen]
+  - ContentRepository.findByDiscipline(discipline) sortiert nach createdAt DESC
+  - Oder ContentRepository.findAll() sortiert nach createdAt DESC
   |
   v
-Output: List<ContentSummaryDTO{id, title, discipline, createdAt}>
+Ausgabe: List<ContentSummaryDTO{id, title, discipline, createdAt}>
 ```
 
-## Flow 5: Content View (with access tracking)
+## Ablauf 5: Inhaltsansicht (mit Zugriffsverfolgung)
 
 ```
-Input: contentId (path param), userId (from session)
+Eingabe: contentId (Pfad-Parameter), userId (aus Session)
   |
   v
-[Find content]
+[Inhalt finden]
   - ContentRepository.findById(contentId)
-  - If not found → 404 Not Found
+  - Falls nicht gefunden -> 404 Not Found
   |
   v
-[Record access (deduplicated)]
-  - Check: ContentAccessRepository.existsByUserIdAndContentIdAndDate(userId, contentId, today)
-  - If not exists: save ContentAccess{userId, contentId, accessedAt=now}
-  - If exists: skip (no duplicate for same day)
+[Zugriff aufzeichnen (dedupliziert)]
+  - Pruefen: ContentAccessRepository.existsByUserIdAndContentIdAndDate(userId, contentId, heute)
+  - Falls nicht vorhanden: ContentAccess{userId, contentId, accessedAt=now} speichern
+  - Falls vorhanden: ueberspringen (kein Duplikat fuer gleichen Tag)
   |
   v
-Output: ContentDTO{id, title, body, discipline, createdAt}
+Ausgabe: ContentDTO{id, title, body, discipline, createdAt}
 ```
 
-## Flow 6: Quiz Listing
+## Ablauf 6: Quiz-Auflistung
 
 ```
-Input: discipline (query param, optional)
+Eingabe: discipline (Query-Parameter, optional)
   |
   v
-[Query quizzes]
-  - QuizRepository.findByDiscipline(discipline) with question count
+[Quizzes abfragen]
+  - QuizRepository.findByDiscipline(discipline) mit Fragenanzahl
   |
   v
-Output: List<QuizSummaryDTO{id, title, discipline, questionCount}>
+Ausgabe: List<QuizSummaryDTO{id, title, discipline, questionCount}>
 ```
 
-## Flow 7: Quiz Execution (One Question at a Time)
+## Ablauf 7: Quiz-Ausfuehrung (Eine Frage auf einmal)
 
 ```
-[Start Quiz]
-Input: quizId (path param)
+[Quiz starten]
+Eingabe: quizId (Pfad-Parameter)
   |
   v
-[Find quiz with questions]
+[Quiz mit Fragen finden]
   - QuizRepository.findByIdWithQuestions(quizId)
-  - If not found → 404
+  - Falls nicht gefunden -> 404
   |
   v
-Output: QuizDTO{id, title, discipline, questions: List<QuestionDTO{id, statement, optionA-E}>}
-  (WITHOUT correctAnswer and explanation)
+Ausgabe: QuizDTO{id, title, discipline, questions: List<QuestionDTO{id, statement, optionA-E}>}
+  (OHNE correctAnswer und explanation)
 
 ---
 
-[Answer Question - Feedback Imediato]
-Input: quizId, questionId, selectedAnswer (A-E)
+[Frage beantworten - Sofortiges Feedback]
+Eingabe: quizId, questionId, selectedAnswer (A-E)
   |
   v
-[Validate]
-  - Question must belong to quiz
-  - selectedAnswer must be valid (A-E)
+[Validieren]
+  - Frage muss zum Quiz gehoeren
+  - selectedAnswer muss gueltig sein (A-E)
   |
   v
-[Check answer]
-  - Load question from DB
+[Antwort pruefen]
+  - Frage aus DB laden
   - isCorrect = (selectedAnswer == question.correctAnswer)
   |
   v
-Output: AnswerFeedbackDTO{questionId, selectedAnswer, correctAnswer, isCorrect, explanation}
+Ausgabe: AnswerFeedbackDTO{questionId, selectedAnswer, correctAnswer, isCorrect, explanation}
 
 ---
 
-[Finish Quiz]
-Input: quizId, answers: Map<questionId, selectedAnswer>
+[Quiz abschliessen]
+Eingabe: quizId, answers: Map<questionId, selectedAnswer>
   |
   v
-[Validate completeness]
-  - All questions in quiz must have an answer
+[Vollstaendigkeit validieren]
+  - Alle Fragen im Quiz muessen eine Antwort haben
   |
   v
-[Calculate result]
-  - correctCount = count where answer == correctAnswer
+[Ergebnis berechnen]
+  - correctCount = Anzahl wo Antwort == correctAnswer
   - totalCount = questions.size()
   - percentage = round((correctCount / totalCount) * 100, 1)
   |
   v
-[Persist result]
+[Ergebnis speichern]
   - QuizResultRepository.save(QuizResult{userId, quizId, correctCount, totalCount, percentage, completedAt=now})
   |
   v
-Output: QuizResultResponseDTO{id, quizId, correctCount, totalCount, percentage, completedAt}
+Ausgabe: QuizResultResponseDTO{id, quizId, correctCount, totalCount, percentage, completedAt}
 ```
 
 ---
 
-## Testable Properties (PBT-01)
+## Testbare Eigenschaften (PBT-01)
 
-### Property Category: Round-trip (PBT-02)
-| Component | Property | Description |
-|-----------|----------|-------------|
-| Password hashing | bcrypt hash → verify = true | hash(password) then verify(password, hash) always returns true |
-| Session serialization | create → lookup = same data | Session stored then retrieved yields same userId and expiration |
+### Eigenschaftskategorie: Round-Trip (PBT-02)
+| Komponente | Eigenschaft | Beschreibung |
+|-----------|-------------|--------------|
+| Passwort-Hashing | bcrypt hash -> verify = true | hash(password) dann verify(password, hash) gibt immer true zurueck |
+| Session-Serialisierung | create -> lookup = gleiche Daten | Gespeicherte und abgerufene Session liefert gleiche userId und Ablaufzeit |
 
-### Property Category: Invariant (PBT-03)
-| Component | Property | Description |
-|-----------|----------|-------------|
-| Quiz scoring | correctCount + incorrectCount = totalCount | Sum of correct and incorrect always equals total questions |
-| Quiz scoring | 0 <= percentage <= 100 | Percentage is always within valid range |
-| Quiz scoring | percentage = (correctCount/totalCount)*100 | Percentage calculation is consistent |
-| Content listing | result.size() <= total contents for discipline | Filtered results never exceed total |
-| Content access dedup | max 1 access per user/content/day | Multiple views same day = 1 access record |
+### Eigenschaftskategorie: Invariante (PBT-03)
+| Komponente | Eigenschaft | Beschreibung |
+|-----------|-------------|--------------|
+| Quiz-Bewertung | correctCount + incorrectCount = totalCount | Summe aus richtigen und falschen Antworten ergibt immer die Gesamtanzahl |
+| Quiz-Bewertung | 0 <= percentage <= 100 | Prozentsatz liegt immer im gueltigen Bereich |
+| Quiz-Bewertung | percentage = (correctCount/totalCount)*100 | Prozentberechnung ist konsistent |
+| Inhaltsauflistung | result.size() <= Gesamtinhalte fuer Fachbereich | Gefilterte Ergebnisse uebersteigen nie die Gesamtanzahl |
+| Inhaltszugriff-Dedup | max 1 Zugriff pro Benutzer/Inhalt/Tag | Mehrfache Aufrufe am gleichen Tag = 1 Zugriffsdatensatz |
 
-### Property Category: Idempotence (PBT-04)
-| Component | Property | Description |
-|-----------|----------|-------------|
-| Content access recording | record(same user, same content, same day) twice = 1 record | Deduplication is idempotent |
-| Logout | logout(sessionId) twice = same result | Second logout is no-op (no error) |
+### Eigenschaftskategorie: Idempotenz (PBT-04)
+| Komponente | Eigenschaft | Beschreibung |
+|-----------|-------------|--------------|
+| Inhaltszugriff-Aufzeichnung | record(gleicher Benutzer, gleicher Inhalt, gleicher Tag) zweimal = 1 Datensatz | Deduplizierung ist idempotent |
+| Abmeldung | logout(sessionId) zweimal = gleiches Ergebnis | Zweite Abmeldung ist No-Op (kein Fehler) |
 
-### Property Category: Easy Verification (PBT-03 variant)
-| Component | Property | Description |
-|-----------|----------|-------------|
-| Quiz answer check | For any question, exactly one of A-E is correct | correctAnswer is always one valid option |
-| Brute-force lock | After 5 failures, login is blocked | Lock activates deterministically at threshold |
+### Eigenschaftskategorie: Einfache Verifikation (PBT-03 Variante)
+| Komponente | Eigenschaft | Beschreibung |
+|-----------|-------------|--------------|
+| Quiz-Antwortpruefung | Fuer jede Frage ist genau eine von A-E korrekt | correctAnswer ist immer eine gueltige Option |
+| Brute-Force-Sperre | Nach 5 Fehlversuchen wird Anmeldung blockiert | Sperre aktiviert sich deterministisch bei Schwellenwert |
 
 ---
 
-## Seed Data Specification
+## Seed-Daten-Spezifikation
 
-### Volume (Moderado)
-- **Por disciplina**: 5-8 materiais + 2-3 quizzes (10 questões cada)
-- **Total**: ~24 materiais + ~10 quizzes + ~100 questões
-- **Disciplinas**: LINGUAGENS, MATEMATICA, CIENCIAS_HUMANAS, CIENCIAS_NATUREZA
+### Volumen (Moderat)
+- **Pro Fachbereich**: 5-8 Materialien + 2-3 Quizzes (10 Fragen je)
+- **Gesamt**: ~24 Materialien + ~10 Quizzes + ~100 Fragen
+- **Fachbereiche**: LINGUAGENS, MATEMATICA, CIENCIAS_HUMANAS, CIENCIAS_NATUREZA
 
-### Seed Data Format
-- Materiais: conteúdo educacional real e relevante para vestibular
-- Questões: estilo ENEM (enunciado + 5 alternativas + gabarito + explicação)
-- Carregado via SQL script (data.sql) ou CommandLineRunner no Spring Boot
+### Seed-Daten-Format
+- Materialien: echte und relevante Bildungsinhalte fuer Vestibular
+- Fragen: ENEM-Stil (Aufgabenstellung + 5 Alternativen + Loesung + Erklaerung)
+- Geladen via SQL-Skript (data.sql) oder CommandLineRunner in Spring Boot

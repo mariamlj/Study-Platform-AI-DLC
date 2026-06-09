@@ -1,73 +1,73 @@
-# Plataforma de Estudo para Vestibular - AI-DLC Workshop Vision
+# Lernplattform fuer Vestibular - AI-DLC Workshop Vision
 
-## Selected Use Case
+## Ausgewaehlter Anwendungsfall
 
-- **Use Case Name:** Plataforma web de estudo para vestibular com conteúdo curado, quizzes com gabarito e painel de progresso
-- **Context:** Projeto greenfield. React (frontend) + Java (backend) + SQLite (banco). Execução local sem deploy na primeira versão. Prazo de 1 semana para MVP funcional.
-- **Why this use case was selected:** Web é a forma mais acessível para o público-alvo (sem instalação, funciona em qualquer dispositivo, gratuita). Resolve diretamente as 3 dores mapeadas: busca dispersa, falta de feedback e falta de controle de evolução.
+- **Name des Anwendungsfalls:** Web-Lernplattform fuer Vestibular mit kuratierten Inhalten, Quizzes mit Loesungen und Fortschritts-Dashboard
+- **Kontext:** Greenfield-Projekt. React (Frontend) + Java (Backend) + SQLite (Datenbank). Lokale Ausfuehrung ohne Deployment in der ersten Version. Zeitrahmen von 1 Woche fuer funktionales MVP.
+- **Warum dieser Anwendungsfall gewaehlt wurde:** Web ist die zugaenglichste Form fuer die Zielgruppe (keine Installation, funktioniert auf jedem Geraet, kostenlos). Loest direkt die 3 identifizierten Probleme: verstreute Suche, fehlende Rueckmeldung und fehlende Fortschrittskontrolle.
 
-## Discarded Use Cases
+## Verworfene Anwendungsfaelle
 
-- Bot em mensageiros (WhatsApp/Telegram) — limitado em formato de conteúdo, difícil apresentar materiais ricos e painel de progresso
-- App mobile nativo — barreira de instalação para público que busca acesso imediato e gratuito
-- Plugin de navegador — nicho demais, não resolve o problema de centralização de conteúdo
+- Bot in Messengern (WhatsApp/Telegram) -- begrenzt im Inhaltsformat, schwierig reichhaltige Materialien und Fortschritts-Dashboard darzustellen
+- Native mobile App -- Installationsbarriere fuer ein Publikum, das sofortigen und kostenlosen Zugang sucht
+- Browser-Plugin -- zu nischenhaft, loest das Problem der Inhaltszentralisierung nicht
 
 ---
 
 ## VISION STATEMENT
 
-### Problem Statement
+### Problemstellung
 
-Hoje, estudantes de vestibular entre 17-20 anos que estudam sozinhos em casa dependem do YouTube e Google para encontrar material de estudo. Esse processo consome cerca de 2 horas por semana apenas em busca por conteúdo confiável. Quando encontram questões para praticar, frequentemente não há gabarito disponível — o estudante não sabe se acertou ou errou, nem entende o porquê. Não existe nenhum mecanismo de acompanhamento de evolução. Plataformas pagas como Descomplica limitam acesso ao conteúdo por paywall, empurrando o estudante de volta para fontes dispersas e não estruturadas.
+Heute sind Vestibular-Studenten zwischen 17-20 Jahren, die allein zu Hause lernen, auf YouTube und Google angewiesen, um Lernmaterial zu finden. Dieser Prozess kostet etwa 2 Stunden pro Woche allein fuer die Suche nach zuverlaessigen Inhalten. Wenn sie Uebungsfragen finden, gibt es haeufig keine Loesung -- der Student weiss nicht, ob er richtig oder falsch geantwortet hat, noch versteht er den Grund. Es existiert kein Mechanismus zur Fortschrittsverfolgung. Bezahlplattformen wie Descomplica beschraenken den Zugang zu Inhalten durch eine Paywall und draengen den Studenten zurueck zu verstreuten und unstrukturierten Quellen.
 
-### Core Problem
+### Kernproblem
 
-Não existe uma solução gratuita que centralize conteúdo confiável de vestibular, ofereça prática com feedback imediato e permita ao estudante autodidata visualizar seu progresso. O estudante é forçado a montar sua própria jornada de estudo a partir de fontes fragmentadas, sem validação e sem visibilidade de evolução.
+Es gibt keine kostenlose Loesung, die zuverlaessige Vestibular-Inhalte zentralisiert, Uebung mit sofortigem Feedback bietet und dem autodidaktischen Studenten ermoeglicht, seinen Fortschritt zu visualisieren. Der Student ist gezwungen, seinen eigenen Lernweg aus fragmentierten Quellen zusammenzustellen, ohne Validierung und ohne Sichtbarkeit der Entwicklung.
 
-### Target Users
+### Zielnutzer
 
-- Estudantes de vestibular (17-20 anos) terminando o ensino médio
-- Autodidatas que estudam sozinhos em casa
-- Estudantes sem recursos para plataformas pagas
+- Vestibular-Studenten (17-20 Jahre), die die Oberschule abschliessen
+- Autodidakten, die allein zu Hause lernen
+- Studenten ohne Mittel fuer Bezahlplattformen
 
-### Desired Outcome
+### Gewuenschtes Ergebnis
 
-- Estudante encontra conteúdo de qualidade em menos de 5 minutos (vs. 2h/semana hoje)
-- Estudante pratica com quizzes e recebe feedback imediato sobre acertos e erros
-- Estudante acompanha seu desempenho semanal (material acessado, quizzes completados, taxa de acerto)
-- Estudante cria seus próprios flashcards e gera quizzes a partir de material que faz upload
+- Student findet qualitativ hochwertige Inhalte in weniger als 5 Minuten (vs. 2h/Woche heute)
+- Student uebt mit Quizzes und erhaelt sofortiges Feedback ueber richtige und falsche Antworten
+- Student verfolgt seine woechentliche Leistung (abgerufene Materialien, abgeschlossene Quizzes, Trefferquote)
+- Student erstellt eigene Karteikarten und generiert Quizzes aus hochgeladenem Material
 
-### Success Vision
+### Erfolgsvision
 
-O estudante abre a plataforma e na página principal já encontra conteúdo organizado por assuntos — sem precisar garimpar no Google. No menu lateral, acessa flashcards que ele mesmo criou e quizzes gerados automaticamente a partir de materiais que ele fez upload, além de quizzes prontos da plataforma organizados por disciplina. Ao terminar um quiz, recebe feedback imediato. No perfil, acompanha seu desempenho semanal: quantidade de material acessado, quizzes respondidos e taxa de acerto — tudo em um só lugar. O benefício principal sentido pelo estudante é a economia de tempo.
+Der Student oeffnet die Plattform und findet auf der Hauptseite bereits nach Themen organisierte Inhalte -- ohne im Google suchen zu muessen. Im Seitenmenue greift er auf selbst erstellte Karteikarten und automatisch generierte Quizzes aus hochgeladenen Materialien zu, zusaetzlich zu fertigen Quizzes der Plattform, organisiert nach Fachbereich. Nach Abschluss eines Quiz erhaelt er sofortiges Feedback. Im Profil verfolgt er seine woechentliche Leistung: Menge an abgerufenen Materialien, beantwortete Quizzes und Trefferquote -- alles an einem Ort. Der Hauptvorteil fuer den Studenten ist die Zeitersparnis.
 
-### Unique Value
+### Alleinstellungsmerkmal
 
-- Gratuita e sem paywall — diferente de Descomplica e similares
-- Centraliza conteúdo + prática + progresso em um só lugar — elimina a fragmentação YouTube/Google/questões avulsas
-- Quizzes gerados automaticamente a partir de upload do próprio estudante — personalização sem esforço
-- Feedback imediato em todas as questões — resolve o problema de "fiz a questão mas não sei se acertei"
-- Painel de progresso semanal — dá visibilidade de evolução que não existe em nenhuma alternativa gratuita
+- Kostenlos und ohne Paywall -- anders als Descomplica und Aehnliche
+- Zentralisiert Inhalte + Uebung + Fortschritt an einem Ort -- beseitigt die Fragmentierung YouTube/Google/verstreute Fragen
+- Automatisch generierte Quizzes aus dem Upload des Studenten -- Personalisierung ohne Aufwand
+- Sofortiges Feedback bei allen Fragen -- loest das Problem "Ich habe die Frage bearbeitet, aber weiss nicht, ob ich richtig lag"
+- Woechentliches Fortschritts-Dashboard -- bietet Sichtbarkeit der Entwicklung, die bei keiner kostenlosen Alternative existiert
 
-### Success Criteria
+### Erfolgskriterien
 
-- **Tempo de busca por material:** < 5 minutos na plataforma (baseline: ~2h/semana no Google/YouTube)
-- **Quizzes completados por semana/usuário:** Mínimo 3 (baseline: 0, não existe ferramenta)
-- **Retenção semanal:** 50%+ dos usuários voltam na semana seguinte (baseline: N/A)
-- **Usuários ativos semanais:** 1.000 em 3 meses (baseline: 0)
+- **Suchzeit fuer Material:** < 5 Minuten auf der Plattform (Ausgangswert: ~2h/Woche bei Google/YouTube)
+- **Abgeschlossene Quizzes pro Woche/Nutzer:** Mindestens 3 (Ausgangswert: 0, kein Tool vorhanden)
+- **Woechentliche Bindung:** 50%+ der Nutzer kehren in der folgenden Woche zurueck (Ausgangswert: k.A.)
+- **Woechentlich aktive Nutzer:** 1.000 in 3 Monaten (Ausgangswert: 0)
 
 ---
 
-## Technical Context
+## Technischer Kontext
 
-| Aspecto | Decisão |
-|---------|---------|
-| Tipo de projeto | Greenfield (do zero) |
+| Aspekt | Entscheidung |
+|--------|-------------|
+| Projekttyp | Greenfield (von Grund auf) |
 | Frontend | React |
 | Backend | Java |
-| Banco de dados | SQLite |
-| Deploy | Local (sem deploy cloud na v1) |
-| Compliance/Segurança | Nenhuma restrição no momento |
-| Código exemplo existente | Não — tudo será definido do zero |
+| Datenbank | SQLite |
+| Deployment | Lokal (kein Cloud-Deployment in v1) |
+| Compliance/Sicherheit | Keine Einschraenkungen derzeit |
+| Vorhandener Beispielcode | Nein -- alles wird von Grund auf definiert |
 
-> **Nota:** O documento completo `tech-env.md` com NFRs, padrões de arquitetura, estratégia de testes e lista de serviços permitidos/proibidos deve ser finalizado pelo time de engenharia antes do dia 1 do AI-DLC.
+> **Hinweis:** Das vollstaendige Dokument `tech-env.md` mit NFRs, Architekturmustern, Teststrategie und Liste erlaubter/verbotener Services muss vom Entwicklungsteam vor Tag 1 des AI-DLC finalisiert werden.

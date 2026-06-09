@@ -1,42 +1,42 @@
-# Execution Plan — Plataforma de Estudo para Vestibular
+# Ausfuehrungsplan -- Lernplattform fuer Vestibular
 
-## Detailed Analysis Summary
+## Detaillierte Analysezusammenfassung
 
-### Change Impact Assessment
-- **User-facing changes**: Yes — toda a aplicação é nova e user-facing
-- **Structural changes**: Yes — definição de arquitetura completa (frontend + backend + banco)
-- **Data model changes**: Yes — modelos de dados novos (usuários, conteúdo, quizzes, flashcards, progresso)
-- **API changes**: Yes — API REST completa a ser definida
-- **NFR impact**: Yes — segurança (Security Baseline), performance, testabilidade (PBT)
+### Bewertung der Aenderungsauswirkungen
+- **Benutzersichtbare Aenderungen**: Ja -- die gesamte Anwendung ist neu und benutzersichtbar
+- **Strukturelle Aenderungen**: Ja -- vollstaendige Architekturdefinition (Frontend + Backend + Datenbank)
+- **Datenmodellaenderungen**: Ja -- neue Datenmodelle (Benutzer, Inhalte, Quizzes, Karteikarten, Fortschritt)
+- **API-Aenderungen**: Ja -- vollstaendige REST-API zu definieren
+- **NFR-Auswirkung**: Ja -- Sicherheit (Security Baseline), Performance, Testbarkeit (PBT)
 
-### Risk Assessment
-- **Risk Level**: Medium — projeto greenfield com stack bem definida, mas múltiplas funcionalidades
-- **Rollback Complexity**: Easy — greenfield, sem impacto em sistemas existentes
-- **Testing Complexity**: Moderate — PBT full enforcement + Security Baseline requerem cobertura abrangente
+### Risikobewertung
+- **Risikoniveau**: Mittel -- Greenfield-Projekt mit gut definiertem Stack, aber mehreren Funktionalitaeten
+- **Rollback-Komplexitaet**: Einfach -- Greenfield, keine Auswirkung auf bestehende Systeme
+- **Testkomplexitaet**: Moderat -- PBT Full Enforcement + Security Baseline erfordern umfassende Abdeckung
 
 ---
 
-## Workflow Visualization
+## Workflow-Visualisierung
 
 ```mermaid
 flowchart TD
-    Start(["User Request"])
+    Start(["Benutzeranfrage"])
     
-    subgraph INCEPTION["INCEPTION PHASE"]
-        WD["Workspace Detection<br/>COMPLETED"]
-        RA["Requirements Analysis<br/>COMPLETED"]
-        US["User Stories<br/>COMPLETED"]
-        WP["Workflow Planning<br/>COMPLETED"]
-        AD["Application Design<br/>EXECUTE"]
-        UG["Units Generation<br/>EXECUTE"]
+    subgraph INCEPTION["INCEPTION-PHASE"]
+        WD["Workspace Detection<br/>ABGESCHLOSSEN"]
+        RA["Requirements Analysis<br/>ABGESCHLOSSEN"]
+        US["User Stories<br/>ABGESCHLOSSEN"]
+        WP["Workflow Planning<br/>ABGESCHLOSSEN"]
+        AD["Application Design<br/>AUSFUEHREN"]
+        UG["Units Generation<br/>AUSFUEHREN"]
     end
     
-    subgraph CONSTRUCTION["CONSTRUCTION PHASE"]
-        FD["Functional Design<br/>EXECUTE (per-unit)"]
-        NFRA["NFR Requirements<br/>EXECUTE (per-unit)"]
-        NFRD["NFR Design<br/>EXECUTE (per-unit)"]
-        CG["Code Generation<br/>EXECUTE (per-unit)"]
-        BT["Build and Test<br/>EXECUTE"]
+    subgraph CONSTRUCTION["CONSTRUCTION-PHASE"]
+        FD["Functional Design<br/>AUSFUEHREN (pro Einheit)"]
+        NFRA["NFR Requirements<br/>AUSFUEHREN (pro Einheit)"]
+        NFRD["NFR Design<br/>AUSFUEHREN (pro Einheit)"]
+        CG["Code Generation<br/>AUSFUEHREN (pro Einheit)"]
+        BT["Build and Test<br/>AUSFUEHREN"]
     end
     
     Start --> WD
@@ -49,9 +49,9 @@ flowchart TD
     FD --> NFRA
     NFRA --> NFRD
     NFRD --> CG
-    CG -.->|Next Unit| FD
+    CG -.->|Naechste Einheit| FD
     CG --> BT
-    BT --> End(["Complete"])
+    BT --> End(["Abgeschlossen"])
 
     style WD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style RA fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
@@ -72,65 +72,65 @@ flowchart TD
     linkStyle default stroke:#333,stroke-width:2px
 ```
 
-### Text Alternative
+### Textalternative
 ```
-INCEPTION PHASE:
-  1. Workspace Detection ........... COMPLETED
-  2. Requirements Analysis ......... COMPLETED
-  3. User Stories .................. COMPLETED
-  4. Workflow Planning ............. COMPLETED
-  5. Application Design ........... EXECUTE
-  6. Units Generation ............. EXECUTE
+INCEPTION-PHASE:
+  1. Workspace Detection ........... ABGESCHLOSSEN
+  2. Requirements Analysis ......... ABGESCHLOSSEN
+  3. User Stories .................. ABGESCHLOSSEN
+  4. Workflow Planning ............. ABGESCHLOSSEN
+  5. Application Design ........... AUSFUEHREN
+  6. Units Generation ............. AUSFUEHREN
 
-CONSTRUCTION PHASE (per-unit loop):
-  7. Functional Design ............ EXECUTE
-  8. NFR Requirements ............. EXECUTE
-  9. NFR Design ................... EXECUTE
-  10. Infrastructure Design ....... SKIP
-  11. Code Generation ............. EXECUTE
-  12. Build and Test .............. EXECUTE
+CONSTRUCTION-PHASE (Schleife pro Einheit):
+  7. Functional Design ............ AUSFUEHREN
+  8. NFR Requirements ............. AUSFUEHREN
+  9. NFR Design ................... AUSFUEHREN
+  10. Infrastructure Design ....... UEBERSPRINGEN
+  11. Code Generation ............. AUSFUEHREN
+  12. Build and Test .............. AUSFUEHREN
 ```
 
 ---
 
-## Phases to Execute
+## Auszufuehrende Phasen
 
-### INCEPTION PHASE
-- [x] Workspace Detection (COMPLETED)
-- [x] Requirements Analysis (COMPLETED)
-- [x] User Stories (COMPLETED)
-- [x] Workflow Planning (COMPLETED)
-- [ ] Application Design - EXECUTE
-  - **Rationale**: Projeto novo com múltiplos componentes (frontend, backend, banco). Necessário definir componentes, métodos, serviços e dependências antes de gerar código.
-- [ ] Units Generation - EXECUTE
-  - **Rationale**: Sistema com 7 funcionalidades distintas que se beneficiam de decomposição em unidades de trabalho para implementação organizada.
+### INCEPTION-PHASE
+- [x] Workspace Detection (ABGESCHLOSSEN)
+- [x] Requirements Analysis (ABGESCHLOSSEN)
+- [x] User Stories (ABGESCHLOSSEN)
+- [x] Workflow Planning (ABGESCHLOSSEN)
+- [ ] Application Design - AUSFUEHREN
+  - **Begruendung**: Neues Projekt mit mehreren Komponenten (Frontend, Backend, Datenbank). Notwendig, Komponenten, Methoden, Services und Abhaengigkeiten vor der Codegenerierung zu definieren.
+- [ ] Units Generation - AUSFUEHREN
+  - **Begruendung**: System mit 7 verschiedenen Funktionalitaeten, das von einer Zerlegung in Arbeitseinheiten fuer organisierte Implementierung profitiert.
 
-### CONSTRUCTION PHASE
-- [ ] Functional Design - EXECUTE (per-unit)
-  - **Rationale**: Novos modelos de dados, regras de negócio (repetição espaçada, geração de quiz por regras), lógica de cálculo de progresso. PBT-01 exige identificação de propriedades testáveis.
-- [ ] NFR Requirements - EXECUTE (per-unit)
-  - **Rationale**: Security Baseline (15 regras) + PBT (10 regras) + definição de tech stack detalhada (Spring Boot config, CRA setup, SQLite config). PBT-09 exige seleção de framework.
-- [ ] NFR Design - EXECUTE (per-unit)
-  - **Rationale**: Padrões de segurança (SECURITY-04 headers, SECURITY-05 validação, SECURITY-08 auth, SECURITY-12 credenciais) precisam ser incorporados no design.
-- [ ] Infrastructure Design - SKIP
-  - **Rationale**: Execução local sem cloud. Sem serviços de infraestrutura a mapear. SQLite é arquivo local.
-- [ ] Code Generation - EXECUTE (per-unit, ALWAYS)
-  - **Rationale**: Implementação completa do sistema.
-- [ ] Build and Test - EXECUTE (ALWAYS)
-  - **Rationale**: Instruções de build, testes unitários, PBT, integração.
+### CONSTRUCTION-PHASE
+- [ ] Functional Design - AUSFUEHREN (pro Einheit)
+  - **Begruendung**: Neue Datenmodelle, Geschaeftsregeln (verteilte Wiederholung, regelbasierte Quiz-Generierung), Fortschrittsberechnungslogik. PBT-01 erfordert Identifikation testbarer Eigenschaften.
+- [ ] NFR Requirements - AUSFUEHREN (pro Einheit)
+  - **Begruendung**: Security Baseline (15 Regeln) + PBT (10 Regeln) + detaillierte Tech-Stack-Definition (Spring Boot Konfig, CRA Setup, SQLite Konfig). PBT-09 erfordert Framework-Auswahl.
+- [ ] NFR Design - AUSFUEHREN (pro Einheit)
+  - **Begruendung**: Sicherheitsmuster (SECURITY-04 Header, SECURITY-05 Validierung, SECURITY-08 Auth, SECURITY-12 Zugangsdaten) muessen ins Design eingebaut werden.
+- [ ] Infrastructure Design - UEBERSPRINGEN
+  - **Begruendung**: Lokale Ausfuehrung ohne Cloud. Keine Infrastruktur-Services abzubilden. SQLite ist lokale Datei.
+- [ ] Code Generation - AUSFUEHREN (pro Einheit, IMMER)
+  - **Begruendung**: Vollstaendige Systemimplementierung.
+- [ ] Build and Test - AUSFUEHREN (IMMER)
+  - **Begruendung**: Build-Anweisungen, Unit-Tests, PBT, Integration.
 
-### OPERATIONS PHASE
-- [ ] Operations - PLACEHOLDER
-  - **Rationale**: Sem deploy na v1. Placeholder para futuro.
+### OPERATIONS-PHASE
+- [ ] Operations - PLATZHALTER
+  - **Begruendung**: Kein Deployment in v1. Platzhalter fuer die Zukunft.
 
 ---
 
-## Estimated Timeline
-- **Total Stages to Execute**: 9 (5 INCEPTION completed + 4 CONSTRUCTION stages per unit + Build and Test)
-- **Estimated Units**: 3-4 unidades de trabalho (a definir em Units Generation)
-- **Estimated Duration**: Compatível com prazo de 1 semana para MVP
+## Geschaetzter Zeitplan
+- **Gesamtzahl auszufuehrender Phasen**: 9 (5 INCEPTION abgeschlossen + 4 CONSTRUCTION-Phasen pro Einheit + Build and Test)
+- **Geschaetzte Einheiten**: 3-4 Arbeitseinheiten (zu definieren in Units Generation)
+- **Geschaetzte Dauer**: Kompatibel mit 1-Wochen-Zeitrahmen fuer MVP
 
-## Success Criteria
-- **Primary Goal**: Plataforma funcional rodando localmente com todas as 7 funcionalidades do MVP
-- **Key Deliverables**: Frontend React + Backend Spring Boot + SQLite + Seed data + Testes
-- **Quality Gates**: Security Baseline compliance + PBT compliance + 70% cobertura em lógica de negócio
+## Erfolgskriterien
+- **Primaeres Ziel**: Funktionale Plattform lokal lauffaehig mit allen 7 MVP-Funktionalitaeten
+- **Wichtige Lieferergebnisse**: React-Frontend + Spring Boot Backend + SQLite + Seed-Daten + Tests
+- **Qualitaets-Gates**: Security-Baseline-Konformitaet + PBT-Konformitaet + 70% Abdeckung in Geschaeftslogik

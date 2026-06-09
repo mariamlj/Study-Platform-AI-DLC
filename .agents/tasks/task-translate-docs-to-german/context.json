@@ -1,0 +1,21 @@
+{
+  "project_type": "Documentation repository for a Study Platform with AI-DLC workflow",
+  "language": "Markdown (content in Portuguese/English)",
+  "build_system": "None - documentation only",
+  "test_framework": "None",
+  "build_command": "None",
+  "test_command": "None",
+  "verification_instructions": "Verify that all .md files have been translated to German by checking file contents",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "No setup needed - documentation files only",
+  "environment_constraints": "No build or test tools required. Files are translated in-place.",
+  "contribution_requirements": "Translate all markdown documentation from Portuguese/English to German while preserving markdown formatting, code blocks, and technical terms",
+  "key_patterns": "Files contain technical documentation with code blocks, ASCII diagrams, Mermaid diagrams, tables, and links that must be preserved during translation",
+  "relevant_files": [
+    "README.md",
+    "vision.md",
+    "aidlc-docs/**/*.md",
+    "kiro/**/*.md"
+  ],
+  "directory_structure": "Root contains README.md and vision.md. aidlc-docs/ contains project lifecycle documentation (inception, construction phases). kiro/ contains AI-DLC rule details and steering files."
+}

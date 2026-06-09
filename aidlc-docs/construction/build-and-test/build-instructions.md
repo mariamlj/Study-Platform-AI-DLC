@@ -1,81 +1,81 @@
-# Build Instructions — Plataforma de Estudo para Vestibular
+# Build-Anweisungen -- Lernplattform fuer Vestibular
 
-## Prerequisites
+## Voraussetzungen
 
-| Requisito | Versão | Verificação |
-|-----------|--------|-------------|
+| Voraussetzung | Version | Pruefung |
+|---------------|---------|----------|
 | Java JDK | 21+ | `java --version` |
 | Maven | 3.9+ | `mvn --version` |
 | Node.js | 18+ | `node --version` |
 | npm | 9+ | `npm --version` |
 
-**Sistema**: macOS, Linux ou Windows
-**Memória**: 4GB RAM mínimo
-**Disco**: 500MB livre
+**System**: macOS, Linux oder Windows
+**Arbeitsspeicher**: Mindestens 4 GB RAM
+**Festplatte**: 500 MB frei
 
-## Build Steps
+## Build-Schritte
 
-### 1. Backend — Instalar Dependências e Compilar
+### 1. Backend -- Abhaengigkeiten installieren und kompilieren
 
 ```bash
 cd backend
 ./mvnw clean compile
 ```
 
-Se não tiver o Maven Wrapper, use:
+Falls der Maven Wrapper nicht vorhanden ist, verwenden Sie:
 ```bash
 mvn clean compile
 ```
 
-**Output esperado**: `BUILD SUCCESS`
+**Erwartete Ausgabe**: `BUILD SUCCESS`
 
-### 2. Backend — Executar
+### 2. Backend -- Ausfuehren
 
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
 
-**Verificação**:
-- Console mostra: `Started VestibularApplication in X seconds`
-- Acesse: `http://localhost:8080/api/contents` → deve retornar 401 (não autenticado)
-- Arquivo `backend/data/vestibular.db` é criado automaticamente
-- Seed data carregado (24 materiais, 8 quizzes)
+**Pruefung**:
+- Konsole zeigt: `Started VestibularApplication in X seconds`
+- Zugriff auf: `http://localhost:8080/api/contents` -> muss 401 zurueckgeben (nicht authentifiziert)
+- Datei `backend/data/vestibular.db` wird automatisch erstellt
+- Seed-Daten geladen (24 Materialien, 8 Quizzes)
 
-### 3. Frontend — Instalar Dependências
+### 3. Frontend -- Abhaengigkeiten installieren
 
 ```bash
 cd frontend
 npm ci
 ```
 
-Se `package-lock.json` não existir:
+Falls `package-lock.json` nicht existiert:
 ```bash
 npm install
 ```
 
-### 4. Frontend — Executar
+### 4. Frontend -- Ausfuehren
 
 ```bash
 cd frontend
 npm start
 ```
 
-**Verificação**:
-- Browser abre em `http://localhost:3000`
-- Página de login é exibida
-- Após cadastro/login, página principal mostra materiais
+**Pruefung**:
+- Browser oeffnet sich unter `http://localhost:3000`
+- Anmeldeseite wird angezeigt
+- Nach Registrierung/Anmeldung zeigt die Hauptseite Materialien an
 
-### 5. Build de Produção (Frontend)
+### 5. Produktions-Build (Frontend)
 
 ```bash
 cd frontend
 npm run build
 ```
 
-**Output**: Pasta `frontend/build/` com arquivos estáticos otimizados.
+**Ausgabe**: Ordner `frontend/build/` mit optimierten statischen Dateien.
 
-## Troubleshooting
+## Fehlerbehebung
 
 ### "Port 8080 already in use"
 ```bash
@@ -84,8 +84,8 @@ kill -9 <PID>
 ```
 
 ### "SQLite database locked"
-- Feche outras conexões ao banco
-- Delete `backend/data/vestibular.db` e reinicie (será recriado com seed)
+- Schliessen Sie andere Verbindungen zur Datenbank
+- Loeschen Sie `backend/data/vestibular.db` und starten Sie neu (wird mit Seed-Daten neu erstellt)
 
 ### "npm ERR! peer dependency"
 ```bash
@@ -93,5 +93,5 @@ npm install --legacy-peer-deps
 ```
 
 ### "Java version mismatch"
-- Verifique `JAVA_HOME` aponta para JDK 21
+- Pruefen Sie, dass `JAVA_HOME` auf JDK 21 zeigt
 - `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` (macOS)
