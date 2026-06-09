@@ -1,150 +1,150 @@
-# Code Generation Plan — Unit 1: Core de Estudo
+# Code-Generierungsplan -- Einheit 1: Lernkern
 
-## Unit Context
-- **Stories**: US-01 (Cadastro), US-02 (Login/Logout), US-03 (Conteúdo), US-04 (Quizzes), US-08 (Navegação)
-- **Type**: Greenfield monolith (backend/ + frontend/ directories)
-- **Workspace Root**: /Users/mariamlj/AI-DLC_App
-- **Code Location**: `backend/` (Spring Boot) + `frontend/` (React CRA)
+## Einheiten-Kontext
+- **Stories**: US-01 (Registrierung), US-02 (Login/Logout), US-03 (Inhalte), US-04 (Quizzes), US-08 (Navigation)
+- **Typ**: Greenfield-Monolith (backend/ + frontend/ Verzeichnisse)
+- **Workspace-Stammverzeichnis**: /Users/mariamlj/AI-DLC_App
+- **Code-Ablage**: `backend/` (Spring Boot) + `frontend/` (React CRA)
 
-## Dependencies
-- Nenhuma (Unit 1 é a primeira, sem dependências externas)
+## Abhaengigkeiten
+- Keine (Einheit 1 ist die erste, ohne externe Abhaengigkeiten)
 
-## Tech Stack Summary
+## Tech-Stack-Zusammenfassung
 - Java 21, Spring Boot 3.3.x, Maven, Spring Data JPA, SQLite, SLF4J+Logback
 - React 18, CRA, React Router 6, react-i18next
 - Tests: JUnit 5 + jqwik | Jest + fast-check
 
 ---
 
-## Generation Steps
+## Generierungsschritte
 
-### Step 1: Backend Project Setup
-- [x] Create Maven project structure (pom.xml, src/main/java, src/main/resources, src/test/java)
-- [x] Configure pom.xml with all dependencies (Spring Boot, JPA, SQLite, Security, jqwik, etc.)
-- [x] Create application.properties (SQLite config, server port, logging)
-- [x] Create main Application class
-- [x] Create data/ directory for SQLite file
+### Schritt 1: Backend-Projektsetup
+- [x] Maven-Projektstruktur erstellen (pom.xml, src/main/java, src/main/resources, src/test/java)
+- [x] pom.xml mit allen Abhaengigkeiten konfigurieren (Spring Boot, JPA, SQLite, Security, jqwik, etc.)
+- [x] application.properties erstellen (SQLite-Konfiguration, Server-Port, Logging)
+- [x] Haupt-Application-Klasse erstellen
+- [x] data/ Verzeichnis fuer SQLite-Datei erstellen
 
-### Step 2: Backend Models and Enums
-- [x] Create Discipline enum
-- [x] Create User entity (JPA annotations)
-- [x] Create Content entity
-- [x] Create Quiz entity
-- [x] Create Question entity
-- [x] Create QuizResult entity
-- [x] Create ContentAccess entity
+### Schritt 2: Backend-Models und Enums
+- [x] Discipline-Enum erstellen
+- [x] User-Entity erstellen (JPA-Annotationen)
+- [x] Content-Entity erstellen
+- [x] Quiz-Entity erstellen
+- [x] Question-Entity erstellen
+- [x] QuizResult-Entity erstellen
+- [x] ContentAccess-Entity erstellen
 
-### Step 3: Backend DTOs
-- [x] Create auth DTOs (RegisterDTO, LoginDTO, UserDTO)
-- [x] Create content DTOs (ContentSummaryDTO, ContentDTO)
-- [x] Create quiz DTOs (QuizSummaryDTO, QuizDTO, QuestionDTO, QuizSubmitDTO, AnswerCheckDTO, QuizResultResponseDTO)
-- [x] Create error response DTO (ErrorResponseDTO)
+### Schritt 3: Backend-DTOs
+- [x] Auth-DTOs erstellen (RegisterDTO, LoginDTO, UserDTO)
+- [x] Inhalts-DTOs erstellen (ContentSummaryDTO, ContentDTO)
+- [x] Quiz-DTOs erstellen (QuizSummaryDTO, QuizDTO, QuestionDTO, QuizSubmitDTO, AnswerCheckDTO, QuizResultResponseDTO)
+- [x] Fehlerantwort-DTO erstellen (ErrorResponseDTO)
 
-### Step 4: Backend Repositories
-- [x] Create UserRepository
-- [x] Create ContentRepository
-- [x] Create QuizRepository (with custom query for question count)
-- [x] Create QuestionRepository
-- [x] Create QuizResultRepository
-- [x] Create ContentAccessRepository
+### Schritt 4: Backend-Repositories
+- [x] UserRepository erstellen
+- [x] ContentRepository erstellen
+- [x] QuizRepository erstellen (mit benutzerdefinierter Query fuer Fragenanzahl)
+- [x] QuestionRepository erstellen
+- [x] QuizResultRepository erstellen
+- [x] ContentAccessRepository erstellen
 
-### Step 5: Backend Security Components
-- [x] Create SessionManager (ConcurrentHashMap-based)
-- [x] Create BruteForceProtection component
-- [x] Create CorrelationIdFilter
-- [x] Create SecurityHeadersFilter
-- [x] Create AuthenticationFilter
-- [x] Create SecurityConfig (filter chain, public routes)
-- [x] Create CorsConfig
+### Schritt 5: Backend-Sicherheitskomponenten
+- [x] SessionManager erstellen (ConcurrentHashMap-basiert)
+- [x] BruteForceProtection-Komponente erstellen
+- [x] CorrelationIdFilter erstellen
+- [x] SecurityHeadersFilter erstellen
+- [x] AuthenticationFilter erstellen
+- [x] SecurityConfig erstellen (Filterkette, oeffentliche Routen)
+- [x] CorsConfig erstellen
 
-### Step 6: Backend Services
-- [x] Create AuthService (register, login, logout, getCurrentUser)
-- [x] Create ContentService (findByDiscipline, findById with access tracking)
-- [x] Create QuizService (findByDiscipline, findById, checkAnswer, submitResult)
+### Schritt 6: Backend-Services
+- [x] AuthService erstellen (register, login, logout, getCurrentUser)
+- [x] ContentService erstellen (findByDiscipline, findById mit Zugriffsverfolgung)
+- [x] QuizService erstellen (findByDiscipline, findById, checkAnswer, submitResult)
 
-### Step 7: Backend Controllers
-- [x] Create AuthController (register, login, logout, getProfile)
-- [x] Create ContentController (list, getById)
-- [x] Create QuizController (list, getById, checkAnswer, submitResult)
-- [x] Create GlobalExceptionHandler
+### Schritt 7: Backend-Controller
+- [x] AuthController erstellen (register, login, logout, getProfile)
+- [x] ContentController erstellen (list, getById)
+- [x] QuizController erstellen (list, getById, checkAnswer, submitResult)
+- [x] GlobalExceptionHandler erstellen
 
-### Step 8: Backend Seed Data
-- [x] Create data.sql with seed content (materials for 4 disciplines)
-- [x] Create seed quizzes with questions (2-3 per discipline, 10 questions each)
-- [ ] Create DataSeeder (CommandLineRunner) for conditional seeding
+### Schritt 8: Backend-Seed-Daten
+- [x] data.sql mit Seed-Inhalten erstellen (Materialien fuer 4 Fachbereiche)
+- [x] Seed-Quizzes mit Fragen erstellen (2-3 pro Fachbereich, 10 Fragen je)
+- [ ] DataSeeder erstellen (CommandLineRunner) fuer bedingtes Seeding
 
-### Step 9: Backend Unit Tests
-- [ ] AuthService tests (register, login, brute-force, session)
-- [ ] ContentService tests (list, view, access dedup)
-- [ ] QuizService tests (scoring, answer check)
-- [ ] PBT: password hash round-trip (jqwik)
-- [ ] PBT: quiz scoring invariants (jqwik)
-- [ ] PBT: content access idempotence (jqwik)
+### Schritt 9: Backend-Unit-Tests
+- [ ] AuthService-Tests (Registrierung, Login, Brute-Force, Session)
+- [ ] ContentService-Tests (Auflisten, Anzeigen, Zugriffs-Dedup)
+- [ ] QuizService-Tests (Bewertung, Antwortpruefung)
+- [ ] PBT: Passwort-Hash Round-Trip (jqwik)
+- [ ] PBT: Quiz-Bewertungsinvarianten (jqwik)
+- [ ] PBT: Inhaltszugriff-Idempotenz (jqwik)
 
-### Step 10: Frontend Project Setup
-- [x] Create React App (CRA) in frontend/ directory
-- [x] Install dependencies (react-router-dom, react-i18next, i18next, fast-check)
-- [x] Configure package.json with exact versions
-- [x] Setup i18n (index.js + pt-BR.json)
-- [x] Setup proxy for API calls (package.json proxy or setupProxy.js)
+### Schritt 10: Frontend-Projektsetup
+- [x] React App erstellen (CRA) im frontend/ Verzeichnis
+- [x] Abhaengigkeiten installieren (react-router-dom, react-i18next, i18next, fast-check)
+- [x] package.json mit exakten Versionen konfigurieren
+- [x] i18n einrichten (index.js + pt-BR.json)
+- [x] Proxy fuer API-Aufrufe einrichten (package.json proxy oder setupProxy.js)
 
-### Step 11: Frontend Auth Layer
-- [x] Create AuthContext and AuthProvider
-- [x] Create useAuth hook
-- [x] Create useApi hook (centralized fetch with error handling)
-- [x] Create authService (API calls)
-- [x] Create ProtectedRoute component
-- [x] Create LoginPage
-- [x] Create RegisterPage
+### Schritt 11: Frontend-Auth-Schicht
+- [x] AuthContext und AuthProvider erstellen
+- [x] useAuth-Hook erstellen
+- [x] useApi-Hook erstellen (zentralisierter Fetch mit Fehlerbehandlung)
+- [x] authService erstellen (API-Aufrufe)
+- [x] ProtectedRoute-Komponente erstellen
+- [x] LoginPage erstellen
+- [x] RegisterPage erstellen
 
-### Step 12: Frontend Content Pages
-- [x] Create contentService (API calls)
-- [x] Create DisciplineFilter component
-- [x] Create ContentCard component
-- [x] Create HomePage (content listing with discipline filter)
-- [x] Create ContentPage (material view)
+### Schritt 12: Frontend-Inhaltsseiten
+- [x] contentService erstellen (API-Aufrufe)
+- [x] DisciplineFilter-Komponente erstellen
+- [x] ContentCard-Komponente erstellen
+- [x] HomePage erstellen (Inhaltsliste mit Fachbereichsfilter)
+- [x] ContentPage erstellen (Materialansicht)
 
-### Step 13: Frontend Quiz Pages
-- [x] Create quizService (API calls)
-- [x] Create useQuiz hook (quiz execution state machine)
-- [x] Create QuestionCard component (with feedback display)
-- [x] Create QuizListPage
-- [x] Create QuizPage (one question at a time, immediate feedback)
-- [x] Create QuizResultPage
+### Schritt 13: Frontend-Quiz-Seiten
+- [x] quizService erstellen (API-Aufrufe)
+- [x] useQuiz-Hook erstellen (Quiz-Ausfuehrungszustandsmaschine)
+- [x] QuestionCard-Komponente erstellen (mit Feedback-Anzeige)
+- [x] QuizListPage erstellen
+- [x] QuizPage erstellen (eine Frage auf einmal, sofortiges Feedback)
+- [x] QuizResultPage erstellen
 
-### Step 14: Frontend Layout and Navigation
-- [x] Create Sidebar component (responsive)
-- [x] Create LoadingSpinner component
-- [x] Create ErrorMessage component
-- [x] Create App.js with routing (React Router 6)
-- [x] Create index.css (basic styling)
+### Schritt 14: Frontend-Layout und Navigation
+- [x] Sidebar-Komponente erstellen (responsiv)
+- [x] LoadingSpinner-Komponente erstellen
+- [x] ErrorMessage-Komponente erstellen
+- [x] App.js mit Routing erstellen (React Router 6)
+- [x] index.css erstellen (grundlegendes Styling)
 
-### Step 15: Frontend Unit Tests
-- [ ] useAuth hook tests
-- [ ] useQuiz hook tests
-- [ ] QuestionCard component tests
-- [ ] PBT: quiz state transitions (fast-check)
-- [ ] PBT: form validation properties (fast-check)
+### Schritt 15: Frontend-Unit-Tests
+- [ ] useAuth-Hook-Tests
+- [ ] useQuiz-Hook-Tests
+- [ ] QuestionCard-Komponententests
+- [ ] PBT: Quiz-Zustandsuebergaenge (fast-check)
+- [ ] PBT: Formularvalidierungseigenschaften (fast-check)
 
-### Step 16: Documentation and README
-- [x] Create/update README.md with setup instructions
-- [ ] Create aidlc-docs/construction/unit-1-core-de-estudo/code/code-summary.md
+### Schritt 16: Dokumentation und README
+- [x] README.md mit Setup-Anweisungen erstellen/aktualisieren
+- [ ] aidlc-docs/construction/unit-1-core-de-estudo/code/code-summary.md erstellen
 
 ---
 
-## Story Traceability
+## Story-Rueckverfolgbarkeit
 
-| Step | Stories Implemented |
-|------|-------------------|
-| Steps 1-5 | Infrastructure for US-01, US-02 |
-| Step 6 (AuthService) | US-01, US-02 |
-| Step 6 (ContentService) | US-03 |
-| Step 6 (QuizService) | US-04 |
-| Step 7 (AuthController) | US-01, US-02 |
-| Step 7 (ContentController) | US-03 |
-| Step 7 (QuizController) | US-04 |
-| Step 8 | US-03, US-04 (seed data) |
-| Step 11 | US-01, US-02 (frontend) |
-| Step 12 | US-03 (frontend) |
-| Step 13 | US-04 (frontend) |
-| Step 14 | US-08 (navigation) |
+| Schritt | Implementierte Stories |
+|---------|----------------------|
+| Schritte 1-5 | Infrastruktur fuer US-01, US-02 |
+| Schritt 6 (AuthService) | US-01, US-02 |
+| Schritt 6 (ContentService) | US-03 |
+| Schritt 6 (QuizService) | US-04 |
+| Schritt 7 (AuthController) | US-01, US-02 |
+| Schritt 7 (ContentController) | US-03 |
+| Schritt 7 (QuizController) | US-04 |
+| Schritt 8 | US-03, US-04 (Seed-Daten) |
+| Schritt 11 | US-01, US-02 (Frontend) |
+| Schritt 12 | US-03 (Frontend) |
+| Schritt 13 | US-04 (Frontend) |
+| Schritt 14 | US-08 (Navigation) |

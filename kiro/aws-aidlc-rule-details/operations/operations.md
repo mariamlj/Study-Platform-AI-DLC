@@ -1,19 +1,19 @@
 # Operations
 
-**Purpose**: Placeholder for future operational phases (deployment, monitoring, maintenance)
+**Zweck**: Platzhalter fuer zukuenftige Betriebsphasen (Deployment, Monitoring, Wartung)
 
-**Status**: This phase is currently a placeholder and will be expanded in future versions.
+**Status**: Diese Phase ist derzeit ein Platzhalter und wird in zukuenftigen Versionen erweitert.
 
-## Future Scope
+## Zukuenftiger Umfang
 
-The Operations phase will eventually include:
-- Deployment planning and execution
-- Monitoring and observability setup
-- Incident response procedures
-- Maintenance and support workflows
-- Production readiness checklists
+Die Operations-Phase wird schliesslich umfassen:
+- Deployment-Planung und -Ausfuehrung
+- Monitoring- und Observability-Setup
+- Incident-Response-Verfahren
+- Wartungs- und Support-Workflows
+- Produktionsbereitschafts-Checklisten
 
-## Current State
+## Aktueller Stand
 
-All build and test activities have been moved to the CONSTRUCTION phase.
-The AI-DLC workflow currently ends after the Build and Test phase in CONSTRUCTION.
+Alle Build- und Test-Aktivitaeten wurden in die CONSTRUCTION-Phase verschoben.
+Der AI-DLC-Workflow endet derzeit nach der Build-und-Test-Phase in CONSTRUCTION.

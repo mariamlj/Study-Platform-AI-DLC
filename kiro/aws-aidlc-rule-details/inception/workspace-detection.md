@@ -1,97 +1,97 @@
-# Workspace Detection
+# Workspace-Erkennung
 
-**Purpose**: Determine workspace state and check for existing AI-DLC projects
+**Zweck**: Workspace-Zustand bestimmen und auf bestehende AI-DLC-Projekte pruefen
 
-## Step 1: Check for Existing AI-DLC Project
+## Schritt 1: Auf bestehendes AI-DLC-Projekt pruefen
 
-Check if `aidlc-docs/aidlc-state.md` exists:
-- **If exists**: Resume from last phase (load context from previous phases)
-- **If not exists**: Continue with new project assessment
+Pruefen, ob `aidlc-docs/aidlc-state.md` existiert:
+- **Wenn existiert**: Ab der letzten Phase fortsetzen (Kontext aus vorherigen Phasen laden)
+- **Wenn nicht existiert**: Mit neuer Projektbewertung fortfahren
 
-## Step 2: Scan Workspace for Existing Code
+## Schritt 2: Workspace nach bestehendem Code scannen
 
-**Determine if workspace has existing code:**
-- Scan workspace for source code files (.java, .py, .js, .ts, .jsx, .tsx, .kt, .kts, .scala, .groovy, .go, .rs, .rb, .php, .c, .h, .cpp, .hpp, .cc, .cs, .fs, etc.)
-- Check for build files (pom.xml, package.json, build.gradle, etc.)
-- Look for project structure indicators
-- Identify workspace root directory (NOT aidlc-docs/)
+**Bestimmen, ob der Workspace bestehenden Code hat:**
+- Workspace nach Quellcode-Dateien scannen (.java, .py, .js, .ts, .jsx, .tsx, .kt, .kts, .scala, .groovy, .go, .rs, .rb, .php, .c, .h, .cpp, .hpp, .cc, .cs, .fs usw.)
+- Nach Build-Dateien pruefen (pom.xml, package.json, build.gradle usw.)
+- Nach Projektstruktur-Indikatoren suchen
+- Workspace-Root-Verzeichnis identifizieren (NICHT aidlc-docs/)
 
-**Record findings:**
+**Ergebnisse aufzeichnen:**
 ```markdown
-## Workspace State
-- **Existing Code**: [Yes/No]
-- **Programming Languages**: [List if found]
-- **Build System**: [Maven/Gradle/npm/etc. if found]
-- **Project Structure**: [Monolith/Microservices/Library/Empty]
-- **Workspace Root**: [Absolute path]
+## Workspace-Zustand
+- **Bestehender Code**: [Ja/Nein]
+- **Programmiersprachen**: [Liste, falls gefunden]
+- **Build-System**: [Maven/Gradle/npm/usw., falls gefunden]
+- **Projektstruktur**: [Monolith/Microservices/Bibliothek/Leer]
+- **Workspace-Root**: [Absoluter Pfad]
 ```
 
-## Step 3: Determine Next Phase
+## Schritt 3: Naechste Phase bestimmen
 
-**IF workspace is empty (no existing code)**:
-- Set flag: `brownfield = false`
-- Next phase: Requirements Analysis
+**WENN Workspace leer ist (kein bestehender Code)**:
+- Flag setzen: `brownfield = false`
+- Naechste Phase: Anforderungsanalyse
 
-**IF workspace has existing code**:
-- Set flag: `brownfield = true`
-- Check for existing reverse engineering artifacts in `aidlc-docs/inception/reverse-engineering/`
-- **IF reverse engineering artifacts exist**:
-    - Check if artifacts are stale (compare artifact timestamps against codebase's last significant modification)
-    - **IF artifacts are current**: Load them, skip to Requirements Analysis
-    - **IF artifacts are stale**: Next phase is Reverse Engineering (rerun to refresh artifacts)
-    - **IF user explicitly requests rerun**: Next phase is Reverse Engineering regardless of staleness
-- **IF no reverse engineering artifacts**: Next phase is Reverse Engineering
+**WENN Workspace bestehenden Code hat**:
+- Flag setzen: `brownfield = true`
+- Auf bestehende Reverse-Engineering-Artefakte in `aidlc-docs/inception/reverse-engineering/` pruefen
+- **WENN Reverse-Engineering-Artefakte existieren**:
+    - Pruefen, ob Artefakte veraltet sind (Artefakt-Zeitstempel mit letzter signifikanter Aenderung der Codebasis vergleichen)
+    - **WENN Artefakte aktuell sind**: Laden, zur Anforderungsanalyse springen
+    - **WENN Artefakte veraltet sind**: Naechste Phase ist Reverse Engineering (erneut ausfuehren, um Artefakte zu aktualisieren)
+    - **WENN Benutzer ausdruecklich erneute Ausfuehrung anfordert**: Naechste Phase ist Reverse Engineering unabhaengig vom Alter
+- **WENN keine Reverse-Engineering-Artefakte**: Naechste Phase ist Reverse Engineering
 
-## Step 4: Create Initial State File
+## Schritt 4: Initiale Statusdatei erstellen
 
-Create `aidlc-docs/aidlc-state.md`:
+`aidlc-docs/aidlc-state.md` erstellen:
 
 ```markdown
-# AI-DLC State Tracking
+# AI-DLC Status-Tracking
 
-## Project Information
-- **Project Type**: [Greenfield/Brownfield]
-- **Start Date**: [ISO timestamp]
-- **Current Stage**: INCEPTION - Workspace Detection
+## Projektinformationen
+- **Projekttyp**: [Greenfield/Brownfield]
+- **Startdatum**: [ISO-Zeitstempel]
+- **Aktuelle Stufe**: INCEPTION - Workspace-Erkennung
 
-## Workspace State
-- **Existing Code**: [Yes/No]
-- **Reverse Engineering Needed**: [Yes/No]
-- **Workspace Root**: [Absolute path]
+## Workspace-Zustand
+- **Bestehender Code**: [Ja/Nein]
+- **Reverse Engineering erforderlich**: [Ja/Nein]
+- **Workspace-Root**: [Absoluter Pfad]
 
-## Code Location Rules
-- **Application Code**: Workspace root (NEVER in aidlc-docs/)
-- **Documentation**: aidlc-docs/ only
-- **Structure patterns**: See code-generation.md Critical Rules
+## Code-Speicherort-Regeln
+- **Anwendungscode**: Workspace-Root (NIEMALS in aidlc-docs/)
+- **Dokumentation**: Nur aidlc-docs/
+- **Strukturmuster**: Siehe code-generation.md Kritische Regeln
 
-## Stage Progress
-[Will be populated as workflow progresses]
+## Stufenfortschritt
+[Wird im Verlauf des Workflows befuellt]
 ```
 
-## Step 5: Present Completion Message
+## Schritt 5: Abschlussnachricht praesentieren
 
-**For Brownfield Projects:**
+**Fuer Brownfield-Projekte:**
 ```markdown
-# 🔍 Workspace Detection Complete
+# 🔍 Workspace-Erkennung abgeschlossen
 
-Workspace analysis findings:
-• **Project Type**: Brownfield project
-• [AI-generated summary of workspace findings in bullet points]
-• **Next Step**: Proceeding to **Reverse Engineering** to analyze existing codebase...
+Ergebnisse der Workspace-Analyse:
+* **Projekttyp**: Brownfield-Projekt
+* [KI-generierte Zusammenfassung der Workspace-Ergebnisse in Aufzaehlungspunkten]
+* **Naechster Schritt**: Fortfahren mit **Reverse Engineering** zur Analyse der bestehenden Codebasis...
 ```
 
-**For Greenfield Projects:**
+**Fuer Greenfield-Projekte:**
 ```markdown
-# 🔍 Workspace Detection Complete
+# 🔍 Workspace-Erkennung abgeschlossen
 
-Workspace analysis findings:
-• **Project Type**: Greenfield project
-• **Next Step**: Proceeding to **Requirements Analysis**...
+Ergebnisse der Workspace-Analyse:
+* **Projekttyp**: Greenfield-Projekt
+* **Naechster Schritt**: Fortfahren mit **Anforderungsanalyse**...
 ```
 
-## Step 6: Automatically Proceed
+## Schritt 6: Automatisch fortfahren
 
-- **No user approval required** - this is informational only
-- Automatically proceed to next phase:
-  - **Brownfield**: Reverse Engineering (if no existing artifacts) or Requirements Analysis (if artifacts exist)
-  - **Greenfield**: Requirements Analysis
+- **Keine Benutzergenehmigung erforderlich** - dies ist nur informativ
+- Automatisch zur naechsten Phase fortfahren:
+  - **Brownfield**: Reverse Engineering (wenn keine bestehenden Artefakte) oder Anforderungsanalyse (wenn Artefakte existieren)
+  - **Greenfield**: Anforderungsanalyse

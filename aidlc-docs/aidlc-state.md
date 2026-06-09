@@ -1,41 +1,41 @@
-# AI-DLC State Tracking
+# AI-DLC Statusverfolgung
 
-## Project Information
-- **Project Type**: Greenfield
-- **Start Date**: 2025-05-25T00:00:00Z
-- **Current Stage**: CONSTRUCTION - Build and Test (Complete)
+## Projektinformationen
+- **Projekttyp**: Greenfield
+- **Startdatum**: 2025-05-25T00:00:00Z
+- **Aktuelle Phase**: CONSTRUCTION - Build and Test (Abgeschlossen)
 
-## Workspace State
-- **Existing Code**: No
-- **Reverse Engineering Needed**: No
-- **Workspace Root**: /Users/mariamlj/AI-DLC_App
+## Workspace-Status
+- **Vorhandener Code**: Nein
+- **Reverse Engineering erforderlich**: Nein
+- **Workspace-Stammverzeichnis**: /Users/mariamlj/AI-DLC_App
 
-## Code Location Rules
-- **Application Code**: Workspace root (NEVER in aidlc-docs/)
-- **Documentation**: aidlc-docs/ only
-- **Structure patterns**: See code-generation.md Critical Rules
+## Regeln fuer Code-Ablageorte
+- **Anwendungscode**: Workspace-Stammverzeichnis (NIEMALS in aidlc-docs/)
+- **Dokumentation**: Nur in aidlc-docs/
+- **Strukturmuster**: Siehe code-generation.md Kritische Regeln
 
-## Extension Configuration
-| Extension | Enabled | Decided At |
+## Extension-Konfiguration
+| Extension | Aktiviert | Entschieden bei |
 |---|---|---|
-| Security Baseline | Yes | Requirements Analysis |
-| Property-Based Testing | Yes (Full) | Requirements Analysis |
+| Security Baseline | Ja | Requirements Analysis |
+| Property-Based Testing | Ja (Vollstaendig) | Requirements Analysis |
 
-## Stage Progress
+## Phasenfortschritt
 
-### INCEPTION PHASE
-- [x] Workspace Detection - Greenfield detected, no existing code
-- [x] Requirements Analysis - Standard depth, 12 questions answered, requirements.md generated
-- [x] User Stories - 1 persona, 8 stories across 7 epics, P1/P2 prioritization
-- [x] Workflow Planning - Execution plan created, 9 stages total
-- [ ] Application Design - COMPLETED
-- [ ] Units Generation - COMPLETED, 3 units (Core de Estudo, Prática Personalizada, Progresso e Polimento)
+### INCEPTION-PHASE
+- [x] Workspace Detection - Greenfield erkannt, kein vorhandener Code
+- [x] Requirements Analysis - Standardtiefe, 12 Fragen beantwortet, requirements.md generiert
+- [x] User Stories - 1 Persona, 8 Stories ueber 7 Epics, P1/P2-Priorisierung
+- [x] Workflow Planning - Ausfuehrungsplan erstellt, 9 Phasen insgesamt
+- [ ] Application Design - ABGESCHLOSSEN
+- [ ] Units Generation - ABGESCHLOSSEN, 3 Einheiten (Lernkern, Personalisierte Uebung, Fortschritt und Feinschliff)
 
-### CONSTRUCTION PHASE
-- [ ] Unit 1: Core de Estudo (Functional Design → NFR Req → NFR Design → Code Gen)
-- [ ] Unit 2: Prática Personalizada (Functional Design → NFR Req → NFR Design → Code Gen)
-- [ ] Unit 3: Progresso e Polimento (Functional Design → NFR Req → NFR Design → Code Gen)
+### CONSTRUCTION-PHASE
+- [ ] Einheit 1: Lernkern (Functional Design -> NFR Req -> NFR Design -> Code Gen)
+- [ ] Einheit 2: Personalisierte Uebung (Functional Design -> NFR Req -> NFR Design -> Code Gen)
+- [ ] Einheit 3: Fortschritt und Feinschliff (Functional Design -> NFR Req -> NFR Design -> Code Gen)
 - [x] Build and Test
 
-### OPERATIONS PHASE
-- [ ] Operations (Placeholder)
+### OPERATIONS-PHASE
+- [ ] Operations (Platzhalter)

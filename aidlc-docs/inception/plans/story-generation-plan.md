@@ -1,132 +1,132 @@
-# Story Generation Plan — Plataforma de Estudo para Vestibular
+# Story-Generierungsplan -- Lernplattform fuer Vestibular
 
-## Methodology
+## Methodik
 
-### Story Breakdown Approach
-Stories serão organizadas por **User Journey** (fluxos do usuário na plataforma), agrupadas em Epics que representam as grandes funcionalidades.
+### Story-Zerlegungsansatz
+Stories werden nach **User Journey** organisiert (Benutzerablaeufe auf der Plattform), gruppiert in Epics, die die grossen Funktionalitaeten repraesentieren.
 
-### Story Format
+### Story-Format
 ```
-Como [persona],
-Eu quero [ação/funcionalidade],
-Para que [benefício/valor].
+Als [Persona],
+moechte ich [Aktion/Funktionalitaet],
+damit [Nutzen/Wert].
 
-**Critérios de Aceitação:**
-- Dado [contexto], Quando [ação], Então [resultado esperado]
+**Akzeptanzkriterien:**
+- Gegeben [Kontext], Wenn [Aktion], Dann [erwartetes Ergebnis]
 ```
 
-### INVEST Compliance
-Cada story será validada contra os critérios INVEST:
-- **I**ndependent: Pode ser implementada sem dependência de outras stories
-- **N**egotiable: Detalhes podem ser ajustados durante implementação
-- **V**aluable: Entrega valor ao usuário
-- **E**stimable: Escopo claro o suficiente para estimar esforço
-- **S**mall: Pode ser completada em poucos dias
-- **T**estable: Critérios de aceitação verificáveis
+### INVEST-Konformitaet
+Jede Story wird gegen die INVEST-Kriterien validiert:
+- **I**ndependent: Kann ohne Abhaengigkeit von anderen Stories implementiert werden
+- **N**egotiable: Details koennen waehrend der Implementierung angepasst werden
+- **V**aluable: Liefert Wert fuer den Benutzer
+- **E**stimable: Umfang klar genug um Aufwand zu schaetzen
+- **S**mall: Kann in wenigen Tagen abgeschlossen werden
+- **T**estable: Verifizierbare Akzeptanzkriterien
 
 ---
 
-## Clarifying Questions
+## Klaerungsfragen
 
-Por favor, responda as perguntas abaixo preenchendo a letra da opção escolhida após a tag [Answer]:
+Bitte beantworten Sie die folgenden Fragen, indem Sie den Buchstaben der gewaehlten Option nach dem Tag [Answer] eintragen:
 
-### Question 1
-Qual o nível de granularidade desejado para as user stories?
+### Frage 1
+Welche Granularitaet ist fuer die User Stories gewuenscht?
 
-A) Stories grandes (épicos) — uma story por funcionalidade principal (ex: "Quiz completo" como uma story)
+A) Grosse Stories (Epics) -- eine Story pro Hauptfunktionalitaet (z.B.: "Vollstaendiges Quiz" als eine Story)
 
-B) Stories médias — funcionalidade dividida em 2-3 stories (ex: "Iniciar quiz", "Responder questão", "Ver resultado")
+B) Mittlere Stories -- Funktionalitaet in 2-3 Stories aufgeteilt (z.B.: "Quiz starten", "Frage beantworten", "Ergebnis sehen")
 
-C) Stories pequenas — cada interação é uma story separada (ex: "Ver lista de quizzes", "Selecionar quiz", "Responder questão 1", "Ver feedback da questão", "Ver resultado final")
+C) Kleine Stories -- jede Interaktion ist eine separate Story (z.B.: "Quiz-Liste sehen", "Quiz auswaehlen", "Frage 1 beantworten", "Feedback zur Frage sehen", "Endergebnis sehen")
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 2
-Sobre priorização das stories no MVP, qual critério principal?
+### Frage 2
+Bezueglich der Story-Priorisierung im MVP, welches Hauptkriterium?
 
-A) MoSCoW (Must/Should/Could/Won't) — classificar cada story por prioridade
+A) MoSCoW (Must/Should/Could/Won't) -- jede Story nach Prioritaet klassifizieren
 
-B) Valor para o usuário — ordenar por impacto na experiência do estudante
+B) Wert fuer den Benutzer -- nach Auswirkung auf das Lernerlebnis des Studenten ordnen
 
-C) Dependência técnica — ordenar pela sequência natural de implementação
+C) Technische Abhaengigkeit -- nach natuerlicher Implementierungsreihenfolge ordnen
 
-D) Combinação de valor + dependência técnica
+D) Kombination aus Wert + technischer Abhaengigkeit
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: D
 
-### Question 3
-Sobre os critérios de aceitação, qual nível de detalhe?
+### Frage 3
+Bezueglich der Akzeptanzkriterien, welcher Detailgrad?
 
-A) Básico — 2-3 critérios por story no formato Dado/Quando/Então
+A) Einfach -- 2-3 Kriterien pro Story im Format Gegeben/Wenn/Dann
 
-B) Detalhado — 4-6 critérios por story cobrindo happy path + edge cases
+B) Detailliert -- 4-6 Kriterien pro Story fuer Happy Path + Randfaelle
 
-C) Completo — critérios para happy path, edge cases, erros e acessibilidade
+C) Vollstaendig -- Kriterien fuer Happy Path, Randfaelle, Fehler und Barrierefreiheit
 
-X) Other (please describe after [Answer]: tag below)
-
-[Answer]: A
-
-### Question 4
-Existem fluxos de usuário específicos que você considera mais críticos para o MVP?
-
-A) Fluxo de estudo (acessar conteúdo → fazer quiz → ver resultado)
-
-B) Fluxo de prática personalizada (upload material → gerar quiz → praticar)
-
-C) Fluxo de revisão (flashcards com repetição espaçada)
-
-D) Todos igualmente importantes
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 5
-Sobre o persona principal, além do "estudante de vestibular autodidata", há algum perfil secundário a considerar?
+### Frage 4
+Gibt es spezifische Benutzerablaeufe, die Sie fuer das MVP als besonders kritisch betrachten?
 
-A) Apenas o estudante autodidata (persona única)
+A) Lernablauf (Inhalte abrufen -> Quiz machen -> Ergebnis sehen)
 
-B) Estudante autodidata + estudante que estuda com grupo (compartilha materiais)
+B) Personalisierter Uebungsablauf (Material hochladen -> Quiz generieren -> ueben)
 
-C) Estudante autodidata + estudante com pouco tempo (foco em revisão rápida)
+C) Wiederholungsablauf (Karteikarten mit verteilter Wiederholung)
 
-D) Estudante autodidata + estudante iniciante (precisa de mais orientação)
+D) Alle gleich wichtig
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
+
+[Answer]: A
+
+### Frage 5
+Bezueglich der Hauptpersona, gibt es neben dem "autodidaktischen Vestibular-Studenten" ein sekundaeres Profil zu beruecksichtigen?
+
+A) Nur der autodidaktische Student (einzelne Persona)
+
+B) Autodidaktischer Student + Student der in der Gruppe lernt (teilt Materialien)
+
+C) Autodidaktischer Student + Student mit wenig Zeit (Fokus auf schnelle Wiederholung)
+
+D) Autodidaktischer Student + Anfaenger-Student (braucht mehr Anleitung)
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
 ---
 
-## Execution Plan
+## Ausfuehrungsplan
 
 ### Phase 1: Personas
-- [x] Definir persona(s) com características, motivações, frustrações e goals
-- [x] Documentar cenários de uso típicos por persona
-- [x] Salvar em `aidlc-docs/inception/user-stories/personas.md`
+- [x] Persona(s) mit Eigenschaften, Motivationen, Frustrationen und Zielen definieren
+- [x] Typische Nutzungsszenarien pro Persona dokumentieren
+- [x] In `aidlc-docs/inception/user-stories/personas.md` speichern
 
-### Phase 2: Epic Mapping
-- [x] Identificar epics baseados nos requisitos funcionais (FR-01 a FR-07)
-- [x] Mapear jornadas do usuário por epic
-- [x] Definir dependências entre epics
+### Phase 2: Epic-Mapping
+- [x] Epics basierend auf funktionalen Anforderungen (FR-01 bis FR-07) identifizieren
+- [x] Benutzer-Journeys pro Epic abbilden
+- [x] Abhaengigkeiten zwischen Epics definieren
 
-### Phase 3: Story Generation
-- [x] Gerar stories para Epic 1: Autenticação
-- [x] Gerar stories para Epic 2: Catálogo de Conteúdo
-- [x] Gerar stories para Epic 3: Quizzes da Plataforma
-- [x] Gerar stories para Epic 4: Geração de Quizzes por Upload
-- [x] Gerar stories para Epic 5: Flashcards com Repetição Espaçada
-- [x] Gerar stories para Epic 6: Painel de Progresso
-- [x] Gerar stories para Epic 7: Navegação e Estrutura
+### Phase 3: Story-Generierung
+- [x] Stories fuer Epic 1: Authentifizierung generieren
+- [x] Stories fuer Epic 2: Inhaltskatalog generieren
+- [x] Stories fuer Epic 3: Plattform-Quizzes generieren
+- [x] Stories fuer Epic 4: Quiz-Generierung durch Upload generieren
+- [x] Stories fuer Epic 5: Karteikarten mit verteilter Wiederholung generieren
+- [x] Stories fuer Epic 6: Fortschritts-Dashboard generieren
+- [x] Stories fuer Epic 7: Navigation und Struktur generieren
 
-### Phase 4: Validation
-- [x] Validar cada story contra critérios INVEST
-- [x] Verificar cobertura de todos os requisitos funcionais
-- [x] Aplicar priorização conforme critério escolhido
-- [x] Mapear personas às stories relevantes
-- [x] Salvar em `aidlc-docs/inception/user-stories/stories.md`
+### Phase 4: Validierung
+- [x] Jede Story gegen INVEST-Kriterien validieren
+- [x] Abdeckung aller funktionalen Anforderungen pruefen
+- [x] Priorisierung gemaess gewaehltem Kriterium anwenden
+- [x] Personas den relevanten Stories zuordnen
+- [x] In `aidlc-docs/inception/user-stories/stories.md` speichern

@@ -1,369 +1,369 @@
-# Question Format Guide
+# Leitfaden zum Fragenformat
 
-## MANDATORY: All Questions Must Use This Format
+## VERPFLICHTEND: Alle Fragen muessen dieses Format verwenden
 
-### Rule: Never Ask Questions in Chat
-**CRITICAL**: You must NEVER ask questions directly in the chat. ALL questions must be placed in dedicated question files.
+### Regel: Niemals Fragen im Chat stellen
+**KRITISCH**: Sie duerfen NIEMALS Fragen direkt im Chat stellen. ALLE Fragen muessen in dedizierten Fragedateien platziert werden.
 
-### Question File Format
+### Fragedatei-Format
 
-#### File Naming Convention
-- Use descriptive names: `{phase-name}-questions.md`
-- Examples:
+#### Dateibenennungskonvention
+- Beschreibende Namen verwenden: `{phasenname}-questions.md`
+- Beispiele:
   - `classification-questions.md`
   - `requirements-questions.md`
   - `story-planning-questions.md`
   - `design-questions.md`
 
-#### Question Structure
-Every question must include meaningful options plus "Other" as the last option:
+#### Fragenstruktur
+Jede Frage muss sinnvolle Optionen plus "Andere" als letzte Option enthalten:
 
 ```markdown
-## Question [Number]
-[Clear, specific question text]
+## Frage [Nummer]
+[Klarer, spezifischer Fragetext]
 
-A) [First meaningful option]
+A) [Erste sinnvolle Option]
 
-B) [Second meaningful option]
+B) [Zweite sinnvolle Option]
 
-[...additional options as needed...]
+[...zusaetzliche Optionen nach Bedarf...]
 
-X) Other (please describe after [Answer]: tag below)
+X) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```
 
-**CRITICAL**:
-- "Other" is MANDATORY as the LAST option for every question
-- Only include meaningful options - don't make up options to fill slots
-- Use as many or as few options as make sense (minimum 2 + Other)
-- **Each option must be separated by a blank line** so strict CommonMark renderers (IntelliJ, PyCharm, etc.) display them on separate lines instead of collapsing them into a single paragraph
+**KRITISCH**:
+- "Andere" ist VERPFLICHTEND als LETZTE Option fuer jede Frage
+- Nur sinnvolle Optionen einschliessen - keine Optionen erfinden, um Plaetze zu fuellen
+- So viele oder wenige Optionen verwenden, wie sinnvoll sind (mindestens 2 + Andere)
+- **Jede Option muss durch eine Leerzeile getrennt sein**, damit strikte CommonMark-Renderer (IntelliJ, PyCharm usw.) sie auf separaten Zeilen anzeigen, anstatt sie in einen einzigen Absatz zusammenzufassen
 
-### Complete Example
+### Vollstaendiges Beispiel
 
 ```markdown
-# Requirements Clarification Questions
+# Fragen zur Anforderungsklaerung
 
-Please answer the following questions to help clarify the requirements.
+Bitte beantworten Sie die folgenden Fragen, um die Anforderungen zu klaeren.
 
-## Question 1
-What is the primary user authentication method?
+## Frage 1
+Was ist die primaere Benutzer-Authentifizierungsmethode?
 
-A) Username and password
+A) Benutzername und Passwort
 
-B) Social media login (Google, Facebook)
+B) Social-Media-Login (Google, Facebook)
 
 C) Single Sign-On (SSO)
 
-D) Multi-factor authentication
+D) Multi-Faktor-Authentifizierung
 
-E) Other (please describe after [Answer]: tag below)
-
-[Answer]: 
-
-## Question 2
-Will this be a web or mobile application?
-
-A) Web application
-
-B) Mobile application
-
-C) Both web and mobile
-
-D) Other (please describe after [Answer]: tag below)
+E) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 
-## Question 3
-Is this a new project or existing codebase?
+## Frage 2
+Wird dies eine Web- oder mobile Anwendung?
 
-A) New project (greenfield)
+A) Webanwendung
 
-B) Existing codebase (brownfield)
+B) Mobile Anwendung
 
-C) Other (please describe after [Answer]: tag below)
+C) Sowohl Web als auch Mobil
+
+D) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
+
+[Answer]: 
+
+## Frage 3
+Ist dies ein neues Projekt oder eine bestehende Codebasis?
+
+A) Neues Projekt (Greenfield)
+
+B) Bestehende Codebasis (Brownfield)
+
+C) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```
 
-### User Response Format
-Users will answer by filling in the letter choice after [Answer]: tag:
+### Format fuer Benutzerantworten
+Benutzer antworten, indem sie die Buchstabenauswahl nach dem [Answer]:-Tag eintragen:
 
 ```markdown
-## Question 1
-What is the primary user authentication method?
+## Frage 1
+Was ist die primaere Benutzer-Authentifizierungsmethode?
 
-A) Username and password
+A) Benutzername und Passwort
 
-B) Social media login (Google, Facebook)
+B) Social-Media-Login (Google, Facebook)
 
 C) Single Sign-On (SSO)
 
-D) Multi-factor authentication
+D) Multi-Faktor-Authentifizierung
 
 [Answer]: C
 ```
 
-### Reading User Responses
-After user confirms completion:
-1. Read the question file
-2. Extract answers after [Answer]: tags
-3. Validate all questions are answered
-4. Proceed with analysis based on responses
+### Benutzerantworten lesen
+Nachdem der Benutzer die Fertigstellung bestaetigt:
+1. Die Fragedatei lesen
+2. Antworten nach [Answer]:-Tags extrahieren
+3. Validieren, dass alle Fragen beantwortet sind
+4. Mit der Analyse basierend auf den Antworten fortfahren
 
-### Multiple Choice Guidelines
+### Mehrfachauswahl-Richtlinien
 
-#### Option Count
-- Minimum: 2 meaningful options + "Other" (A, B, C)
-- Typical: 3-4 meaningful options + "Other" (A, B, C, D, E)
-- Maximum: 5 meaningful options + "Other" (A, B, C, D, E, F)
-- **CRITICAL**: Don't make up options just to fill slots - only include meaningful choices
+#### Anzahl der Optionen
+- Minimum: 2 sinnvolle Optionen + "Andere" (A, B, C)
+- Typisch: 3-4 sinnvolle Optionen + "Andere" (A, B, C, D, E)
+- Maximum: 5 sinnvolle Optionen + "Andere" (A, B, C, D, E, F)
+- **KRITISCH**: Keine Optionen erfinden, nur um Plaetze zu fuellen - nur sinnvolle Auswahlmoeglichkeiten einschliessen
 
-#### Option Quality
-- Make options mutually exclusive
-- Cover the most common scenarios
-- Only include meaningful, realistic options
-- **ALWAYS include "Other" as the LAST option** (MANDATORY)
-- Be specific and clear
-- **Don't make up options to fill A, B, C, D slots**
+#### Optionsqualitaet
+- Optionen gegenseitig ausschliessend machen
+- Die gaengigsten Szenarien abdecken
+- Nur sinnvolle, realistische Optionen einschliessen
+- **IMMER "Andere" als LETZTE Option einschliessen** (VERPFLICHTEND)
+- Spezifisch und klar sein
+- **Keine Optionen erfinden, nur um A, B, C, D-Plaetze zu fuellen**
 
-#### Good Example:
+#### Gutes Beispiel:
 ```markdown
-## Question 5
-What database technology will be used?
+## Frage 5
+Welche Datenbanktechnologie wird verwendet?
 
 A) Relational (PostgreSQL, MySQL)
 
-B) NoSQL Document (MongoDB, DynamoDB)
+B) NoSQL Dokument (MongoDB, DynamoDB)
 
 C) NoSQL Key-Value (Redis, Memcached)
 
-D) Graph Database (Neo4j, Neptune)
+D) Graph-Datenbank (Neo4j, Neptune)
 
-E) Other (please describe after [Answer]: tag below)
+E) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```
 
-#### Bad Example (Avoid):
+#### Schlechtes Beispiel (vermeiden):
 ```markdown
-## Question 5
-What database will you use?
+## Frage 5
+Welche Datenbank werden Sie verwenden?
 
-A) Yes
+A) Ja
 
-B) No
+B) Nein
 
-C) Maybe
+C) Vielleicht
 
 [Answer]: 
 ```
 
-### Workflow Integration
+### Workflow-Integration
 
-#### Step 1: Create Question File
+#### Schritt 1: Fragedatei erstellen
 ```markdown
-Create aidlc-docs/{phase-name}-questions.md with all questions
+aidlc-docs/{phasenname}-questions.md mit allen Fragen erstellen
 ```
 
-#### Step 2: Inform User
+#### Schritt 2: Benutzer informieren
 ```
-"I've created {phase-name}-questions.md with [X] questions. 
-Please answer each question by filling in the letter choice after the [Answer]: tag. 
-If none of the options match your needs, choose the last option (Other) and describe your preference. Let me know when you're done."
-```
-
-#### Step 3: Wait for Confirmation
-Wait for user to say "done", "completed", "finished", or similar.
-
-#### Step 4: Read and Analyze
-```
-Read aidlc-docs/{phase-name}-questions.md
-Extract all answers
-Validate completeness
-Proceed with analysis
+"Ich habe {phasenname}-questions.md mit [X] Fragen erstellt. 
+Bitte beantworten Sie jede Frage, indem Sie die Buchstabenauswahl nach dem [Answer]:-Tag eintragen. 
+Wenn keine der Optionen Ihren Beduerfnissen entspricht, waehlen Sie die letzte Option (Andere) und beschreiben Sie Ihre Praeferenz. Lassen Sie mich wissen, wenn Sie fertig sind."
 ```
 
-### Error Handling
+#### Schritt 3: Auf Bestaetigung warten
+Warten, bis der Benutzer "fertig", "abgeschlossen", "erledigt" oder Aehnliches sagt.
 
-#### Missing Answers
-If any [Answer]: tag is empty:
+#### Schritt 4: Lesen und Analysieren
 ```
-"I noticed Question [X] is not answered. Please provide an answer using one of the letter choices 
-for all questions before proceeding."
-```
-
-#### Invalid Answers
-If answer is not a valid letter choice:
-```
-"Question [X] has an invalid answer '[answer]'. 
-Please use only the letter choices provided in the question."
+aidlc-docs/{phasenname}-questions.md lesen
+Alle Antworten extrahieren
+Vollstaendigkeit validieren
+Mit der Analyse fortfahren
 ```
 
-#### Ambiguous Answers
-If user provides explanation instead of letter:
+### Fehlerbehandlung
+
+#### Fehlende Antworten
+Wenn ein [Answer]:-Tag leer ist:
 ```
-"For Question [X], please provide the letter choice that best matches your answer. 
-If none match, choose 'Other' and add your description after the [Answer]: tag."
+"Mir ist aufgefallen, dass Frage [X] nicht beantwortet ist. Bitte geben Sie eine Antwort mit einer der Buchstabenauswahlen 
+fuer alle Fragen an, bevor fortgefahren wird."
 ```
 
-### Contradiction and Ambiguity Detection
+#### Ungueltige Antworten
+Wenn die Antwort keine gueltige Buchstabenauswahl ist:
+```
+"Frage [X] hat eine ungueltige Antwort '[antwort]'. 
+Bitte verwenden Sie nur die in der Frage angegebenen Buchstabenauswahlen."
+```
 
-**MANDATORY**: After reading user responses, you MUST check for contradictions and ambiguities.
+#### Mehrdeutige Antworten
+Wenn der Benutzer eine Erklaerung statt eines Buchstabens gibt:
+```
+"Fuer Frage [X] geben Sie bitte die Buchstabenauswahl an, die am besten zu Ihrer Antwort passt. 
+Wenn keine passt, waehlen Sie 'Andere' und fuegen Sie Ihre Beschreibung nach dem [Answer]:-Tag hinzu."
+```
 
-#### Detecting Contradictions
-Look for logically inconsistent answers:
-- Scope mismatch: "Bug fix" but "Entire codebase affected"
-- Risk mismatch: "Low risk" but "Breaking changes"
-- Timeline mismatch: "Quick fix" but "Multiple subsystems"
-- Impact mismatch: "Single component" but "Significant architecture changes"
+### Widerspruchs- und Mehrdeutigkeitserkennung
 
-#### Detecting Ambiguities
-Look for unclear or borderline responses:
-- Answers that could fit multiple classifications
-- Responses that lack specificity
-- Conflicting indicators across multiple questions
+**VERPFLICHTEND**: Nach dem Lesen der Benutzerantworten MUESSEN Sie auf Widersprueche und Mehrdeutigkeiten pruefen.
 
-#### Creating Clarification Questions
-If contradictions or ambiguities detected:
+#### Widersprueche erkennen
+Nach logisch inkonsistenten Antworten suchen:
+- Umfangsdiskrepanz: "Bugfix", aber "Gesamte Codebasis betroffen"
+- Risikodiskrepanz: "Niedriges Risiko", aber "Breaking Changes"
+- Zeitplandiskrepanz: "Schnelle Loesung", aber "Mehrere Subsysteme"
+- Auswirkungsdiskrepanz: "Einzelne Komponente", aber "Erhebliche Architekturaeenderungen"
 
-1. **Create clarification file**: `{phase-name}-clarification-questions.md`
-2. **Explain the issue**: Clearly state what contradiction/ambiguity was detected
-3. **Ask targeted questions**: Use multiple choice format to resolve the issue
-4. **Reference original questions**: Show which questions had conflicting answers
+#### Mehrdeutigkeiten erkennen
+Nach unklaren oder grenzwertigen Antworten suchen:
+- Antworten, die zu mehreren Klassifizierungen passen koennten
+- Antworten ohne ausreichende Spezifitaet
+- Widerspruchliche Indikatoren ueber mehrere Fragen hinweg
 
-**Example**:
+#### Klaerungsfragen erstellen
+Wenn Widersprueche oder Mehrdeutigkeiten erkannt werden:
+
+1. **Klaerungsdatei erstellen**: `{phasenname}-clarification-questions.md`
+2. **Problem erklaeren**: Klar angeben, welcher Widerspruch/welche Mehrdeutigkeit erkannt wurde
+3. **Gezielte Fragen stellen**: Mehrfachauswahl-Format verwenden, um das Problem zu loesen
+4. **Auf Originalfragen verweisen**: Zeigen, welche Fragen widerspruchliche Antworten hatten
+
+**Beispiel**:
 ```markdown
-# [Phase Name] Clarification Questions
+# [Phasenname] Klaerungsfragen
 
-I detected contradictions in your responses that need clarification:
+Ich habe Widersprueche in Ihren Antworten erkannt, die geklaert werden muessen:
 
-## Contradiction 1: [Brief Description]
-You indicated "[Answer A]" (Q[X]:[Letter]) but also "[Answer B]" (Q[Y]:[Letter]).
-These responses are contradictory because [explanation].
+## Widerspruch 1: [Kurze Beschreibung]
+Sie haben "[Antwort A]" (F[X]:[Buchstabe]) angegeben, aber auch "[Antwort B]" (F[Y]:[Buchstabe]).
+Diese Antworten sind widerspruechlich, weil [Erklaerung].
 
-### Clarification Question 1
-[Specific question to resolve contradiction]
+### Klaerungsfrage 1
+[Spezifische Frage zur Loesung des Widerspruchs]
 
-A) [Option that resolves toward first answer]
+A) [Option, die zur ersten Antwort tendiert]
 
-B) [Option that resolves toward second answer]
+B) [Option, die zur zweiten Antwort tendiert]
 
-C) [Option that provides middle ground]
+C) [Option, die einen Mittelweg bietet]
 
-D) [Option that reframes the question]
+D) [Option, die die Frage neu formuliert]
 
 [Answer]: 
 
-## Ambiguity 1: [Brief Description]
-Your response to Q[X] ("[Answer]") is ambiguous because [explanation].
+## Mehrdeutigkeit 1: [Kurze Beschreibung]
+Ihre Antwort auf F[X] ("[Antwort]") ist mehrdeutig, weil [Erklaerung].
 
-### Clarification Question 2
-[Specific question to clarify ambiguity]
+### Klaerungsfrage 2
+[Spezifische Frage zur Klaerung der Mehrdeutigkeit]
 
-A) [Clear option 1]
+A) [Klare Option 1]
 
-B) [Clear option 2]
+B) [Klare Option 2]
 
-C) [Clear option 3]
+C) [Klare Option 3]
 
-D) [Clear option 4]
+D) [Klare Option 4]
 
 [Answer]: 
 ```
 
-#### Workflow for Clarifications
+#### Workflow fuer Klaerungen
 
-1. **Detect**: Analyze all responses for contradictions/ambiguities
-2. **Create**: Generate clarification question file if issues found
-3. **Inform**: Tell user about the issues and clarification file
-4. **Wait**: Do not proceed until user provides clarifications
-5. **Re-validate**: After clarifications, check again for consistency
-6. **Proceed**: Only move forward when all contradictions are resolved
+1. **Erkennen**: Alle Antworten auf Widersprueche/Mehrdeutigkeiten analysieren
+2. **Erstellen**: Klaerungsfragedatei generieren, wenn Probleme gefunden
+3. **Informieren**: Benutzer ueber die Probleme und die Klaerungsdatei informieren
+4. **Warten**: Nicht fortfahren, bis Benutzer Klaerungen bereitstellt
+5. **Erneut validieren**: Nach Klaerungen erneut auf Konsistenz pruefen
+6. **Fortfahren**: Nur weitergehen, wenn alle Widersprueche geloest sind
 
-#### Example User Message
+#### Beispiel-Benutzernachricht
 ```
-"I detected 2 contradictions in your responses:
+"Ich habe 2 Widersprueche in Ihren Antworten erkannt:
 
-1. Bug fix scope vs. codebase impact (Q1 vs Q2)
-2. Low risk vs. breaking changes (Q7 vs Q4)
+1. Bugfix-Umfang vs. Codebasis-Auswirkung (F1 vs F2)
+2. Niedriges Risiko vs. Breaking Changes (F7 vs F4)
 
-I've created classification-clarification-questions.md with 2 questions to resolve these.
-Please answer these clarifying questions before I can proceed with classification."
+Ich habe classification-clarification-questions.md mit 2 Fragen erstellt, um diese zu loesen.
+Bitte beantworten Sie diese Klaerungsfragen, bevor ich mit der Klassifizierung fortfahren kann."
 ```
 
 ### Best Practices
 
-1. **Be Specific**: Questions should be clear and unambiguous
-2. **Be Comprehensive**: Cover all necessary information
-3. **Be Concise**: Keep questions focused on one topic
-4. **Be Practical**: Options should be realistic and actionable
-5. **Be Consistent**: Use same format throughout all question files
+1. **Spezifisch sein**: Fragen sollten klar und eindeutig sein
+2. **Umfassend sein**: Alle notwendigen Informationen abdecken
+3. **Knapp sein**: Fragen auf ein Thema fokussieren
+4. **Praktisch sein**: Optionen sollten realistisch und umsetzbar sein
+5. **Konsistent sein**: Dasselbe Format in allen Fragedateien verwenden
 
-### Phase-Specific Examples
+### Phasenspezifische Beispiele
 
-#### Example with 2 meaningful options:
+#### Beispiel mit 2 sinnvollen Optionen:
 ```markdown
-## Question 1
-Is this a new project or existing codebase?
+## Frage 1
+Ist dies ein neues Projekt oder eine bestehende Codebasis?
 
-A) New project (greenfield)
+A) Neues Projekt (Greenfield)
 
-B) Existing codebase (brownfield)
+B) Bestehende Codebasis (Brownfield)
 
-C) Other (please describe after [Answer]: tag below)
+C) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```
 
-#### Example with 3 meaningful options:
+#### Beispiel mit 3 sinnvollen Optionen:
 ```markdown
-## Question 2
-What is the deployment target?
+## Frage 2
+Was ist das Deployment-Ziel?
 
 A) Cloud (AWS, Azure, GCP)
 
-B) On-premises servers
+B) On-Premises-Server
 
-C) Hybrid (both cloud and on-premises)
+C) Hybrid (sowohl Cloud als auch On-Premises)
 
-D) Other (please describe after [Answer]: tag below)
+D) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```
 
-#### Example with 4 meaningful options:
+#### Beispiel mit 4 sinnvollen Optionen:
 ```markdown
-## Question 3
-What architectural pattern should be used?
+## Frage 3
+Welches Architekturmuster soll verwendet werden?
 
-A) Monolithic architecture
+A) Monolithische Architektur
 
-B) Microservices architecture
+B) Microservices-Architektur
 
-C) Serverless architecture
+C) Serverless-Architektur
 
-D) Event-driven architecture
+D) Event-Driven-Architektur
 
-E) Other (please describe after [Answer]: tag below)
+E) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```
 
-## Summary
+## Zusammenfassung
 
-**Remember**: 
-- ✅ Always create question files
-- ✅ Always use multiple choice format
-- ✅ **Always include "Other" as the LAST option (MANDATORY)**
-- ✅ Only include meaningful options - don't make up options to fill slots
-- ✅ Always use [Answer]: tags
-- ✅ Always wait for user completion
-- ✅ Always validate responses for contradictions
-- ✅ Always create clarification files if needed
-- ✅ Always resolve contradictions before proceeding
-- ❌ Never ask questions in chat
-- ❌ Never make up options just to have A, B, C, D
-- ❌ Never proceed without answers
-- ❌ Never proceed with unresolved contradictions
-- ❌ Never make assumptions about ambiguous responses
+**Denken Sie daran**: 
+- ✅ Immer Fragedateien erstellen
+- ✅ Immer Mehrfachauswahl-Format verwenden
+- ✅ **Immer "Andere" als LETZTE Option einschliessen (VERPFLICHTEND)**
+- ✅ Nur sinnvolle Optionen einschliessen - keine Optionen erfinden, um Plaetze zu fuellen
+- ✅ Immer [Answer]:-Tags verwenden
+- ✅ Immer auf Benutzerfertigstellung warten
+- ✅ Immer Antworten auf Widersprueche validieren
+- ✅ Immer Klaerungsdateien erstellen, wenn noetig
+- ✅ Immer Widersprueche loesen, bevor fortgefahren wird
+- ❌ Niemals Fragen im Chat stellen
+- ❌ Niemals Optionen erfinden, nur um A, B, C, D zu haben
+- ❌ Niemals ohne Antworten fortfahren
+- ❌ Niemals mit ungeloesten Widerspruechen fortfahren
+- ❌ Niemals Annahmen ueber mehrdeutige Antworten treffen

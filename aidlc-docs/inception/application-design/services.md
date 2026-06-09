@@ -1,131 +1,131 @@
-# Services — Plataforma de Estudo para Vestibular
+# Services -- Lernplattform fuer Vestibular
 
-## Service Layer Overview
+## Service-Schicht-Uebersicht
 
-A camada de serviços orquestra a lógica de negócio entre controllers e repositories. Cada service é responsável por um domínio funcional.
+Die Service-Schicht orchestriert die Geschaeftslogik zwischen Controllern und Repositories. Jeder Service ist fuer eine funktionale Domaene verantwortlich.
 
 ---
 
-## Service Definitions
+## Service-Definitionen
 
 ### AuthService
-- **Responsabilidade**: Gerenciar autenticação, registro e sessões
-- **Orquestração**: 
-  - Register: valida dados → hash senha → persiste User → retorna token
-  - Login: busca User por email → valida senha → cria sessão → retorna token
-  - Logout: invalida sessão
-- **Dependências**: UserRepository, PasswordEncoder, SessionManager
+- **Verantwortlichkeit**: Authentifizierung, Registrierung und Sessions verwalten
+- **Orchestrierung**: 
+  - Registrierung: Daten validieren -> Passwort hashen -> User speichern -> Token zurueckgeben
+  - Anmeldung: User nach E-Mail suchen -> Passwort validieren -> Session erstellen -> Token zurueckgeben
+  - Abmeldung: Session invalidieren
+- **Abhaengigkeiten**: UserRepository, PasswordEncoder, SessionManager
 
 ### ContentService
-- **Responsabilidade**: Gerenciar acesso a materiais de estudo
-- **Orquestração**:
-  - List: busca materiais por disciplina no repository
-  - Get: busca material por ID → registra acesso (ContentAccess) → retorna material
-- **Dependências**: ContentRepository, ContentAccessRepository
+- **Verantwortlichkeit**: Zugang zu Lernmaterialien verwalten
+- **Orchestrierung**:
+  - Auflisten: Materialien nach Fachbereich im Repository suchen
+  - Abrufen: Material nach ID suchen -> Zugriff aufzeichnen (ContentAccess) -> Material zurueckgeben
+- **Abhaengigkeiten**: ContentRepository, ContentAccessRepository
 
 ### QuizService
-- **Responsabilidade**: Gerenciar execução de quizzes e resultados
-- **Orquestração**:
-  - List: busca quizzes por disciplina
-  - Get: busca quiz com questões
-  - Submit: recebe respostas → compara com gabarito → calcula score → persiste resultado
-- **Dependências**: QuizRepository, QuizResultRepository
+- **Verantwortlichkeit**: Quiz-Ausfuehrung und Ergebnisse verwalten
+- **Orchestrierung**:
+  - Auflisten: Quizzes nach Fachbereich suchen
+  - Abrufen: Quiz mit Fragen suchen
+  - Einreichen: Antworten empfangen -> mit Loesung vergleichen -> Punktzahl berechnen -> Ergebnis speichern
+- **Abhaengigkeiten**: QuizRepository, QuizResultRepository
 
 ### QuizGeneratorService
-- **Responsabilidade**: Gerar questões automaticamente a partir de texto
-- **Orquestração**:
-  - Generate: recebe texto → extrai sentenças → para cada sentença gera cloze OU V/F → persiste questões
-  - Validação: texto mínimo 50 palavras
-- **Dependências**: UploadedMaterialRepository, GeneratedQuestionRepository
-- **Algoritmos**:
-  - Cloze: seleciona palavra-chave da sentença → substitui por lacuna → resposta = palavra removida
-  - V/F: usa sentença original (verdadeiro) ou modifica um fato (falso)
+- **Verantwortlichkeit**: Automatisch Fragen aus Text generieren
+- **Orchestrierung**:
+  - Generieren: Text empfangen -> Saetze extrahieren -> fuer jeden Satz Lueckentext ODER Wahr/Falsch generieren -> Fragen speichern
+  - Validierung: Text mindestens 50 Woerter
+- **Abhaengigkeiten**: UploadedMaterialRepository, GeneratedQuestionRepository
+- **Algorithmen**:
+  - Lueckentext: Schluesselwort aus Satz auswaehlen -> durch Luecke ersetzen -> Antwort = entferntes Wort
+  - Wahr/Falsch: Originalsatz verwenden (wahr) oder einen Fakt veraendern (falsch)
 
 ### FlashcardService
-- **Responsabilidade**: CRUD de flashcards e algoritmo de repetição espaçada SM-2
-- **Orquestração**:
-  - CRUD: operações padrão com validação de ownership (userId)
-  - Review Queue: busca cards onde nextReviewDate <= hoje, ordenados por prioridade
-  - Submit Review: recebe quality (0-5) → aplica SM-2 → atualiza interval, easeFactor, nextReviewDate
-- **Dependências**: FlashcardRepository
-- **Algoritmo SM-2**:
-  - Se quality >= 3: interval = interval * easeFactor
-  - Se quality < 3: interval = 1 (reset)
+- **Verantwortlichkeit**: CRUD fuer Karteikarten und SM-2-Algorithmus fuer verteilte Wiederholung
+- **Orchestrierung**:
+  - CRUD: Standardoperationen mit Eigentuemer-Validierung (userId)
+  - Wiederholungswarteschlange: Karten suchen wo nextReviewDate <= heute, nach Prioritaet sortiert
+  - Wiederholung einreichen: quality (0-5) empfangen -> SM-2 anwenden -> interval, easeFactor, nextReviewDate aktualisieren
+- **Abhaengigkeiten**: FlashcardRepository
+- **SM-2-Algorithmus**:
+  - Falls quality >= 3: interval = interval * easeFactor
+  - Falls quality < 3: interval = 1 (Zuruecksetzen)
   - easeFactor = max(1.3, easeFactor + 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
-  - nextReviewDate = hoje + interval dias
+  - nextReviewDate = heute + interval Tage
 
 ### ProgressService
-- **Responsabilidade**: Calcular métricas de progresso semanal
-- **Orquestração**:
-  - Get Weekly: consulta últimos 7 dias → conta quizzes completados → calcula taxa de acerto → conta acessos a conteúdo → conta flashcards revisados
-- **Dependências**: QuizResultRepository, ContentAccessRepository, FlashcardRepository
+- **Verantwortlichkeit**: Woechentliche Fortschrittsmetriken berechnen
+- **Orchestrierung**:
+  - Woechentlich abrufen: Letzte 7 Tage abfragen -> abgeschlossene Quizzes zaehlen -> Trefferquote berechnen -> Inhaltszugriffe zaehlen -> wiederholte Karteikarten zaehlen
+- **Abhaengigkeiten**: QuizResultRepository, ContentAccessRepository, FlashcardRepository
 
 ---
 
-## Service Interactions
+## Service-Interaktionen
 
 ```
 Frontend (React)
     |
     | HTTP REST (JSON)
     v
-Controllers (Spring Boot)
+Controller (Spring Boot)
     |
-    | Method calls
+    | Methodenaufrufe
     v
-Services (Business Logic)
+Services (Geschaeftslogik)
     |
-    | JPA/JDBC calls
+    | JPA/JDBC-Aufrufe
     v
-Repositories (Data Access)
+Repositories (Datenzugriff)
     |
     | SQL
     v
-SQLite Database
+SQLite-Datenbank
 ```
 
 ---
 
 ## DTOs (Data Transfer Objects)
 
-### Auth DTOs
-| DTO | Campos |
+### Auth-DTOs
+| DTO | Felder |
 |-----|--------|
 | RegisterDTO | name, email, password |
 | LoginDTO | email, password |
 | UserDTO | id, name, email |
 | TokenDTO | token, expiresAt |
 
-### Content DTOs
-| DTO | Campos |
+### Inhalts-DTOs
+| DTO | Felder |
 |-----|--------|
 | ContentSummaryDTO | id, title, discipline, createdAt |
 | ContentDTO | id, title, body, discipline, createdAt |
 
-### Quiz DTOs
-| DTO | Campos |
+### Quiz-DTOs
+| DTO | Felder |
 |-----|--------|
 | QuizSummaryDTO | id, title, discipline, questionCount |
-| QuizDTO | id, title, discipline, questions (list) |
+| QuizDTO | id, title, discipline, questions (Liste) |
 | QuestionDTO | id, statement, options (A-E), correctAnswer, explanation |
-| QuizResultDTO | quizId, answers (map questionId → selectedOption) |
+| QuizResultDTO | quizId, answers (Map questionId -> selectedOption) |
 | QuizResultResponseDTO | id, quizId, correctCount, totalCount, percentage, date |
 
-### Upload DTOs
-| DTO | Campos |
+### Upload-DTOs
+| DTO | Felder |
 |-----|--------|
 | UploadedMaterialDTO | id, originalFilename, textContent, uploadDate |
 | GeneratedQuestionDTO | id, type (CLOZE/TRUE_FALSE), statement, correctAnswer |
 
-### Flashcard DTOs
-| DTO | Campos |
+### Karteikarten-DTOs
+| DTO | Felder |
 |-----|--------|
 | FlashcardCreateDTO | front, back, discipline |
 | FlashcardUpdateDTO | front, back, discipline |
 | FlashcardDTO | id, front, back, discipline, nextReviewDate, interval, easeFactor |
 | ReviewDTO | quality (0-5) |
 
-### Progress DTOs
-| DTO | Campos |
+### Fortschritts-DTOs
+| DTO | Felder |
 |-----|--------|
 | WeeklyProgressDTO | quizzesCompleted, correctRate, contentsAccessed, flashcardsReviewed, periodStart, periodEnd |

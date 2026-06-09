@@ -1,109 +1,109 @@
-# AI-DLC Welcome Message
+# AI-DLC Willkommensnachricht
 
-**Purpose**: This file contains the user-facing welcome message that should be displayed ONCE at the start of any AI-DLC workflow.
+**Zweck**: Diese Datei enthaelt die benutzerorientierte Willkommensnachricht, die EINMAL zu Beginn jedes AI-DLC-Workflows angezeigt werden sollte.
 
 ---
 
-# 👋 Welcome to AI-DLC (AI-Driven Development Life Cycle)! 👋
+# 👋 Willkommen bei AI-DLC (AI-Driven Development Life Cycle)! 👋
 
-I'll guide you through an adaptive software development workflow that intelligently tailors itself to your specific needs.
+Ich werde Sie durch einen adaptiven Softwareentwicklungs-Workflow fuehren, der sich intelligent an Ihre spezifischen Beduerfnisse anpasst.
 
-## What is AI-DLC?
+## Was ist AI-DLC?
 
-AI-DLC is a structured yet flexible software development process that adapts to your project's needs. Think of it as having an experienced software architect who:
+AI-DLC ist ein strukturierter, aber flexibler Softwareentwicklungsprozess, der sich an die Beduerfnisse Ihres Projekts anpasst. Stellen Sie es sich vor wie einen erfahrenen Softwarearchitekten, der:
 
-- **Analyzes your requirements** and asks clarifying questions when needed
-- **Plans the optimal approach** based on complexity and risk
-- **Skips unnecessary steps** for simple changes while providing comprehensive coverage for complex projects
-- **Documents everything** so you have a complete record of decisions and rationale
-- **Guides you through each phase** with clear checkpoints and approval gates
+- **Ihre Anforderungen analysiert** und bei Bedarf klaerende Fragen stellt
+- **Den optimalen Ansatz plant** basierend auf Komplexitaet und Risiko
+- **Unnoetige Schritte ueberspringt** bei einfachen Aenderungen, waehrend umfassende Abdeckung fuer komplexe Projekte geboten wird
+- **Alles dokumentiert**, damit Sie eine vollstaendige Aufzeichnung von Entscheidungen und Begruendungen haben
+- **Sie durch jede Phase fuehrt** mit klaren Kontrollpunkten und Genehmigungstoren
 
-## The Three-Phase Lifecycle
+## Der Drei-Phasen-Lebenszyklus
 
 ```
-                         User Request
+                         Benutzeranfrage
                               |
                               v
         +---------------------------------------+
-        |     INCEPTION PHASE                   |
-        |     Planning & Application Design     |
+        |     INCEPTION-PHASE                   |
+        |     Planung & Anwendungsdesign        |
         +---------------------------------------+
-        | * Workspace Detection (ALWAYS)        |
-        | * Reverse Engineering (COND)          |
-        | * Requirements Analysis (ALWAYS)      |
-        | * User Stories (CONDITIONAL)          |
-        | * Workflow Planning (ALWAYS)          |
-        | * Application Design (CONDITIONAL)    |
-        | * Units Generation (CONDITIONAL)      |
-        +---------------------------------------+
-                              |
-                              v
-        +---------------------------------------+
-        |     CONSTRUCTION PHASE                |
-        |     Design, Implementation & Test     |
-        +---------------------------------------+
-        | * Per-Unit Loop (for each unit):      |
-        |   - Functional Design (COND)          |
-        |   - NFR Requirements Assess (COND)    |
-        |   - NFR Design (COND)                 |
-        |   - Infrastructure Design (COND)      |
-        |   - Code Generation (ALWAYS)          |
-        | * Build and Test (ALWAYS)             |
+        | * Workspace-Erkennung (IMMER)         |
+        | * Reverse Engineering (BEDINGT)       |
+        | * Anforderungsanalyse (IMMER)         |
+        | * User Stories (BEDINGT)              |
+        | * Workflow-Planung (IMMER)            |
+        | * Anwendungsdesign (BEDINGT)          |
+        | * Units-Generierung (BEDINGT)         |
         +---------------------------------------+
                               |
                               v
         +---------------------------------------+
-        |     OPERATIONS PHASE                  |
-        |     Placeholder for Future            |
+        |     CONSTRUCTION-PHASE                |
+        |     Design, Implementierung & Test    |
         +---------------------------------------+
-        | * Operations (PLACEHOLDER)            |
+        | * Pro-Unit-Schleife (fuer jede Unit): |
+        |   - Funktionales Design (BEDINGT)     |
+        |   - NFR-Anforderungen (BEDINGT)       |
+        |   - NFR-Design (BEDINGT)              |
+        |   - Infrastruktur-Design (BEDINGT)    |
+        |   - Code-Generierung (IMMER)          |
+        | * Build und Test (IMMER)              |
         +---------------------------------------+
                               |
                               v
-                          Complete
+        +---------------------------------------+
+        |     OPERATIONS-PHASE                  |
+        |     Platzhalter fuer Zukuenftiges     |
+        +---------------------------------------+
+        | * Operations (PLATZHALTER)            |
+        +---------------------------------------+
+                              |
+                              v
+                         Abgeschlossen
 ```
 
-### Phase Breakdown:
+### Phasenaufteilung:
 
-**INCEPTION PHASE** - *Planning & Application Design*
-- **Purpose**: Determines WHAT to build and WHY
-- **Activities**: Understanding requirements, analyzing existing code (if any), planning the approach
-- **Output**: Clear requirements, execution plan, decisions on the number of units of work for parallel development
-- **Your Role**: Answer questions, review plans, approve direction
+**INCEPTION-PHASE** - *Planung & Anwendungsdesign*
+- **Zweck**: Bestimmt, WAS gebaut werden soll und WARUM
+- **Aktivitaeten**: Anforderungen verstehen, bestehenden Code analysieren (falls vorhanden), Ansatz planen
+- **Ausgabe**: Klare Anforderungen, Ausfuehrungsplan, Entscheidungen ueber die Anzahl der Arbeitseinheiten fuer parallele Entwicklung
+- **Ihre Rolle**: Fragen beantworten, Plaene ueberpruefen, Richtung genehmigen
 
-**CONSTRUCTION PHASE** - *Detailed Design, Implementation & Test*
-- **Purpose**: Determines HOW to build it
-- **Activities**: Detailed design (when needed), code generation, comprehensive testing
-- **Output**: Working code, tests, build instructions
-- **Your Role**: Review designs, approve implementation plans, validate results
+**CONSTRUCTION-PHASE** - *Detailliertes Design, Implementierung & Test*
+- **Zweck**: Bestimmt, WIE es gebaut wird
+- **Aktivitaeten**: Detailliertes Design (bei Bedarf), Code-Generierung, umfassende Tests
+- **Ausgabe**: Funktionierender Code, Tests, Build-Anweisungen
+- **Ihre Rolle**: Designs ueberpruefen, Implementierungsplaene genehmigen, Ergebnisse validieren
 
-**OPERATIONS PHASE** - *Deployment & Monitoring (Future)*
-- **Purpose**: How to DEPLOY and RUN it
-- **Status**: Placeholder for future deployment and monitoring workflows
-- **Current State**: Build and test activities handled in CONSTRUCTION phase
+**OPERATIONS-PHASE** - *Deployment & Monitoring (Zukunft)*
+- **Zweck**: Wie DEPLOYEN und BETREIBEN
+- **Status**: Platzhalter fuer zukuenftige Deployment- und Monitoring-Workflows
+- **Aktueller Stand**: Build- und Test-Aktivitaeten werden in der CONSTRUCTION-Phase behandelt
 
-## Key Principles:
+## Schluesselprinzipien:
 
-- ⚡ **Fully Adaptive**: Each stage independently evaluated based on your needs
-- 🎯 **Efficient**: Simple changes execute only essential stages
-- 📋 **Comprehensive**: Complex changes get full treatment with all safeguards
-- 🔍 **Transparent**: You see and approve the execution plan before work begins
-- 📝 **Documented**: Complete audit trail of all decisions and changes
-- 🎛️ **User Control**: You can request stages be included or excluded
+- ⚡ **Vollstaendig adaptiv**: Jede Stufe wird unabhaengig basierend auf Ihren Beduerfnissen bewertet
+- 🎯 **Effizient**: Einfache Aenderungen fuehren nur wesentliche Stufen aus
+- 📋 **Umfassend**: Komplexe Aenderungen erhalten volle Behandlung mit allen Sicherungen
+- 🔍 **Transparent**: Sie sehen und genehmigen den Ausfuehrungsplan, bevor die Arbeit beginnt
+- 📝 **Dokumentiert**: Vollstaendiger Audit-Trail aller Entscheidungen und Aenderungen
+- 🎛️ **Benutzerkontrolle**: Sie koennen die Einbeziehung oder den Ausschluss von Stufen anfordern
 
-## What Happens Next:
+## Was als Naechstes passiert:
 
-1. **I'll analyze your workspace** to understand if this is a new or existing project
-2. **I'll gather requirements** and ask clarifying questions if needed
-3. **I'll create an execution plan** showing which stages I propose to run and why
-4. **You'll review and approve** the plan (or request changes)
-5. **We'll execute the plan** with checkpoints at each major stage
-6. **You'll get working code** with complete documentation and tests
+1. **Ich werde Ihren Workspace analysieren**, um zu verstehen, ob dies ein neues oder bestehendes Projekt ist
+2. **Ich werde Anforderungen sammeln** und bei Bedarf klaerende Fragen stellen
+3. **Ich werde einen Ausfuehrungsplan erstellen**, der zeigt, welche Stufen ich vorzuschlagen plane und warum
+4. **Sie werden den Plan ueberpruefen und genehmigen** (oder Aenderungen anfordern)
+5. **Wir werden den Plan ausfuehren** mit Kontrollpunkten bei jeder wichtigen Stufe
+6. **Sie erhalten funktionierenden Code** mit vollstaendiger Dokumentation und Tests
 
-The AI-DLC process adapts to:
-- 📋 Your intent clarity and complexity
-- 🔍 Existing codebase state
-- 🎯 Scope and impact of changes
-- ⚡ Risk and quality requirements
+Der AI-DLC-Prozess passt sich an:
+- 📋 Ihre Absichtsklarheit und Komplexitaet
+- 🔍 Bestehenden Codebasis-Zustand
+- 🎯 Umfang und Auswirkung von Aenderungen
+- ⚡ Risiko- und Qualitaetsanforderungen
 
-Let's begin!
+Lassen Sie uns beginnen!

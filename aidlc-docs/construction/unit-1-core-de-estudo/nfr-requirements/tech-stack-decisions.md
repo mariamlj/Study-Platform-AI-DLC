@@ -1,62 +1,62 @@
-# Tech Stack Decisions — Unit 1: Core de Estudo
+# Tech-Stack-Entscheidungen -- Einheit 1: Lernkern
 
-## Backend Stack
+## Backend-Stack
 
-| Tecnologia | Versão | Justificativa |
-|-----------|--------|---------------|
-| Java | 21 (LTS) | Versão LTS mais recente, virtual threads, pattern matching |
-| Spring Boot | 3.3.x | Última stable compatível com Java 21 |
-| Spring Web | (via Boot) | REST controllers, filters, exception handling |
-| Spring Data JPA | (via Boot) | ORM, repositories, derived queries |
-| Hibernate | (via JPA) | JPA implementation |
-| SQLite JDBC | 3.45.x | Driver JDBC para SQLite |
-| Hibernate Community Dialects | (sqlite) | Dialect SQLite para Hibernate |
-| Spring Security | (via Boot) | Filtros de autenticação, CORS, headers |
-| BCrypt | (via Spring Security) | Password hashing |
-| Bean Validation (Jakarta) | (via Boot) | Input validation annotations |
-| SLF4J + Logback | (via Boot) | Logging (padrão Spring Boot) |
-| Jackson | (via Boot) | JSON serialization/deserialization |
+| Technologie | Version | Begruendung |
+|------------|---------|-------------|
+| Java | 21 (LTS) | Neueste LTS-Version, Virtual Threads, Pattern Matching |
+| Spring Boot | 3.3.x | Letzte stabile Version kompatibel mit Java 21 |
+| Spring Web | (via Boot) | REST-Controller, Filter, Ausnahmebehandlung |
+| Spring Data JPA | (via Boot) | ORM, Repositories, abgeleitete Abfragen |
+| Hibernate | (via JPA) | JPA-Implementierung |
+| SQLite JDBC | 3.45.x | JDBC-Treiber fuer SQLite |
+| Hibernate Community Dialects | (sqlite) | SQLite-Dialect fuer Hibernate |
+| Spring Security | (via Boot) | Authentifizierungsfilter, CORS, Header |
+| BCrypt | (via Spring Security) | Passwort-Hashing |
+| Bean Validation (Jakarta) | (via Boot) | Eingabevalidierungs-Annotationen |
+| SLF4J + Logback | (via Boot) | Logging (Spring Boot Standard) |
+| Jackson | (via Boot) | JSON-Serialisierung/Deserialisierung |
 
-### Build Tool
-| Tool | Versão | Config |
-|------|--------|--------|
-| Maven | 3.9.x | pom.xml com versões fixas |
-| Maven Wrapper | (mvnw) | Reprodutibilidade sem instalação global |
+### Build-Tool
+| Tool | Version | Konfiguration |
+|------|---------|---------------|
+| Maven | 3.9.x | pom.xml mit fixierten Versionen |
+| Maven Wrapper | (mvnw) | Reproduzierbarkeit ohne globale Installation |
 
-### Test Stack (Backend)
-| Tecnologia | Versão | Propósito |
-|-----------|--------|-----------|
-| JUnit 5 | 5.10.x | Test framework base |
-| jqwik | 1.8.x | Property-based testing (PBT-09) |
-| Mockito | 5.x | Mocking para unit tests |
-| Spring Boot Test | (via Boot) | Integration tests, TestRestTemplate |
-| H2 Database | (test scope) | In-memory DB para testes (alternativa ao SQLite em testes) |
-
----
-
-## Frontend Stack
-
-| Tecnologia | Versão | Justificativa |
-|-----------|--------|---------------|
-| React | 18.x | Framework UI |
-| Create React App | 5.x | Tooling/bundling |
-| React Router | 6.x | Client-side routing |
-| react-i18next | 14.x | Internacionalização (estrutura preparada) |
-| i18next | 23.x | Core i18n |
-
-### Test Stack (Frontend)
-| Tecnologia | Versão | Propósito |
-|-----------|--------|-----------|
-| Jest | (via CRA) | Test runner |
-| React Testing Library | 14.x | Component testing |
-| fast-check | 3.x | Property-based testing (PBT-09) |
-| MSW (Mock Service Worker) | 2.x | API mocking em testes |
+### Test-Stack (Backend)
+| Technologie | Version | Zweck |
+|------------|---------|-------|
+| JUnit 5 | 5.10.x | Basis-Testframework |
+| jqwik | 1.8.x | Property-Based Testing (PBT-09) |
+| Mockito | 5.x | Mocking fuer Unit-Tests |
+| Spring Boot Test | (via Boot) | Integrationstests, TestRestTemplate |
+| H2 Database | (Test-Scope) | In-Memory-DB fuer Tests (Alternative zu SQLite in Tests) |
 
 ---
 
-## Security Configuration
+## Frontend-Stack
 
-### HTTP Security Headers (SECURITY-04)
+| Technologie | Version | Begruendung |
+|------------|---------|-------------|
+| React | 18.x | UI-Framework |
+| Create React App | 5.x | Tooling/Bundling |
+| React Router | 6.x | Client-seitiges Routing |
+| react-i18next | 14.x | Internationalisierung (vorbereitete Struktur) |
+| i18next | 23.x | i18n-Kern |
+
+### Test-Stack (Frontend)
+| Technologie | Version | Zweck |
+|------------|---------|-------|
+| Jest | (via CRA) | Test-Runner |
+| React Testing Library | 14.x | Komponententests |
+| fast-check | 3.x | Property-Based Testing (PBT-09) |
+| MSW (Mock Service Worker) | 2.x | API-Mocking in Tests |
+
+---
+
+## Sicherheitskonfiguration
+
+### HTTP-Sicherheitsheader (SECURITY-04)
 ```
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:
 Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -65,7 +65,7 @@ X-Frame-Options: DENY
 Referrer-Policy: strict-origin-when-cross-origin
 ```
 
-### CORS Configuration (SECURITY-08)
+### CORS-Konfiguration (SECURITY-08)
 ```
 Allowed Origins: http://localhost:3000
 Allowed Methods: GET, POST, PUT, DELETE
@@ -74,79 +74,79 @@ Allow Credentials: true
 Max Age: 3600
 ```
 
-### Session Configuration
+### Session-Konfiguration
 ```
 Cookie Name: SESSION_ID
 HttpOnly: true
-Secure: true (relaxed for localhost in dev)
+Secure: true (fuer localhost in Entwicklung gelockert)
 SameSite: Strict
 Path: /
 Max-Age: 86400 (24h)
 ```
 
-### Input Validation (SECURITY-05)
-- Bean Validation annotations (@NotBlank, @Email, @Size, @Min, @Max)
-- Custom validators para regras de negócio
-- Request body size limit: 1MB
-- String max lengths conforme domain-entities.md
+### Eingabevalidierung (SECURITY-05)
+- Bean-Validation-Annotationen (@NotBlank, @Email, @Size, @Min, @Max)
+- Benutzerdefinierte Validatoren fuer Geschaeftsregeln
+- Request-Body-Groessenlimit: 1MB
+- Maximale String-Laengen gemaess domain-entities.md
 
 ---
 
-## Database Configuration
+## Datenbankkonfiguration
 
-### SQLite Setup
+### SQLite-Setup
 ```
 Database file: backend/data/vestibular.db
 Driver: org.sqlite.JDBC
 URL: jdbc:sqlite:./data/vestibular.db
-Hibernate DDL: update (auto-create tables)
+Hibernate DDL: update (Tabellen automatisch erstellen)
 Dialect: org.hibernate.community.dialect.SQLiteDialect
 ```
 
-### Seed Data Strategy
-- SQL script: `src/main/resources/data.sql`
-- Executado automaticamente pelo Spring Boot na inicialização
-- Condicional: só executa se tabelas estiverem vazias (check via CommandLineRunner)
+### Seed-Daten-Strategie
+- SQL-Skript: `src/main/resources/data.sql`
+- Wird automatisch von Spring Boot beim Start ausgefuehrt
+- Bedingt: wird nur ausgefuehrt wenn Tabellen leer sind (Pruefung via CommandLineRunner)
 
 ---
 
-## Logging Configuration (SECURITY-03)
+## Logging-Konfiguration (SECURITY-03)
 
 ### Format
 ```
 %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{correlationId}] %-5level %logger{36} - %msg%n
 ```
 
-### Levels
-| Package | Level |
-|---------|-------|
+### Level
+| Paket | Level |
+|-------|-------|
 | com.vestibular.app | INFO |
-| com.vestibular.app.controller | DEBUG (dev) |
+| com.vestibular.app.controller | DEBUG (Entwicklung) |
 | org.springframework | WARN |
-| org.hibernate.SQL | DEBUG (dev) |
+| org.hibernate.SQL | DEBUG (Entwicklung) |
 
-### Correlation ID
-- Gerado por filtro (UUID) no início de cada request
-- Propagado via MDC (Mapped Diagnostic Context)
-- Incluído em todas as log entries da request
+### Korrelations-ID
+- Von Filter (UUID) zu Beginn jedes Requests generiert
+- Ueber MDC (Mapped Diagnostic Context) propagiert
+- In allen Log-Eintraegen des Requests enthalten
 
 ---
 
-## Dependency Pinning (SECURITY-10)
+## Abhaengigkeits-Pinning (SECURITY-10)
 
 ### Backend (pom.xml)
-- Todas as versões explícitas no `<properties>` section
-- Spring Boot BOM para gerenciamento de versões transitivas
-- `<dependencyManagement>` para override quando necessário
+- Alle Versionen explizit in der `<properties>`-Sektion
+- Spring Boot BOM fuer transitives Versionsmanagement
+- `<dependencyManagement>` fuer Override bei Bedarf
 
 ### Frontend (package.json)
-- Versões exatas (sem ^ ou ~) em dependencies
-- package-lock.json commitado no repositório
-- `npm ci` para instalação determinística
+- Exakte Versionen (ohne ^ oder ~) in Dependencies
+- package-lock.json im Repository eingecheckt
+- `npm ci` fuer deterministische Installation
 
 ---
 
-## PBT Framework Configuration (PBT-09)
+## PBT-Framework-Konfiguration (PBT-09)
 
 ### Backend (jqwik)
 ```xml
@@ -157,10 +157,10 @@ Dialect: org.hibernate.community.dialect.SQLiteDialect
     <scope>test</scope>
 </dependency>
 ```
-- Integração com JUnit 5 (JUnit Platform)
-- Shrinking habilitado (default)
-- Seed logging: `@Property(seed = "...")` para reprodutibilidade
-- Custom generators em package `test/generators/`
+- Integration mit JUnit 5 (JUnit Platform)
+- Shrinking aktiviert (Standard)
+- Seed-Logging: `@Property(seed = "...")` fuer Reproduzierbarkeit
+- Benutzerdefinierte Generatoren im Paket `test/generators/`
 
 ### Frontend (fast-check)
 ```json
@@ -168,7 +168,7 @@ Dialect: org.hibernate.community.dialect.SQLiteDialect
     "fast-check": "3.15.0"
 }
 ```
-- Integração com Jest (assertions nativas)
-- Shrinking habilitado (default)
-- Seed logging via `fc.configureGlobal({ seed: ... })`
-- Custom arbitraries em `__tests__/arbitraries/`
+- Integration mit Jest (native Assertions)
+- Shrinking aktiviert (Standard)
+- Seed-Logging via `fc.configureGlobal({ seed: ... })`
+- Benutzerdefinierte Arbitraries in `__tests__/arbitraries/`

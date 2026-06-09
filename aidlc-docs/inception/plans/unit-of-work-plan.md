@@ -1,71 +1,71 @@
-# Unit of Work Plan — Plataforma de Estudo para Vestibular
+# Plan fuer Arbeitseinheiten -- Lernplattform fuer Vestibular
 
-## Objective
-Decompor o sistema em unidades de trabalho gerenciáveis para implementação sequencial na CONSTRUCTION phase.
+## Ziel
+Das System in handhabbare Arbeitseinheiten fuer sequentielle Implementierung in der CONSTRUCTION-Phase zerlegen.
 
 ---
 
-## Clarifying Questions
+## Klaerungsfragen
 
-Por favor, responda as perguntas abaixo preenchendo a letra da opção escolhida após a tag [Answer]:
+Bitte beantworten Sie die folgenden Fragen, indem Sie den Buchstaben der gewaehlten Option nach dem Tag [Answer] eintragen:
 
-### Question 1
-Sobre a estratégia de decomposição em unidades de trabalho, qual abordagem?
+### Frage 1
+Bezueglich der Zerlegungsstrategie in Arbeitseinheiten, welcher Ansatz?
 
-A) Por camada técnica — Unit 1: Backend completo, Unit 2: Frontend completo (implementa todo o backend primeiro, depois todo o frontend)
+A) Nach technischer Schicht -- Einheit 1: Vollstaendiges Backend, Einheit 2: Vollstaendiges Frontend (erst gesamtes Backend implementieren, dann gesamtes Frontend)
 
-B) Por feature vertical (full-stack) — cada unit implementa uma feature completa de ponta a ponta (backend + frontend + testes de uma feature por vez)
+B) Nach Feature-Vertikale (Full-Stack) -- jede Einheit implementiert ein vollstaendiges Feature von Ende zu Ende (Backend + Frontend + Tests eines Features auf einmal)
 
-C) Por prioridade — Unit 1: todas as features P1 (auth + conteúdo + quiz + navegação), Unit 2: features P2 (upload + flashcards + progresso)
+C) Nach Prioritaet -- Einheit 1: alle P1-Features (Auth + Inhalt + Quiz + Navigation), Einheit 2: P2-Features (Upload + Karteikarten + Fortschritt)
 
-X) Other (please describe after [Answer]: tag below)
-
-[Answer]: B
-
-### Question 2
-Sobre a ordem de implementação das features, qual sequência faz mais sentido?
-
-A) Infraestrutura primeiro: Auth → Navegação → Conteúdo → Quiz → Flashcards → Upload → Progresso
-
-B) Valor primeiro: Conteúdo → Quiz → Auth → Flashcards → Upload → Navegação → Progresso
-
-C) Dependência técnica: Auth → Conteúdo → Quiz → Upload (depende de quiz) → Flashcards → Progresso (depende de dados) → Navegação
-
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
-### Question 3
-Quantas unidades de trabalho você prefere para este MVP?
+### Frage 2
+Bezueglich der Implementierungsreihenfolge der Features, welche Sequenz ergibt am meisten Sinn?
 
-A) 2 unidades (agrupamento maior — menos overhead de coordenação)
+A) Infrastruktur zuerst: Auth -> Navigation -> Inhalt -> Quiz -> Karteikarten -> Upload -> Fortschritt
 
-B) 3 unidades (equilíbrio entre granularidade e overhead)
+B) Wert zuerst: Inhalt -> Quiz -> Auth -> Karteikarten -> Upload -> Navigation -> Fortschritt
 
-C) 4+ unidades (máxima granularidade — cada feature é uma unit)
+C) Technische Abhaengigkeit: Auth -> Inhalt -> Quiz -> Upload (abhaengig von Quiz) -> Karteikarten -> Fortschritt (abhaengig von Daten) -> Navigation
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
+
+[Answer]: B
+
+### Frage 3
+Wie viele Arbeitseinheiten bevorzugen Sie fuer dieses MVP?
+
+A) 2 Einheiten (groessere Gruppierung -- weniger Koordinationsaufwand)
+
+B) 3 Einheiten (Gleichgewicht zwischen Granularitaet und Aufwand)
+
+C) 4+ Einheiten (maximale Granularitaet -- jedes Feature ist eine Einheit)
+
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: 3
 
 ---
 
-## Execution Plan
+## Ausfuehrungsplan
 
-### Phase 1: Unit Definition
-- [x] Definir unidades de trabalho com base nas respostas
-- [x] Atribuir componentes (controllers, services, repositories, pages) a cada unit
-- [x] Definir escopo e responsabilidades de cada unit
-- [x] Documentar em unit-of-work.md
+### Phase 1: Einheiten-Definition
+- [x] Arbeitseinheiten basierend auf den Antworten definieren
+- [x] Komponenten (Controller, Services, Repositories, Seiten) jeder Einheit zuweisen
+- [x] Umfang und Verantwortlichkeiten jeder Einheit definieren
+- [x] In unit-of-work.md dokumentieren
 
-### Phase 2: Dependency Mapping
-- [x] Mapear dependências entre units (qual deve ser implementada primeiro)
-- [x] Identificar componentes compartilhados entre units
-- [x] Definir sequência de implementação
-- [x] Documentar em unit-of-work-dependency.md
+### Phase 2: Abhaengigkeits-Mapping
+- [x] Abhaengigkeiten zwischen Einheiten abbilden (welche zuerst implementiert werden muss)
+- [x] Gemeinsame Komponenten zwischen Einheiten identifizieren
+- [x] Implementierungsreihenfolge definieren
+- [x] In unit-of-work-dependency.md dokumentieren
 
-### Phase 3: Story Mapping
-- [x] Mapear user stories (US-01 a US-08) para units
-- [x] Verificar cobertura completa (todas as stories atribuídas)
-- [x] Validar que cada unit entrega valor independente
-- [x] Documentar em unit-of-work-story-map.md
+### Phase 3: Story-Mapping
+- [x] User Stories (US-01 bis US-08) den Einheiten zuordnen
+- [x] Vollstaendige Abdeckung pruefen (alle Stories zugewiesen)
+- [x] Validieren, dass jede Einheit unabhaengigen Wert liefert
+- [x] In unit-of-work-story-map.md dokumentieren

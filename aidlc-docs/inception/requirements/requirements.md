@@ -1,156 +1,156 @@
-# Requirements Document — Plataforma de Estudo para Vestibular
+# Anforderungsdokument -- Lernplattform fuer Vestibular
 
-## Intent Analysis
+## Absichtsanalyse
 
-| Aspecto | Avaliação |
-|---------|-----------|
-| **User Request** | Desenvolver a aplicação mapeada no documento de vision (plataforma web de estudo para vestibular) |
-| **Request Type** | New Project (greenfield) |
-| **Scope Estimate** | System-wide — múltiplos componentes (frontend, backend, banco de dados) |
-| **Complexity Estimate** | Moderate — múltiplas funcionalidades, mas stack bem definida e escopo MVP claro |
-| **Request Clarity** | Clear — vision document detalhado com critérios de sucesso |
-
----
-
-## Functional Requirements
-
-### FR-01: Autenticação de Usuário
-- Cadastro com email e senha (formulário próprio)
-- Login/logout com sessão persistente
-- Recuperação de senha (email)
-- Perfil do usuário com dados básicos (nome, email)
-
-### FR-02: Catálogo de Conteúdo Curado
-- Conteúdo pré-carregado no banco via seed de dados
-- Organizado pelas 4 áreas do ENEM: Linguagens, Matemática, Ciências Humanas, Ciências da Natureza
-- Cada material possui: título, descrição, conteúdo (texto/markdown), disciplina, data de criação
-- Listagem e busca por disciplina
-- Visualização individual do material
-
-### FR-03: Quizzes da Plataforma
-- Banco de questões pré-carregado via seed
-- Questões organizadas por disciplina (4 áreas ENEM)
-- Cada questão possui: enunciado, alternativas (A-E), resposta correta, explicação do gabarito
-- Execução de quiz com feedback imediato (acerto/erro + explicação)
-- Registro de resultado (pontuação, data, questões acertadas/erradas)
-
-### FR-04: Geração de Quizzes por Upload (Baseada em Regras)
-- Estudante faz upload de material em texto (txt, pdf simples)
-- Sistema gera questões automaticamente usando regras:
-  - Preenchimento de lacunas (cloze)
-  - Verdadeiro/Falso extraído de sentenças do texto
-- Questões geradas ficam associadas ao material do estudante
-- Estudante pode executar quiz gerado com feedback imediato
-
-### FR-05: Flashcards com Repetição Espaçada
-- CRUD completo: criar, editar, deletar flashcards
-- Cada flashcard possui: frente (pergunta), verso (resposta), disciplina
-- Visualização frente/verso (flip)
-- Sistema de repetição espaçada (spaced repetition):
-  - Algoritmo baseado em dificuldade (fácil/médio/difícil)
-  - Cálculo de próxima revisão baseado na resposta do estudante
-  - Fila de revisão diária com cards pendentes
-
-### FR-06: Painel de Progresso
-- Contadores básicos semanais:
-  - Quantidade de quizzes completados
-  - Taxa de acerto geral
-  - Quantidade de materiais acessados
-  - Quantidade de flashcards revisados
-- Dados calculados por semana (últimos 7 dias)
-- Exibido no perfil do usuário
-
-### FR-07: Navegação e Estrutura
-- Página principal com conteúdo organizado por disciplina
-- Menu lateral com acesso a: Conteúdo, Quizzes, Flashcards, Meus Materiais, Perfil/Progresso
-- Interface responsiva (funciona em desktop e mobile)
+| Aspekt | Bewertung |
+|--------|-----------|
+| **Benutzeranfrage** | Die im Vision-Dokument beschriebene Anwendung entwickeln (Web-Lernplattform fuer Vestibular) |
+| **Anfragetyp** | Neues Projekt (Greenfield) |
+| **Umfangsschaetzung** | Systemweit -- mehrere Komponenten (Frontend, Backend, Datenbank) |
+| **Komplexitaetsschaetzung** | Moderat -- mehrere Funktionalitaeten, aber gut definierter Stack und klarer MVP-Umfang |
+| **Klarheit der Anfrage** | Klar -- detailliertes Vision-Dokument mit Erfolgskriterien |
 
 ---
 
-## Non-Functional Requirements
+## Funktionale Anforderungen
+
+### FR-01: Benutzerauthentifizierung
+- Registrierung mit E-Mail und Passwort (eigenes Formular)
+- Anmeldung/Abmeldung mit persistenter Session
+- Passwortwiederherstellung (E-Mail)
+- Benutzerprofil mit Basisdaten (Name, E-Mail)
+
+### FR-02: Kuratierter Inhaltskatalog
+- In der Datenbank vorgeladene Inhalte via Daten-Seed
+- Organisiert nach den 4 ENEM-Bereichen: Sprachen, Mathematik, Humanwissenschaften, Naturwissenschaften
+- Jedes Material besitzt: Titel, Beschreibung, Inhalt (Text/Markdown), Fachbereich, Erstellungsdatum
+- Auflistung und Suche nach Fachbereich
+- Individuelle Materialansicht
+
+### FR-03: Plattform-Quizzes
+- Vorgeladene Fragendatenbank via Seed
+- Fragen nach Fachbereich organisiert (4 ENEM-Bereiche)
+- Jede Frage besitzt: Aufgabenstellung, Alternativen (A-E), korrekte Antwort, Loesungserklaerung
+- Quiz-Ausfuehrung mit sofortigem Feedback (richtig/falsch + Erklaerung)
+- Ergebnisaufzeichnung (Punktzahl, Datum, richtige/falsche Fragen)
+
+### FR-04: Quiz-Generierung durch Upload (Regelbasiert)
+- Student laedt Material als Text hoch (txt, einfaches PDF)
+- System generiert automatisch Fragen anhand von Regeln:
+  - Lueckentext (Cloze)
+  - Wahr/Falsch extrahiert aus Saetzen des Textes
+- Generierte Fragen werden dem Material des Studenten zugeordnet
+- Student kann generiertes Quiz mit sofortigem Feedback ausfuehren
+
+### FR-05: Karteikarten mit verteilter Wiederholung
+- Vollstaendiges CRUD: Karteikarten erstellen, bearbeiten, loeschen
+- Jede Karteikarte besitzt: Vorderseite (Frage), Rueckseite (Antwort), Fachbereich
+- Vorder-/Rueckseitenansicht (Flip)
+- System fuer verteilte Wiederholung (Spaced Repetition):
+  - Algorithmus basierend auf Schwierigkeit (leicht/mittel/schwer)
+  - Berechnung der naechsten Wiederholung basierend auf der Antwort des Studenten
+  - Taegliche Wiederholungswarteschlange mit ausstehenden Karten
+
+### FR-06: Fortschritts-Dashboard
+- Einfache woechentliche Zaehler:
+  - Anzahl abgeschlossener Quizzes
+  - Allgemeine Trefferquote
+  - Anzahl aufgerufener Materialien
+  - Anzahl wiederholter Karteikarten
+- Daten pro Woche berechnet (letzte 7 Tage)
+- Im Benutzerprofil angezeigt
+
+### FR-07: Navigation und Struktur
+- Hauptseite mit nach Fachbereich organisierten Inhalten
+- Seitenmenue mit Zugang zu: Inhalte, Quizzes, Karteikarten, Meine Materialien, Profil/Fortschritt
+- Responsive Oberflaeche (funktioniert auf Desktop und Mobilgeraeten)
+
+---
+
+## Nicht-funktionale Anforderungen
 
 ### NFR-01: Performance
-- Tempo de carregamento da página principal: < 3 segundos
-- Resposta de API para operações CRUD: < 500ms
-- Suporte a pelo menos 100 usuários simultâneos (local/dev)
+- Ladezeit der Hauptseite: < 3 Sekunden
+- API-Antwortzeit fuer CRUD-Operationen: < 500ms
+- Unterstuetzung von mindestens 100 gleichzeitigen Benutzern (lokal/Entwicklung)
 
-### NFR-02: Usabilidade
-- Interface em português brasileiro (pt-BR)
-- Estrutura preparada para i18n (internacionalização futura)
-- Design limpo e intuitivo para público jovem (17-20 anos)
-- Acessibilidade básica (contraste, navegação por teclado, alt text)
+### NFR-02: Benutzerfreundlichkeit
+- Oberflaeche in brasilianischem Portugiesisch (pt-BR)
+- Fuer i18n vorbereitete Struktur (zukuenftige Internationalisierung)
+- Sauberes und intuitives Design fuer junge Zielgruppe (17-20 Jahre)
+- Grundlegende Barrierefreiheit (Kontrast, Tastaturnavigation, Alt-Text)
 
-### NFR-03: Segurança
-- Senhas hasheadas com algoritmo adaptativo (bcrypt/argon2)
-- Proteção contra brute-force no login
-- Validação de input em todos os endpoints
-- Queries parametrizadas (prevenção SQL injection)
-- Headers de segurança HTTP (CSP, HSTS, X-Content-Type-Options, etc.)
-- Sessões com cookies Secure/HttpOnly/SameSite
-- CORS restritivo
-- Tratamento de erros sem exposição de detalhes internos
+### NFR-03: Sicherheit
+- Passwoerter mit adaptivem Algorithmus gehasht (bcrypt/argon2)
+- Brute-Force-Schutz bei der Anmeldung
+- Eingabevalidierung an allen Endpunkten
+- Parametrisierte Abfragen (SQL-Injection-Praevention)
+- HTTP-Sicherheitsheader (CSP, HSTS, X-Content-Type-Options, etc.)
+- Sessions mit Secure/HttpOnly/SameSite-Cookies
+- Restriktives CORS
+- Fehlerbehandlung ohne Offenlegung interner Details
 
-### NFR-04: Manutenibilidade
-- Código organizado em camadas (Controller → Service → Repository)
-- Separação clara frontend/backend
-- Documentação de API (endpoints, payloads)
-- Código comentado em pontos complexos
+### NFR-04: Wartbarkeit
+- Code in Schichten organisiert (Controller -> Service -> Repository)
+- Klare Trennung Frontend/Backend
+- API-Dokumentation (Endpunkte, Payloads)
+- Kommentierter Code an komplexen Stellen
 
-### NFR-05: Testabilidade
-- Testes unitários para lógica de negócio
-- Property-based testing (jqwik para Java, fast-check para JS)
-- Testes de integração para endpoints críticos
-- Cobertura mínima: 70% em lógica de negócio
+### NFR-05: Testbarkeit
+- Unit-Tests fuer Geschaeftslogik
+- Property-Based Testing (jqwik fuer Java, fast-check fuer JS)
+- Integrationstests fuer kritische Endpunkte
+- Mindestabdeckung: 70% in Geschaeftslogik
 
-### NFR-06: Portabilidade
-- Execução local sem dependências externas de cloud
-- SQLite como banco (arquivo local)
-- Instruções claras de setup (README)
+### NFR-06: Portabilitaet
+- Lokale Ausfuehrung ohne externe Cloud-Abhaengigkeiten
+- SQLite als Datenbank (lokale Datei)
+- Klare Setup-Anweisungen (README)
 
 ---
 
-## Technical Stack
+## Technischer Stack
 
-| Componente | Tecnologia |
-|-----------|-----------|
+| Komponente | Technologie |
+|-----------|-------------|
 | Frontend | React (Create React App) + JavaScript |
 | Backend | Java + Spring Boot |
-| Banco de Dados | SQLite |
+| Datenbank | SQLite |
 | Build Frontend | npm/yarn |
-| Build Backend | Maven ou Gradle |
-| Testes Backend | JUnit 5 + jqwik (PBT) |
-| Testes Frontend | Jest + React Testing Library + fast-check (PBT) |
-| Internacionalização | Estrutura i18n preparada (react-i18next) |
-| Execução | Local (sem deploy cloud) |
+| Build Backend | Maven oder Gradle |
+| Tests Backend | JUnit 5 + jqwik (PBT) |
+| Tests Frontend | Jest + React Testing Library + fast-check (PBT) |
+| Internationalisierung | Vorbereitete i18n-Struktur (react-i18next) |
+| Ausfuehrung | Lokal (kein Cloud-Deployment) |
 
 ---
 
-## Constraints
+## Einschraenkungen
 
-- Prazo: 1 semana para MVP funcional
-- Sem dependências de serviços externos (sem APIs pagas, sem cloud)
-- Geração de quiz por regras simples (sem LLM/IA externa)
-- Conteúdo inicial via seed (sem painel admin na v1)
-- Apenas 4 áreas do ENEM na v1
+- Zeitrahmen: 1 Woche fuer funktionales MVP
+- Keine externen Service-Abhaengigkeiten (keine kostenpflichtigen APIs, keine Cloud)
+- Quiz-Generierung durch einfache Regeln (ohne externes LLM/KI)
+- Anfangsinhalte via Seed (kein Admin-Panel in v1)
+- Nur 4 ENEM-Bereiche in v1
 
 ---
 
-## Extension Configuration
+## Extension-Konfiguration
 
-| Extension | Enabled | Decided At |
+| Extension | Aktiviert | Entschieden bei |
 |---|---|---|
-| Security Baseline | Yes | Requirements Analysis |
-| Property-Based Testing | Yes (Full) | Requirements Analysis |
+| Security Baseline | Ja | Requirements Analysis |
+| Property-Based Testing | Ja (Vollstaendig) | Requirements Analysis |
 
 ---
 
-## Out of Scope (v1)
+## Ausserhalb des Umfangs (v1)
 
-- Deploy em cloud
-- Painel administrativo
-- Login social (Google/Facebook)
-- Integração com LLM/IA
-- Gamificação (badges, rankings)
-- Chat/fórum entre estudantes
-- App mobile nativo
-- Gráficos de evolução temporal (apenas contadores na v1)
+- Cloud-Deployment
+- Administrationspanel
+- Social Login (Google/Facebook)
+- Integration mit LLM/KI
+- Gamifizierung (Badges, Rankings)
+- Chat/Forum zwischen Studenten
+- Native mobile App
+- Grafiken der zeitlichen Entwicklung (nur Zaehler in v1)

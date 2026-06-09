@@ -1,272 +1,272 @@
-# Mid-Workflow Changes and Stage Management
+# Aenderungen waehrend des Workflows und Stufenverwaltung
 
-## Overview
+## Ueberblick
 
-Users may request changes to the execution plan or stage execution during the workflow. This document provides guidance on handling these requests safely and effectively.
-
----
-
-## Types of Mid-Workflow Changes
-
-### 1. Adding a Skipped Stage
-
-**Scenario**: User wants to add a stage that was originally skipped
-
-**Example**: "Actually, I want to add user stories even though we skipped that stage"
-
-**Handling**:
-1. **Confirm Request**: "You want to add User Stories stage. This will create user stories and personas. Confirm?"
-2. **Check Dependencies**: Verify all prerequisite stages are complete
-3. **Update Execution Plan**: Add stage to `execution-plan.md` with rationale
-4. **Update State**: Mark stage as "PENDING" in `aidlc-state.md`
-5. **Execute Stage**: Follow normal stage execution process
-6. **Log Change**: Document in `audit.md` with timestamp and reason
-
-**Considerations**:
-- May need to update later stages that could benefit from new artifacts
-- Existing artifacts may need revision to incorporate new information
-- Timeline will be extended
+Benutzer koennen waehrend des Workflows Aenderungen am Ausfuehrungsplan oder an der Stufenausfuehrung anfordern. Dieses Dokument bietet Anleitung zum sicheren und effektiven Umgang mit diesen Anfragen.
 
 ---
 
-### 2. Skipping a Planned Stage
+## Arten von Aenderungen waehrend des Workflows
 
-**Scenario**: User wants to skip a stage that was planned to execute
+### 1. Eine uebersprungene Stufe hinzufuegen
 
-**Example**: "Let's skip the NFR Design stage for now"
+**Szenario**: Benutzer moechte eine Stufe hinzufuegen, die urspruenglich uebersprungen wurde
 
-**Handling**:
-1. **Confirm Request**: "You want to skip NFR Design. This means no NFR patterns or logical components will be incorporated. Confirm?"
-2. **Warn About Impact**: Explain what will be missing and potential consequences
-3. **Get Explicit Confirmation**: User must explicitly confirm understanding of impact
-4. **Update Execution Plan**: Mark stage as "SKIPPED" with reason
-5. **Update State**: Mark stage as "SKIPPED" in `aidlc-state.md`
-6. **Adjust Later Stages**: Note that later stages may need manual setup
-7. **Log Change**: Document in `audit.md` with timestamp and reason
+**Beispiel**: "Eigentlich moechte ich User Stories hinzufuegen, obwohl wir diese Stufe uebersprungen haben"
 
-**Considerations**:
-- Later stages may fail or require manual intervention
-- User accepts responsibility for missing artifacts
-- Can be added back later if needed
+**Behandlung**:
+1. **Anfrage bestaetigen**: "Sie moechten die User-Stories-Stufe hinzufuegen. Dies wird User Stories und Personas erstellen. Bestaetigen?"
+2. **Abhaengigkeiten pruefen**: Ueberpruefen, ob alle Voraussetzungsstufen abgeschlossen sind
+3. **Ausfuehrungsplan aktualisieren**: Stufe zu `execution-plan.md` mit Begruendung hinzufuegen
+4. **Status aktualisieren**: Stufe als "AUSSTEHEND" in `aidlc-state.md` markieren
+5. **Stufe ausfuehren**: Normalen Stufenausfuehrungsprozess folgen
+6. **Aenderung protokollieren**: In `audit.md` mit Zeitstempel und Grund dokumentieren
 
----
-
-### 3. Restarting Current Stage
-
-**Scenario**: User is unhappy with current stage results and wants to redo it
-
-**Example**: "I don't like these user stories. Can we start over?"
-
-**Handling**:
-1. **Understand Concern**: "What specifically would you like to change about the stories?"
-2. **Offer Options**:
-   - **Option A**: Modify existing artifacts (faster, preserves some work)
-   - **Option B**: Complete restart (clean slate, more time)
-3. **If Restart Chosen**:
-   - Archive existing artifacts: `{artifact}.backup.{timestamp}`
-   - Reset stage checkboxes in plan file
-   - Mark stage as "IN PROGRESS" in `aidlc-state.md`
-   - Clear stage completion status
-   - Re-execute from beginning
-4. **Log Change**: Document reason for restart and what will change
-
-**Considerations**:
-- Existing work will be lost (but backed up)
-- May need to redo dependent stages
-- Timeline will be extended
+**Ueberlegungen**:
+- Moeglicherweise muessen spaetere Stufen aktualisiert werden, die von neuen Artefakten profitieren koennten
+- Bestehende Artefakte muessen moeglicherweise ueberarbeitet werden, um neue Informationen einzubeziehen
+- Der Zeitplan wird verlaengert
 
 ---
 
-### 4. Restarting Previous Stage
+### 2. Eine geplante Stufe ueberspringen
 
-**Scenario**: User wants to go back and redo a completed stage
+**Szenario**: Benutzer moechte eine geplante Stufe ueberspringen
 
-**Example**: "I want to change the architectural decision we made earlier"
+**Beispiel**: "Lassen Sie uns die NFR-Design-Stufe vorerst ueberspringen"
 
-**Handling**:
-1. **Assess Impact**: Identify all stages that depend on the stage to be restarted
-2. **Warn User**: "Restarting Application Design will require redoing: Units Generation, per-unit design (all units), Code Generation. Confirm?"
-3. **Get Explicit Confirmation**: User must understand full impact
-4. **If Confirmed**:
-   - Archive all affected artifacts
-   - Reset all affected stages in `aidlc-state.md`
-   - Clear checkboxes in all affected plan files
-   - Return to the stage to restart
-   - Re-execute from that point forward
-5. **Log Change**: Document full impact and reason for restart
+**Behandlung**:
+1. **Anfrage bestaetigen**: "Sie moechten NFR-Design ueberspringen. Das bedeutet, dass keine NFR-Muster oder logischen Komponenten eingearbeitet werden. Bestaetigen?"
+2. **Vor Auswirkungen warnen**: Erklaeren, was fehlen wird und moegliche Konsequenzen
+3. **Ausdrueckliche Bestaetigung einholen**: Benutzer muss das Verstaendnis der Auswirkungen ausdruecklich bestaetigen
+4. **Ausfuehrungsplan aktualisieren**: Stufe als "UEBERSPRUNGEN" mit Grund markieren
+5. **Status aktualisieren**: Stufe als "UEBERSPRUNGEN" in `aidlc-state.md` markieren
+6. **Spaetere Stufen anpassen**: Beachten, dass spaetere Stufen moeglicherweise manuelle Einrichtung erfordern
+7. **Aenderung protokollieren**: In `audit.md` mit Zeitstempel und Grund dokumentieren
 
-**Considerations**:
-- Significant rework required
-- All dependent stages must be redone
-- Timeline will be significantly extended
-- Consider if modification is better than restart
+**Ueberlegungen**:
+- Spaetere Stufen koennen fehlschlagen oder manuelles Eingreifen erfordern
+- Benutzer uebernimmt Verantwortung fuer fehlende Artefakte
+- Kann spaeter bei Bedarf wieder hinzugefuegt werden
 
 ---
 
-### 5. Changing Stage Depth
+### 3. Aktuelle Stufe neu starten
 
-**Scenario**: User wants to change the depth level of current or upcoming stage
+**Szenario**: Benutzer ist mit den aktuellen Stufenergebnissen unzufrieden und moechte wiederholen
 
-**Example**: "Let's do a comprehensive requirements analysis instead of standard"
+**Beispiel**: "Mir gefallen diese User Stories nicht. Koennen wir von vorne anfangen?"
 
-**Handling**:
-1. **Confirm Request**: "You want to change Requirements Analysis from Standard to Comprehensive depth. This will be more thorough but take longer. Confirm?"
-2. **Update Execution Plan**: Change depth level in `workflow-planning.md`
-3. **Adjust Approach**: Follow comprehensive depth guidelines for the stage
-4. **Update Estimates**: Inform user of new timeline estimate
-5. **Log Change**: Document depth change and reason
+**Behandlung**:
+1. **Bedenken verstehen**: "Was genau moechten Sie an den Stories aendern?"
+2. **Optionen anbieten**:
+   - **Option A**: Bestehende Artefakte modifizieren (schneller, bewahrt teilweise Arbeit)
+   - **Option B**: Kompletter Neustart (saubere Basis, mehr Zeit)
+3. **Wenn Neustart gewaehlt**:
+   - Bestehende Artefakte archivieren: `{artefakt}.backup.{zeitstempel}`
+   - Stufen-Checkboxen in Plandatei zuruecksetzen
+   - Stufe als "IN BEARBEITUNG" in `aidlc-state.md` markieren
+   - Stufenabschlussstatus loeschen
+   - Von Anfang an neu ausfuehren
+4. **Aenderung protokollieren**: Grund fuer Neustart und was sich aendern wird dokumentieren
 
-**Considerations**:
-- More depth = more time but better quality
-- Less depth = faster but may miss details
-- Can only change before or during stage, not after completion
-
----
-
-### 6. Pausing Workflow
-
-**Scenario**: User needs to pause and resume later
-
-**Example**: "I need to stop for now and continue tomorrow"
-
-**Handling**:
-1. **Complete Current Step**: Finish the current step in progress if possible
-2. **Update Checkboxes**: Mark all completed steps with [x]
-3. **Update State**: Ensure `aidlc-state.md` reflects current status
-4. **Log Pause**: Document pause point in `audit.md`
-5. **Provide Resume Instructions**: "When you return, I'll detect your existing project and offer to continue from: [current stage, current step]"
-
-**On Resume**:
-1. **Detect Existing Project**: Check for `aidlc-state.md`
-2. **Load Context**: Read all artifacts from completed stages
-3. **Show Status**: Display current stage and next step
-4. **Offer Options**: Continue where left off or review previous work
-5. **Log Resume**: Document resume point in `audit.md`
+**Ueberlegungen**:
+- Bestehende Arbeit geht verloren (wird aber gesichert)
+- Moeglicherweise muessen abhaengige Stufen wiederholt werden
+- Der Zeitplan wird verlaengert
 
 ---
 
-### 7. Changing Architectural Decision
+### 4. Vorherige Stufe neu starten
 
-**Scenario**: User wants to change from monolith to microservices (or vice versa)
+**Szenario**: Benutzer moechte eine abgeschlossene Stufe zurueckgehen und wiederholen
 
-**Example**: "Actually, let's do microservices instead of a monolith"
+**Beispiel**: "Ich moechte die Architekturentscheidung aendern, die wir frueher getroffen haben"
 
-**Handling**:
-1. **Assess Current Progress**: Determine how far into workflow
-2. **Explain Impact**: 
-   - If before Units Generation: Minimal impact, just update decision
-   - If after Units Generation: Must redo Units Generation, all per-unit design
-   - If after Code Generation: Significant rework required
-3. **Recommend Approach**:
-   - Early in workflow: Restart from Application Design stage
-   - Late in workflow: Consider if modification is feasible vs. restart
-4. **Get Confirmation**: User must understand full scope of change
-5. **Execute Change**: Follow restart procedures for affected stages
+**Behandlung**:
+1. **Auswirkung bewerten**: Alle Stufen identifizieren, die von der neu zu startenden Stufe abhaengen
+2. **Benutzer warnen**: "Das Neustarten von Anwendungsdesign erfordert das Wiederholen von: Units-Generierung, Pro-Unit-Design (alle Units), Code-Generierung. Bestaetigen?"
+3. **Ausdrueckliche Bestaetigung einholen**: Benutzer muss die volle Auswirkung verstehen
+4. **Wenn bestaetigt**:
+   - Alle betroffenen Artefakte archivieren
+   - Alle betroffenen Stufen in `aidlc-state.md` zuruecksetzen
+   - Checkboxen in allen betroffenen Plandateien loeschen
+   - Zur neu zu startenden Stufe zurueckkehren
+   - Von diesem Punkt an neu ausfuehren
+5. **Aenderung protokollieren**: Volle Auswirkung und Grund fuer Neustart dokumentieren
 
-**Considerations**:
-- Architectural changes have cascading effects
-- Earlier in workflow = easier to change
-- Later in workflow = consider cost vs. benefit
-
----
-
-### 8. Adding/Removing Units
-
-**Scenario**: User wants to add or remove units after Units Generation
-
-**Example**: "We need to split the Payment unit into Payment and Billing"
-
-**Handling**:
-1. **Assess Impact**: Determine which units have completed design/code
-2. **Explain Consequences**:
-   - Adding unit: Need to do full design and code for new unit
-   - Removing unit: Need to redistribute functionality to other units
-   - Splitting unit: Need to redo design and code for both resulting units
-3. **Update Unit Artifacts**:
-   - Modify `unit-of-work.md`
-   - Update `unit-of-work-dependency.md`
-   - Revise `unit-of-work-story-map.md`
-4. **Reset Affected Units**: Mark affected units as needing redesign
-5. **Execute Changes**: Follow normal unit design and code process for affected units
-
-**Considerations**:
-- Affects all downstream stages for those units
-- May affect other units if dependencies change
-- Timeline impact depends on how many units affected
+**Ueberlegungen**:
+- Erhebliche Nacharbeit erforderlich
+- Alle abhaengigen Stufen muessen wiederholt werden
+- Der Zeitplan wird erheblich verlaengert
+- Ueberpruefen, ob Modifikation besser als Neustart ist
 
 ---
 
-## General Guidelines for Handling Changes
+### 5. Stufentiefe aendern
 
-### Before Making Changes
+**Szenario**: Benutzer moechte die Tiefenstufe der aktuellen oder kommenden Stufe aendern
 
-1. **Understand the Request**: Ask clarifying questions about what user wants to change and why
-2. **Assess Impact**: Identify all affected stages, artifacts, and dependencies
-3. **Explain Consequences**: Clearly communicate what will need to be redone and timeline impact
-4. **Offer Alternatives**: Sometimes modification is better than restart
-5. **Get Explicit Confirmation**: User must understand and accept the impact
+**Beispiel**: "Lassen Sie uns eine umfassende Anforderungsanalyse machen statt Standard"
 
-### During Changes
+**Behandlung**:
+1. **Anfrage bestaetigen**: "Sie moechten die Anforderungsanalyse von Standard auf Umfassend aendern. Dies wird gruendlicher, aber dauert laenger. Bestaetigen?"
+2. **Ausfuehrungsplan aktualisieren**: Tiefenstufe in `workflow-planning.md` aendern
+3. **Ansatz anpassen**: Richtlinien fuer umfassende Tiefe fuer die Stufe folgen
+4. **Schaetzungen aktualisieren**: Benutzer ueber neuen Zeitplanschaetzung informieren
+5. **Aenderung protokollieren**: Tiefenaenderung und Grund dokumentieren
 
-1. **Archive Existing Work**: Always backup before making destructive changes
-2. **Update All Tracking**: Keep `aidlc-state.md`, plan files, and `audit.md` in sync
-3. **Communicate Progress**: Keep user informed about what's happening
-4. **Validate Changes**: Ensure changes are consistent across all artifacts
-5. **Test Continuity**: Verify workflow can continue smoothly after changes
-
-### After Changes
-
-1. **Verify Consistency**: Check that all artifacts are aligned with changes
-2. **Update Documentation**: Ensure all references are updated
-3. **Log Completely**: Document full change history in `audit.md`
-4. **Confirm with User**: Verify changes meet user's expectations
-5. **Resume Workflow**: Continue with normal execution from new state
+**Ueberlegungen**:
+- Mehr Tiefe = mehr Zeit, aber bessere Qualitaet
+- Weniger Tiefe = schneller, aber moeglicherweise Details verpasst
+- Kann nur vor oder waehrend der Stufe geaendert werden, nicht nach Abschluss
 
 ---
 
-## Change Request Decision Tree
+### 6. Workflow pausieren
+
+**Szenario**: Benutzer muss pausieren und spaeter fortsetzen
+
+**Beispiel**: "Ich muss jetzt aufhoeren und morgen weitermachen"
+
+**Behandlung**:
+1. **Aktuellen Schritt abschliessen**: Den aktuellen laufenden Schritt wenn moeglich beenden
+2. **Checkboxen aktualisieren**: Alle abgeschlossenen Schritte mit [x] markieren
+3. **Status aktualisieren**: Sicherstellen, dass `aidlc-state.md` den aktuellen Status widerspiegelt
+4. **Pause protokollieren**: Pausenpunkt in `audit.md` dokumentieren
+5. **Wiederaufnahme-Anweisungen geben**: "Wenn Sie zurueckkehren, werde ich Ihr bestehendes Projekt erkennen und anbieten, fortzufahren ab: [aktuelle Stufe, aktueller Schritt]"
+
+**Bei Wiederaufnahme**:
+1. **Bestehendes Projekt erkennen**: Auf `aidlc-state.md` pruefen
+2. **Kontext laden**: Alle Artefakte aus abgeschlossenen Stufen lesen
+3. **Status anzeigen**: Aktuelle Stufe und naechsten Schritt anzeigen
+4. **Optionen anbieten**: Dort weitermachen, wo aufgehoert wurde, oder vorherige Arbeit ueberpruefen
+5. **Wiederaufnahme protokollieren**: Wiederaufnahmepunkt in `audit.md` dokumentieren
+
+---
+
+### 7. Architekturentscheidung aendern
+
+**Szenario**: Benutzer moechte von Monolith auf Microservices wechseln (oder umgekehrt)
+
+**Beispiel**: "Eigentlich, lassen Sie uns Microservices machen statt eines Monolithen"
+
+**Behandlung**:
+1. **Aktuellen Fortschritt bewerten**: Bestimmen, wie weit im Workflow
+2. **Auswirkung erklaeren**: 
+   - Wenn vor Units-Generierung: Minimale Auswirkung, nur Entscheidung aktualisieren
+   - Wenn nach Units-Generierung: Units-Generierung, gesamtes Pro-Unit-Design wiederholen
+   - Wenn nach Code-Generierung: Erhebliche Nacharbeit erforderlich
+3. **Ansatz empfehlen**:
+   - Frueh im Workflow: Ab Anwendungsdesign-Stufe neu starten
+   - Spaet im Workflow: Ueberpruefen, ob Modifikation machbar vs. Neustart
+4. **Bestaetigung einholen**: Benutzer muss den vollen Umfang der Aenderung verstehen
+5. **Aenderung ausfuehren**: Neustartverfahren fuer betroffene Stufen folgen
+
+**Ueberlegungen**:
+- Architekturaeenderungen haben kaskadierende Auswirkungen
+- Frueher im Workflow = einfacher zu aendern
+- Spaeter im Workflow = Kosten vs. Nutzen abwaegen
+
+---
+
+### 8. Units hinzufuegen/entfernen
+
+**Szenario**: Benutzer moechte Units nach der Units-Generierung hinzufuegen oder entfernen
+
+**Beispiel**: "Wir muessen die Payment-Unit in Payment und Billing aufteilen"
+
+**Behandlung**:
+1. **Auswirkung bewerten**: Bestimmen, welche Units bereits Design/Code abgeschlossen haben
+2. **Konsequenzen erklaeren**:
+   - Unit hinzufuegen: Vollstaendiges Design und Code fuer neue Unit erforderlich
+   - Unit entfernen: Funktionalitaet auf andere Units umverteilen
+   - Unit aufteilen: Design und Code fuer beide resultierenden Units wiederholen
+3. **Unit-Artefakte aktualisieren**:
+   - `unit-of-work.md` modifizieren
+   - `unit-of-work-dependency.md` aktualisieren
+   - `unit-of-work-story-map.md` ueberarbeiten
+4. **Betroffene Units zuruecksetzen**: Betroffene Units als redesign-beduerftig markieren
+5. **Aenderungen ausfuehren**: Normalen Unit-Design- und Code-Prozess fuer betroffene Units folgen
+
+**Ueberlegungen**:
+- Betrifft alle nachfolgenden Stufen fuer diese Units
+- Kann andere Units beeinflussen, wenn sich Abhaengigkeiten aendern
+- Zeitplan-Auswirkung haengt davon ab, wie viele Units betroffen sind
+
+---
+
+## Allgemeine Richtlinien fuer den Umgang mit Aenderungen
+
+### Vor der Durchfuehrung von Aenderungen
+
+1. **Die Anfrage verstehen**: Klaerende Fragen stellen, was der Benutzer aendern moechte und warum
+2. **Auswirkung bewerten**: Alle betroffenen Stufen, Artefakte und Abhaengigkeiten identifizieren
+3. **Konsequenzen erklaeren**: Klar kommunizieren, was wiederholt werden muss und Zeitplan-Auswirkung
+4. **Alternativen anbieten**: Manchmal ist Modifikation besser als Neustart
+5. **Ausdrueckliche Bestaetigung einholen**: Benutzer muss die Auswirkung verstehen und akzeptieren
+
+### Waehrend der Aenderungen
+
+1. **Bestehende Arbeit archivieren**: Immer vor destruktiven Aenderungen sichern
+2. **Alle Tracking-Dateien aktualisieren**: `aidlc-state.md`, Plandateien und `audit.md` synchron halten
+3. **Fortschritt kommunizieren**: Benutzer informiert halten, was passiert
+4. **Aenderungen validieren**: Sicherstellen, dass Aenderungen ueber alle Artefakte konsistent sind
+5. **Kontinuitaet testen**: Ueberpruefen, dass der Workflow nach Aenderungen reibungslos fortgesetzt werden kann
+
+### Nach den Aenderungen
+
+1. **Konsistenz ueberpruefen**: Pruefen, dass alle Artefakte mit den Aenderungen uebereinstimmen
+2. **Dokumentation aktualisieren**: Sicherstellen, dass alle Referenzen aktualisiert sind
+3. **Vollstaendig protokollieren**: Vollstaendige Aenderungshistorie in `audit.md` dokumentieren
+4. **Mit Benutzer bestaetigen**: Ueberpruefen, dass Aenderungen die Erwartungen des Benutzers erfuellen
+5. **Workflow fortsetzen**: Mit normaler Ausfuehrung vom neuen Status fortfahren
+
+---
+
+## Entscheidungsbaum fuer Aenderungsanfragen
 
 ```
-User requests change
+Benutzer fordert Aenderung an
     |
-    ├─ Is it current stage?
-    |   ├─ Yes: Can modify or restart current stage
-    |   └─ No: Go to next question
+    ├─ Ist es die aktuelle Stufe?
+    |   ├─ Ja: Kann aktuelle Stufe modifizieren oder neu starten
+    |   └─ Nein: Zur naechsten Frage gehen
     |
-    ├─ Is it a completed stage?
-    |   ├─ Yes: Assess impact on dependent stages
-    |   |   ├─ Low impact: Modify and update dependents
-    |   |   └─ High impact: Recommend restart from that stage
-    |   └─ No: Go to next question
+    ├─ Ist es eine abgeschlossene Stufe?
+    |   ├─ Ja: Auswirkung auf abhaengige Stufen bewerten
+    |   |   ├─ Geringe Auswirkung: Modifizieren und Abhaengige aktualisieren
+    |   |   └─ Hohe Auswirkung: Neustart ab dieser Stufe empfehlen
+    |   └─ Nein: Zur naechsten Frage gehen
     |
-    ├─ Is it adding a skipped stage?
-    |   ├─ Yes: Check prerequisites, add to plan, execute
-    |   └─ No: Go to next question
+    ├─ Wird eine uebersprungene Stufe hinzugefuegt?
+    |   ├─ Ja: Voraussetzungen pruefen, zum Plan hinzufuegen, ausfuehren
+    |   └─ Nein: Zur naechsten Frage gehen
     |
-    ├─ Is it skipping a planned stage?
-    |   ├─ Yes: Warn about impact, get confirmation, skip
-    |   └─ No: Go to next question
+    ├─ Wird eine geplante Stufe uebersprungen?
+    |   ├─ Ja: Vor Auswirkung warnen, Bestaetigung einholen, ueberspringen
+    |   └─ Nein: Zur naechsten Frage gehen
     |
-    └─ Is it changing depth level?
-        ├─ Yes: Update plan, adjust approach
-        └─ No: Clarify request with user
+    └─ Wird die Tiefenstufe geaendert?
+        ├─ Ja: Plan aktualisieren, Ansatz anpassen
+        └─ Nein: Anfrage mit Benutzer klaeren
 ```
 
 ---
 
-## Logging Requirements
+## Protokollierungsanforderungen
 
-### Change Request Log Format
+### Aenderungsanfrage-Protokollformat
 
 ```markdown
-## Change Request - [Stage Name]
-**Timestamp**: [ISO timestamp]
-**Request**: [What user wants to change]
-**Current State**: [Where we are in workflow]
-**Impact Assessment**: [What will be affected]
-**User Confirmation**: [User's explicit confirmation]
-**Action Taken**: [What was done]
-**Artifacts Affected**: [List of files changed/reset]
+## Aenderungsanfrage - [Stufenname]
+**Zeitstempel**: [ISO-Zeitstempel]
+**Anfrage**: [Was der Benutzer aendern moechte]
+**Aktueller Status**: [Wo wir im Workflow sind]
+**Auswirkungsbewertung**: [Was betroffen sein wird]
+**Benutzerbestaetigung**: [Ausdrueckliche Bestaetigung des Benutzers]
+**Durchgefuehrte Aktion**: [Was getan wurde]
+**Betroffene Artefakte**: [Liste der geaenderten/zurueckgesetzten Dateien]
 
 ---
 ```
@@ -275,11 +275,11 @@ User requests change
 
 ## Best Practices
 
-1. **Always Confirm**: Never make destructive changes without explicit user confirmation
-2. **Explain Impact**: Users need to understand consequences before deciding
-3. **Offer Options**: Sometimes there are multiple ways to handle a change
-4. **Archive First**: Always backup before making destructive changes
-5. **Update Everything**: Keep all tracking files in sync
-6. **Log Thoroughly**: Document all changes for audit trail
-7. **Validate After**: Ensure workflow can continue smoothly
-8. **Be Flexible**: Workflow should adapt to user needs, not force rigid process
+1. **Immer bestaetigen**: Niemals destruktive Aenderungen ohne ausdrueckliche Benutzerbestaetigung vornehmen
+2. **Auswirkung erklaeren**: Benutzer muessen Konsequenzen verstehen, bevor sie entscheiden
+3. **Optionen anbieten**: Manchmal gibt es mehrere Wege, eine Aenderung zu behandeln
+4. **Zuerst archivieren**: Immer vor destruktiven Aenderungen sichern
+5. **Alles aktualisieren**: Alle Tracking-Dateien synchron halten
+6. **Gruendlich protokollieren**: Alle Aenderungen fuer den Audit-Trail dokumentieren
+7. **Danach validieren**: Sicherstellen, dass der Workflow reibungslos fortgesetzt werden kann
+8. **Flexibel sein**: Workflow sollte sich an Benutzerbeduerfnisse anpassen, nicht starren Prozess erzwingen

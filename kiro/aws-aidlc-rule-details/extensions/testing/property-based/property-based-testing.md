@@ -1,284 +1,284 @@
-# Property-Based Testing Rules
+# Regeln fuer eigenschaftsbasiertes Testen
 
-## Overview
+## Ueberblick
 
-These property-based testing (PBT) rules are cross-cutting constraints that apply across applicable AI-DLC phases. They ensure that code with identifiable properties is tested using property-based techniques, complementing (not replacing) traditional example-based tests.
+Diese Regeln fuer eigenschaftsbasiertes Testen (PBT) sind querschnittliche Einschraenkungen, die ueber anwendbare AI-DLC-Phasen hinweg gelten. Sie stellen sicher, dass Code mit identifizierbaren Eigenschaften mit eigenschaftsbasierten Techniken getestet wird, ergaenzend (nicht ersetzend) zu traditionellen beispielbasierten Tests.
 
-Property-based testing defines invariants that must hold for all valid inputs, then uses a framework to generate random inputs and search for counterexamples. When a failure is found, the framework shrinks the input to a minimal reproducing case. This approach uncovers edge cases and subtle bugs that example-based testing routinely misses.
+Eigenschaftsbasiertes Testen definiert Invarianten, die fuer alle gueltigen Eingaben gelten muessen, und verwendet dann ein Framework, um zufaellige Eingaben zu generieren und nach Gegenbeispielen zu suchen. Wenn ein Fehler gefunden wird, schrumpft das Framework die Eingabe auf einen minimalen reproduzierenden Fall. Dieser Ansatz deckt Randfaelle und subtile Bugs auf, die beispielbasiertes Testen routinemaessig uebersieht.
 
-**Enforcement**: At each applicable stage, the model MUST verify compliance with these rules before presenting the stage completion message to the user.
+**Durchsetzung**: In jeder anwendbaren Stufe MUSS das Modell die Einhaltung dieser Regeln ueberpruefen, bevor die Stufen-Abschlussnachricht dem Benutzer praesentiert wird.
 
-### Blocking PBT Finding Behavior
+### Verhalten bei blockierendem PBT-Befund
 
-A **blocking PBT finding** means:
-1. The finding MUST be listed in the stage completion message under a "PBT Findings" section with the PBT rule ID and description
-2. The stage MUST NOT present the "Continue to Next Stage" option until all blocking findings are resolved
-3. The model MUST present only the "Request Changes" option with a clear explanation of what needs to change
-4. The finding MUST be logged in `aidlc-docs/audit.md` with the PBT rule ID, description, and stage context
+Ein **blockierender PBT-Befund** bedeutet:
+1. Der Befund MUSS in der Stufen-Abschlussnachricht unter einem Abschnitt "PBT-Befunde" mit der PBT-Regel-ID und Beschreibung aufgefuehrt werden
+2. Die Stufe DARF die Option "Zur naechsten Stufe fortfahren" NICHT praesentieren, bis alle blockierenden Befunde behoben sind
+3. Das Modell MUSS nur die Option "Aenderungen anfordern" mit einer klaren Erklaerung praesentieren, was geaendert werden muss
+4. Der Befund MUSS in `aidlc-docs/audit.md` mit der PBT-Regel-ID, Beschreibung und Stufenkontext protokolliert werden
 
-If a PBT rule is not applicable to the current project or unit (e.g., PBT-06 when no stateful components exist), mark it as **N/A** in the compliance summary — this is not a blocking finding.
+Wenn eine PBT-Regel auf das aktuelle Projekt oder die Unit nicht anwendbar ist (z.B. PBT-06 wenn keine zustandsbehafteten Komponenten existieren), markieren Sie sie als **N/A** in der Compliance-Zusammenfassung - dies ist kein blockierender Befund.
 
-### Default Enforcement
+### Standard-Durchsetzung
 
-All rules in this document are **blocking** by default. If any rule's verification criteria are not met, it is a blocking PBT finding — follow the blocking finding behavior defined above.
+Alle Regeln in diesem Dokument sind standardmaessig **blockierend**. Wenn die Verifizierungskriterien einer Regel nicht erfuellt sind, handelt es sich um einen blockierenden PBT-Befund - befolgen Sie das oben definierte Verhalten bei blockierenden Befunden.
 
-### Partial Enforcement Mode
+### Teilweise Durchsetzung
 
-If the user selected **Partial** enforcement during opt-in, only rules PBT-02, PBT-03, PBT-07, PBT-08, and PBT-09 are enforced. All other rules are treated as advisory (non-blocking). Log the enforcement mode in `aidlc-docs/aidlc-state.md` under `## Extension Configuration`.
+Wenn der Benutzer waehrend des Opt-In **Teilweise** Durchsetzung gewaehlt hat, werden nur die Regeln PBT-02, PBT-03, PBT-07, PBT-08 und PBT-09 durchgesetzt. Alle anderen Regeln werden als beratend (nicht-blockierend) behandelt. Protokollieren Sie den Durchsetzungsmodus in `aidlc-docs/aidlc-state.md` unter `## Erweiterungskonfiguration`.
 
-### Verification Criteria Format
+### Format der Verifizierungskriterien
 
-Verification items in this document are plain bullet points describing compliance checks. Each item should be evaluated as compliant or non-compliant during review.
+Verifizierungspunkte in diesem Dokument sind einfache Aufzaehlungspunkte, die Compliance-Pruefungen beschreiben. Jeder Punkt sollte als konform oder nicht-konform bei der Ueberpruefung bewertet werden.
 
 ---
 
-## Rule PBT-01: Property Identification During Design
+## Regel PBT-01: Eigenschaftsidentifikation waehrend des Designs
 
-**Rule**: Every unit containing business logic, data transformations, or algorithmic operations MUST be analyzed for testable properties during the Functional Design stage. The analysis MUST identify which of the following property categories apply:
+**Regel**: Jede Unit, die Geschaeftslogik, Datentransformationen oder algorithmische Operationen enthaelt, MUSS waehrend der Funktionalen-Design-Stufe auf testbare Eigenschaften analysiert werden. Die Analyse MUSS identifizieren, welche der folgenden Eigenschaftskategorien zutreffen:
 
-| Category | Description | Example |
+| Kategorie | Beschreibung | Beispiel |
 |---|---|---|
-| Round-trip | An operation paired with its inverse yields the original value | serialize → deserialize = identity |
-| Invariant | A transformation preserves some measurable characteristic | sort preserves collection size and elements |
-| Idempotence | Applying an operation twice yields the same result as once | dedup(dedup(list)) = dedup(list) |
-| Commutativity | Different operation orderings produce the same result | add(a, b) = add(b, a) |
-| Oracle | A reference implementation or simplified model can verify results | optimized algorithm vs brute-force |
-| Induction | A property proven for smaller inputs extends to larger ones | recursive structures, divide-and-conquer |
-| Easy verification | The result is hard to compute but easy to check | maze solver output can be walked to verify |
+| Roundtrip | Eine Operation gepaart mit ihrer Inversen ergibt den Originalwert | serialize -> deserialize = Identitaet |
+| Invariante | Eine Transformation bewahrt ein messbares Merkmal | sort bewahrt Sammlungsgroesse und Elemente |
+| Idempotenz | Zweimaliges Anwenden einer Operation ergibt dasselbe Ergebnis wie einmaliges | dedup(dedup(list)) = dedup(list) |
+| Kommutativitaet | Verschiedene Operationsreihenfolgen erzeugen dasselbe Ergebnis | add(a, b) = add(b, a) |
+| Orakel | Eine Referenzimplementierung oder vereinfachtes Modell kann Ergebnisse verifizieren | optimierter Algorithmus vs. Brute-Force |
+| Induktion | Eine fuer kleinere Eingaben bewiesene Eigenschaft erstreckt sich auf groessere | rekursive Strukturen, Divide-and-Conquer |
+| Einfache Verifikation | Das Ergebnis ist schwer zu berechnen, aber einfach zu ueberpruefen | Labyrinth-Loeser-Ausgabe kann durchgegangen werden |
 
-The identified properties MUST be documented in the functional design artifacts for the unit, and carried forward into code generation as PBT test requirements.
+Die identifizierten Eigenschaften MUESSEN in den funktionalen Design-Artefakten fuer die Unit dokumentiert und als PBT-Testanforderungen in die Code-Generierung uebernommen werden.
 
-**Verification**:
-- Functional design artifacts include a "Testable Properties" section listing identified properties per component
-- Each identified property references one of the categories above
-- Components with no identifiable properties are explicitly marked as "No PBT properties identified" with a brief rationale
-- The property list is referenced during code generation planning
-
----
-
-## Rule PBT-02: Round-Trip Properties
-
-**Rule**: Any operation that has a logical inverse MUST have a property-based test verifying the round-trip. This includes but is not limited to:
-- Serialization / deserialization (JSON, XML, Protobuf, binary formats)
-- Encoding / decoding (Base64, URL encoding, compression)
-- Parsing / formatting (date parsing, number formatting, template rendering with structured input)
-- Encryption / decryption (where key is available)
-- Database write / read (for the data transformation layer, not the I/O itself)
-- Any pair of functions where `f_inverse(f(x)) = x` for all valid `x`
-
-The property-based test MUST generate random valid inputs using a domain-appropriate generator (see PBT-07) and assert that the round-trip produces a value equal to the original input.
-
-**Verification**:
-- Every serialization/deserialization pair has a round-trip property test
-- Every encoding/decoding pair has a round-trip property test
-- Every parsing/formatting pair has a round-trip property test (or documents why the transformation is lossy)
-- Round-trip tests use generated inputs, not hardcoded examples
-- Lossy transformations (e.g., float formatting with precision loss) document the acceptable deviation and test within tolerance
+**Verifizierung**:
+- Funktionale Design-Artefakte enthalten einen Abschnitt "Testbare Eigenschaften", der identifizierte Eigenschaften pro Komponente auflistet
+- Jede identifizierte Eigenschaft referenziert eine der obigen Kategorien
+- Komponenten ohne identifizierbare Eigenschaften sind ausdruecklich als "Keine PBT-Eigenschaften identifiziert" mit kurzer Begruendung markiert
+- Die Eigenschaftsliste wird waehrend der Code-Generierungsplanung referenziert
 
 ---
 
-## Rule PBT-03: Invariant Properties
+## Regel PBT-02: Roundtrip-Eigenschaften
 
-**Rule**: Functions with documented invariants MUST have property-based tests verifying those invariants hold across generated inputs. Common invariants include:
-- **Size preservation**: output collection has the same size as input (e.g., map, sort)
-- **Element preservation**: output contains exactly the same elements as input, possibly reordered (e.g., sort, shuffle)
-- **Ordering guarantees**: output satisfies an ordering constraint (e.g., sort produces non-decreasing order)
-- **Range constraints**: output values fall within a defined range (e.g., normalize produces values in [0, 1])
-- **Type preservation**: output type matches expected type for all valid inputs
-- **Business rule invariants**: domain-specific rules that must always hold (e.g., "account balance never goes negative after a valid transaction", "discount never exceeds item price")
+**Regel**: Jede Operation, die eine logische Inverse hat, MUSS einen eigenschaftsbasierten Test haben, der den Roundtrip verifiziert. Dies umfasst unter anderem:
+- Serialisierung / Deserialisierung (JSON, XML, Protobuf, binaere Formate)
+- Kodierung / Dekodierung (Base64, URL-Kodierung, Kompression)
+- Parsing / Formatierung (Datums-Parsing, Zahlenformatierung, Template-Rendering mit strukturierter Eingabe)
+- Verschluesselung / Entschluesselung (wo Schluessel verfuegbar)
+- Datenbank-Schreiben / -Lesen (fuer die Datentransformationsschicht, nicht die I/O selbst)
+- Jedes Funktionspaar, bei dem `f_inverse(f(x)) = x` fuer alle gueltigen `x`
 
-**Verification**:
-- Each documented invariant has a corresponding property-based test
-- Invariant tests generate a wide range of inputs including boundary values
-- Business rule invariants identified in functional design are covered by PBT
-- Invariant tests do not duplicate exact assertions from example-based tests — they test the general rule, not specific cases
+Der eigenschaftsbasierte Test MUSS zufaellige gueltige Eingaben mit einem domaenengerechten Generator (siehe PBT-07) generieren und behaupten, dass der Roundtrip einen Wert erzeugt, der der urspruenglichen Eingabe entspricht.
 
----
-
-## Rule PBT-04: Idempotency Properties
-
-**Rule**: Any operation that claims or requires idempotency MUST have a property-based test proving it. The test MUST verify that `f(f(x)) = f(x)` for all valid generated inputs. This applies to:
-- API endpoints documented as idempotent (PUT, DELETE)
-- Data normalization or sanitization functions
-- Cache population operations
-- Deduplication logic
-- Configuration application (applying config twice should not change state)
-- Message processing in at-least-once delivery systems
-
-**Verification**:
-- Every operation documented as idempotent has a PBT asserting `f(f(x)) = f(x)`
-- Idempotency tests use domain-appropriate generators (not just primitives)
-- For stateful operations, the test verifies observable state equivalence after single vs repeated application
+**Verifizierung**:
+- Jedes Serialisierungs-/Deserialisierungspaar hat einen Roundtrip-Eigenschaftstest
+- Jedes Kodierungs-/Dekodierungspaar hat einen Roundtrip-Eigenschaftstest
+- Jedes Parsing-/Formatierungspaar hat einen Roundtrip-Eigenschaftstest (oder dokumentiert, warum die Transformation verlustbehaftet ist)
+- Roundtrip-Tests verwenden generierte Eingaben, keine hartcodierten Beispiele
+- Verlustbehaftete Transformationen (z.B. Float-Formatierung mit Praezisionsverlust) dokumentieren die akzeptable Abweichung und testen innerhalb der Toleranz
 
 ---
 
-## Rule PBT-05: Oracle and Model-Based Testing
+## Regel PBT-03: Invarianten-Eigenschaften
 
-**Rule**: When a reference implementation, simplified model, or known-correct algorithm exists, property-based tests MUST compare the system under test against the oracle. This applies to:
-- Optimized algorithms replacing a known brute-force version
-- Refactored code replacing legacy implementations
-- Parallel/concurrent implementations compared against sequential versions
-- Custom implementations of well-known algorithms (sorting, searching, graph traversal)
-- New query engines compared against a reference database
+**Regel**: Funktionen mit dokumentierten Invarianten MUESSEN eigenschaftsbasierte Tests haben, die verifizieren, dass diese Invarianten ueber generierte Eingaben gelten. Gaengige Invarianten umfassen:
+- **Groessenerhaltung**: Ausgabe-Sammlung hat dieselbe Groesse wie Eingabe (z.B. map, sort)
+- **Elementerhaltung**: Ausgabe enthaelt genau dieselben Elemente wie Eingabe, moeglicherweise umgeordnet (z.B. sort, shuffle)
+- **Ordnungsgarantien**: Ausgabe erfuellt eine Ordnungseinschraenkung (z.B. sort erzeugt nicht-abnehmende Reihenfolge)
+- **Bereichseinschraenkungen**: Ausgabewerte fallen in einen definierten Bereich (z.B. normalize erzeugt Werte in [0, 1])
+- **Typerhaltung**: Ausgabetyp entspricht dem erwarteten Typ fuer alle gueltigen Eingaben
+- **Geschaeftsregel-Invarianten**: Domaenenspezifische Regeln, die immer gelten muessen (z.B. "Kontostand wird nie negativ nach einer gueltigen Transaktion", "Rabatt uebersteigt nie den Artikelpreis")
 
-The property-based test MUST generate random valid inputs and assert that the system under test produces equivalent results to the oracle for all generated inputs.
-
-**Verification**:
-- When a reference implementation exists (or can be trivially written), an oracle PBT is present
-- Oracle tests generate diverse inputs covering normal, boundary, and adversarial cases
-- Equivalence is defined precisely (exact equality, structural equality, or documented tolerance)
-- If no oracle exists, this rule is marked N/A with rationale
-
----
-
-## Rule PBT-06: Stateful Property Testing
-
-**Rule**: Components that manage mutable state MUST be evaluated for stateful property testing. Stateful PBT generates random sequences of commands (operations) against the system and verifies that invariants hold after each step. This applies to:
-- In-memory caches and data stores
-- State machines and workflow engines
-- Queue and buffer implementations
-- Session management systems
-- Shopping carts, order pipelines, and similar stateful business objects
-- Any component where the result of an operation depends on prior operations
-
-Stateful PBT MUST:
-- Define a simplified model (reference state) that mirrors the system under test
-- Generate random sequences of valid commands (add, remove, update, query, etc.)
-- Execute each command against both the real system and the model
-- Assert that observable state or query results match between system and model after each command
-- Test sequences of varying lengths, including empty sequences
-
-**Verification**:
-- Stateful components identified in functional design have stateful PBT or document why it is not applicable
-- A simplified model is defined for comparison
-- Command generators produce valid operation sequences with realistic parameter distributions
-- Invariants are checked after each command in the sequence, not just at the end
-- If no stateful components exist, this rule is marked N/A
+**Verifizierung**:
+- Jede dokumentierte Invariante hat einen entsprechenden eigenschaftsbasierten Test
+- Invarianten-Tests generieren eine breite Palette von Eingaben einschliesslich Grenzwerten
+- Geschaeftsregel-Invarianten, die im funktionalen Design identifiziert wurden, werden durch PBT abgedeckt
+- Invarianten-Tests duplizieren keine exakten Assertions aus beispielbasierten Tests - sie testen die allgemeine Regel, nicht spezifische Faelle
 
 ---
 
-## Rule PBT-07: Generator Quality
+## Regel PBT-04: Idempotenz-Eigenschaften
 
-**Rule**: Property-based tests MUST use domain-specific generators that produce realistic, structured inputs — not just primitive types. Poor generators (e.g., random strings for email fields, unbounded integers for age fields) produce meaningless test cases and miss real bugs.
+**Regel**: Jede Operation, die Idempotenz beansprucht oder erfordert, MUSS einen eigenschaftsbasierten Test haben, der dies beweist. Der Test MUSS verifizieren, dass `f(f(x)) = f(x)` fuer alle gueltigen generierten Eingaben. Dies gilt fuer:
+- API-Endpunkte, die als idempotent dokumentiert sind (PUT, DELETE)
+- Datennormalisierungs- oder Sanitisierungsfunktionen
+- Cache-Befuellungsoperationen
+- Deduplizierungslogik
+- Konfigurationsanwendung (zweimaliges Anwenden der Konfiguration sollte den Status nicht aendern)
+- Nachrichtenverarbeitung in At-Least-Once-Zustellungssystemen
 
-Generator requirements:
-- **Domain types**: Custom generators MUST be created for domain objects (e.g., User, Order, Transaction) that respect business constraints (valid email format, positive amounts, valid date ranges)
-- **Constrained primitives**: Numeric generators MUST be constrained to realistic ranges where the domain requires it
-- **Structured data**: Generators for complex inputs (nested objects, lists of domain objects) MUST produce structurally valid data
-- **Edge case inclusion**: Generators SHOULD be configured to include boundary values (empty collections, zero, maximum values, Unicode strings) alongside normal values
-- **Reusability**: Domain generators SHOULD be defined as reusable test utilities, not duplicated across test files
-
-**Verification**:
-- No PBT uses only raw primitive generators (e.g., `st.integers()` alone) for domain-typed parameters
-- Custom generators exist for domain objects used in PBT
-- Generators respect documented business constraints (e.g., positive amounts, valid formats)
-- Generator definitions are centralized and reusable where multiple tests share the same domain types
+**Verifizierung**:
+- Jede als idempotent dokumentierte Operation hat einen PBT, der `f(f(x)) = f(x)` behauptet
+- Idempotenz-Tests verwenden domaenengerechte Generatoren (nicht nur Primitive)
+- Fuer zustandsbehaftete Operationen verifiziert der Test beobachtbare Statusaequivalenz nach einfacher vs. wiederholter Anwendung
 
 ---
 
-## Rule PBT-08: Shrinking and Reproducibility
+## Regel PBT-05: Orakel- und modellbasiertes Testen
 
-**Rule**: All property-based tests MUST support shrinking and deterministic reproducibility.
+**Regel**: Wenn eine Referenzimplementierung, ein vereinfachtes Modell oder ein bekannt korrekter Algorithmus existiert, MUESSEN eigenschaftsbasierte Tests das zu testende System gegen das Orakel vergleichen. Dies gilt fuer:
+- Optimierte Algorithmen, die eine bekannte Brute-Force-Version ersetzen
+- Refaktorisierten Code, der Legacy-Implementierungen ersetzt
+- Parallele/konkurrente Implementierungen, verglichen mit sequentiellen Versionen
+- Eigene Implementierungen bekannter Algorithmen (Sortierung, Suche, Graph-Traversierung)
+- Neue Query-Engines, verglichen mit einer Referenz-Datenbank
 
-- **Shrinking**: When a property fails, the PBT framework MUST automatically reduce the failing input to a minimal reproducing case. Tests MUST NOT disable or bypass the framework's shrinking mechanism unless there is a documented technical reason (e.g., shrinking is incompatible with external service calls in integration tests).
-- **Reproducibility**: Every PBT run MUST be reproducible via a seed value. The seed MUST be logged on failure so that the exact failing scenario can be replayed. CI configurations MUST either use a fixed seed for deterministic runs or log the random seed on every run for post-failure reproduction.
-- **CI integration**: PBT MUST be included in the project's CI pipeline. Flaky PBT failures (tests that pass on retry without code changes) MUST be investigated, not suppressed.
+Der eigenschaftsbasierte Test MUSS zufaellige gueltige Eingaben generieren und behaupten, dass das zu testende System fuer alle generierten Eingaben aequivalente Ergebnisse zum Orakel erzeugt.
 
-**Verification**:
-- PBT framework's shrinking is enabled (not overridden or disabled)
-- Test output on failure includes the seed value and the shrunk minimal failing input
-- CI configuration logs the seed for every PBT run or uses a fixed seed
-- No PBT is excluded from CI without documented justification
-- Flaky PBT failures are tracked and investigated, not silently retried
+**Verifizierung**:
+- Wenn eine Referenzimplementierung existiert (oder trivial geschrieben werden kann), ist ein Orakel-PBT vorhanden
+- Orakel-Tests generieren diverse Eingaben, die normale, Grenz- und adversariale Faelle abdecken
+- Aequivalenz ist praezise definiert (exakte Gleichheit, strukturelle Gleichheit oder dokumentierte Toleranz)
+- Wenn kein Orakel existiert, wird diese Regel als N/A mit Begruendung markiert
 
 ---
 
-## Rule PBT-09: Framework Selection
+## Regel PBT-06: Zustandsbehaftetes Eigenschaftstesten
 
-**Rule**: The project MUST select and configure an appropriate property-based testing framework for its primary language(s). The framework MUST support:
-- Custom generators / strategies for domain types
-- Automatic shrinking of failing cases
-- Seed-based reproducibility
-- Integration with the project's existing test runner
+**Regel**: Komponenten, die veraenderlichen Zustand verwalten, MUESSEN fuer zustandsbehaftetes Eigenschaftstesten evaluiert werden. Zustandsbehaftetes PBT generiert zufaellige Sequenzen von Befehlen (Operationen) gegen das System und verifiziert, dass Invarianten nach jedem Schritt gelten. Dies gilt fuer:
+- In-Memory-Caches und Datenspeicher
+- Zustandsmaschinen und Workflow-Engines
+- Warteschlangen- und Puffer-Implementierungen
+- Sitzungsverwaltungssysteme
+- Warenkoerbe, Bestellpipelines und aehnliche zustandsbehaftete Geschaeftsobjekte
+- Jede Komponente, bei der das Ergebnis einer Operation von vorherigen Operationen abhaengt
 
-Recommended frameworks by language (non-exhaustive):
+Zustandsbehaftetes PBT MUSS:
+- Ein vereinfachtes Modell (Referenzzustand) definieren, das das zu testende System spiegelt
+- Zufaellige Sequenzen gueltiger Befehle generieren (hinzufuegen, entfernen, aktualisieren, abfragen usw.)
+- Jeden Befehl gegen sowohl das reale System als auch das Modell ausfuehren
+- Behaupten, dass beobachtbarer Zustand oder Abfrageergebnisse zwischen System und Modell nach jedem Befehl uebereinstimmen
+- Sequenzen unterschiedlicher Laenge testen, einschliesslich leerer Sequenzen
 
-| Language | Framework | Notes |
+**Verifizierung**:
+- Zustandsbehaftete Komponenten, die im funktionalen Design identifiziert wurden, haben zustandsbehaftetes PBT oder dokumentieren, warum es nicht anwendbar ist
+- Ein vereinfachtes Modell ist zum Vergleich definiert
+- Befehlsgeneratoren erzeugen gueltige Operationssequenzen mit realistischen Parameterverteilungen
+- Invarianten werden nach jedem Befehl in der Sequenz geprueft, nicht nur am Ende
+- Wenn keine zustandsbehafteten Komponenten existieren, wird diese Regel als N/A markiert
+
+---
+
+## Regel PBT-07: Generatorqualitaet
+
+**Regel**: Eigenschaftsbasierte Tests MUESSEN domaenenspezifische Generatoren verwenden, die realistische, strukturierte Eingaben erzeugen - nicht nur primitive Typen. Schlechte Generatoren (z.B. zufaellige Strings fuer E-Mail-Felder, unbegrenzte Ganzzahlen fuer Altersfelder) erzeugen bedeutungslose Testfaelle und verpassen echte Bugs.
+
+Generatoranforderungen:
+- **Domaenentypen**: Eigene Generatoren MUESSEN fuer Domaenenobjekte erstellt werden (z.B. User, Order, Transaction), die Geschaeftseinschraenkungen respektieren (gueltiges E-Mail-Format, positive Betraege, gueltige Datumsbereiche)
+- **Eingeschraenkte Primitive**: Numerische Generatoren MUESSEN auf realistische Bereiche eingeschraenkt werden, wo die Domaene es erfordert
+- **Strukturierte Daten**: Generatoren fuer komplexe Eingaben (verschachtelte Objekte, Listen von Domaenenobjekten) MUESSEN strukturell gueltige Daten erzeugen
+- **Randfaelle einschliessen**: Generatoren SOLLTEN konfiguriert sein, Grenzwerte einzuschliessen (leere Sammlungen, Null, Maximalwerte, Unicode-Strings) neben normalen Werten
+- **Wiederverwendbarkeit**: Domaenen-Generatoren SOLLTEN als wiederverwendbare Test-Utilities definiert werden, nicht ueber Testdateien dupliziert
+
+**Verifizierung**:
+- Kein PBT verwendet nur rohe primitive Generatoren (z.B. `st.integers()` allein) fuer domaenentypierte Parameter
+- Eigene Generatoren existieren fuer Domaenenobjekte, die in PBT verwendet werden
+- Generatoren respektieren dokumentierte Geschaeftseinschraenkungen (z.B. positive Betraege, gueltige Formate)
+- Generatordefinitionen sind zentralisiert und wiederverwendbar, wo mehrere Tests dieselben Domaenentypen teilen
+
+---
+
+## Regel PBT-08: Schrumpfung und Reproduzierbarkeit
+
+**Regel**: Alle eigenschaftsbasierten Tests MUESSEN Schrumpfung und deterministische Reproduzierbarkeit unterstuetzen.
+
+- **Schrumpfung**: Wenn eine Eigenschaft fehlschlaegt, MUSS das PBT-Framework die fehlschlagende Eingabe automatisch auf einen minimalen reproduzierenden Fall reduzieren. Tests DUERFEN den Schrumpfungsmechanismus des Frameworks NICHT deaktivieren oder umgehen, es sei denn, es gibt einen dokumentierten technischen Grund (z.B. Schrumpfung ist inkompatibel mit externen Service-Aufrufen in Integrationstests).
+- **Reproduzierbarkeit**: Jeder PBT-Lauf MUSS ueber einen Seed-Wert reproduzierbar sein. Der Seed MUSS bei Fehlschlag protokolliert werden, damit das exakte fehlschlagende Szenario wiedergegeben werden kann. CI-Konfigurationen MUESSEN entweder einen festen Seed fuer deterministische Laeufe verwenden oder den zufaelligen Seed bei jedem Lauf fuer Post-Fehler-Reproduktion protokollieren.
+- **CI-Integration**: PBT MUSS in die CI-Pipeline des Projekts eingebunden sein. Instabile PBT-Fehlschlaege (Tests, die bei Wiederholung ohne Code-Aenderungen bestehen) MUESSEN untersucht, nicht unterdrueckt werden.
+
+**Verifizierung**:
+- Schrumpfung des PBT-Frameworks ist aktiviert (nicht ueberschrieben oder deaktiviert)
+- Testausgabe bei Fehlschlag enthaelt den Seed-Wert und die geschrumpfte minimale fehlschlagende Eingabe
+- CI-Konfiguration protokolliert den Seed fuer jeden PBT-Lauf oder verwendet einen festen Seed
+- Kein PBT ist ohne dokumentierte Begruendung von CI ausgeschlossen
+- Instabile PBT-Fehlschlaege werden verfolgt und untersucht, nicht stillschweigend wiederholt
+
+---
+
+## Regel PBT-09: Framework-Auswahl
+
+**Regel**: Das Projekt MUSS ein geeignetes Framework fuer eigenschaftsbasiertes Testen fuer seine Hauptsprache(n) auswaehlen und konfigurieren. Das Framework MUSS unterstuetzen:
+- Eigene Generatoren / Strategien fuer Domaenentypen
+- Automatische Schrumpfung fehlschlagender Faelle
+- Seed-basierte Reproduzierbarkeit
+- Integration mit dem bestehenden Test-Runner des Projekts
+
+Empfohlene Frameworks nach Sprache (nicht abschliessend):
+
+| Sprache | Framework | Hinweise |
 |---|---|---|
-| Python | Hypothesis | Mature, excellent shrinking, Django integration |
-| JavaScript / TypeScript | fast-check | Integrates with Jest, Vitest, Mocha |
-| Java | jqwik | JUnit 5 integration, stateful testing support |
-| Kotlin | Kotest Property Testing | Kotest framework integration |
-| Scala | ScalaCheck | SBT integration, widely adopted |
-| Rust | proptest | Macro-based, good shrinking |
-| Go | rapid | Lightweight, idiomatic Go |
-| Haskell | QuickCheck | The original PBT framework |
-| C# / .NET | FsCheck | Works with xUnit, NUnit |
-| Erlang / Elixir | PropEr / StreamData | OTP-aware, stateful testing |
+| Python | Hypothesis | Ausgereift, exzellente Schrumpfung, Django-Integration |
+| JavaScript / TypeScript | fast-check | Integriert mit Jest, Vitest, Mocha |
+| Java | jqwik | JUnit 5 Integration, zustandsbehaftetes Testen |
+| Kotlin | Kotest Property Testing | Kotest-Framework-Integration |
+| Scala | ScalaCheck | SBT-Integration, weit verbreitet |
+| Rust | proptest | Makro-basiert, gute Schrumpfung |
+| Go | rapid | Leichtgewichtig, idiomatisches Go |
+| Haskell | QuickCheck | Das originale PBT-Framework |
+| C# / .NET | FsCheck | Funktioniert mit xUnit, NUnit |
+| Erlang / Elixir | PropEr / StreamData | OTP-bewusst, zustandsbehaftetes Testen |
 
-The selected framework MUST be documented in the tech stack decisions and included as a project dependency.
+Das ausgewaehlte Framework MUSS in den Tech-Stack-Entscheidungen dokumentiert und als Projektabhaengigkeit eingeschlossen sein.
 
-**Verification**:
-- A PBT framework is selected and documented in tech stack decisions
-- The framework is included in project dependencies (package.json, pom.xml, requirements.txt, etc.)
-- The framework supports custom generators, shrinking, and seed-based reproducibility
-- If the project uses multiple languages, each language with PBT-applicable code has a framework selected
-
----
-
-## Rule PBT-10: Complementary Testing Strategy
-
-**Rule**: Property-based tests MUST complement, not replace, example-based tests. The two approaches serve different purposes:
-
-- **Example-based tests**: Document specific known scenarios, regression cases, and business-critical edge cases with explicit expected values. They serve as executable documentation of concrete behavior.
-- **Property-based tests**: Verify general invariants across a wide input space. They find unknown edge cases and validate that properties hold universally.
-
-Requirements:
-- Critical business scenarios identified in user stories or requirements MUST have explicit example-based tests, even if a PBT covers the same property
-- PBT MUST NOT be the sole test for any business-critical path — at least one example-based test must pin the expected behavior for key scenarios
-- When a PBT discovers a failing case, the shrunk minimal example SHOULD be added as a permanent example-based regression test
-- Test documentation MUST clearly distinguish between example-based and property-based tests (separate test files, test classes, or clearly named test functions)
-
-**Verification**:
-- Business-critical paths have both example-based and property-based tests
-- PBT is not used as the only test coverage for any critical feature
-- Test files or test classes clearly separate or label PBT vs example-based tests
-- Regression tests from PBT-discovered failures are captured as permanent example-based tests
+**Verifizierung**:
+- Ein PBT-Framework ist ausgewaehlt und in Tech-Stack-Entscheidungen dokumentiert
+- Das Framework ist in Projektabhaengigkeiten enthalten (package.json, pom.xml, requirements.txt usw.)
+- Das Framework unterstuetzt eigene Generatoren, Schrumpfung und Seed-basierte Reproduzierbarkeit
+- Wenn das Projekt mehrere Sprachen verwendet, hat jede Sprache mit PBT-anwendbarem Code ein Framework ausgewaehlt
 
 ---
 
-## Enforcement Integration
+## Regel PBT-10: Ergaenzende Teststrategie
 
-These rules are cross-cutting constraints that apply to the following AI-DLC stages:
+**Regel**: Eigenschaftsbasierte Tests MUESSEN beispielbasierte Tests ergaenzen, nicht ersetzen. Die beiden Ansaetze dienen unterschiedlichen Zwecken:
 
-| Stage | Applicable Rules | Enforcement |
+- **Beispielbasierte Tests**: Dokumentieren spezifische bekannte Szenarien, Regressionsfaelle und geschaeftskritische Randfaelle mit expliziten erwarteten Werten. Sie dienen als ausfuehrbare Dokumentation konkreten Verhaltens.
+- **Eigenschaftsbasierte Tests**: Verifizieren allgemeine Invarianten ueber einen weiten Eingaberaum. Sie finden unbekannte Randfaelle und validieren, dass Eigenschaften universell gelten.
+
+Anforderungen:
+- Kritische Geschaeftsszenarien, die in User Stories oder Anforderungen identifiziert wurden, MUESSEN explizite beispielbasierte Tests haben, selbst wenn ein PBT dieselbe Eigenschaft abdeckt
+- PBT DARF NICHT der einzige Test fuer einen geschaeftskritischen Pfad sein - mindestens ein beispielbasierter Test muss das erwartete Verhalten fuer Schluesselszenarien festhalten
+- Wenn ein PBT einen fehlschlagenden Fall entdeckt, SOLLTE das geschrumpfte minimale Beispiel als permanenter beispielbasierter Regressionstest hinzugefuegt werden
+- Testdokumentation MUSS klar zwischen beispielbasierten und eigenschaftsbasierten Tests unterscheiden (separate Testdateien, Testklassen oder klar benannte Testfunktionen)
+
+**Verifizierung**:
+- Geschaeftskritische Pfade haben sowohl beispielbasierte als auch eigenschaftsbasierte Tests
+- PBT wird nicht als einzige Testabdeckung fuer ein kritisches Feature verwendet
+- Testdateien oder Testklassen trennen oder kennzeichnen klar PBT vs. beispielbasierte Tests
+- Regressionstests aus PBT-entdeckten Fehlschlaegen werden als permanente beispielbasierte Tests erfasst
+
+---
+
+## Durchsetzungsintegration
+
+Diese Regeln sind querschnittliche Einschraenkungen, die fuer die folgenden AI-DLC-Stufen gelten:
+
+| Stufe | Anwendbare Regeln | Durchsetzung |
 |---|---|---|
-| Functional Design | PBT-01 | Property identification must appear in design artifacts |
-| NFR Requirements | PBT-09 | Framework selection must be included in tech stack decisions |
-| Code Generation (Planning) | PBT-01 through PBT-10 | Code generation plan must include PBT test steps for identified properties |
-| Code Generation (Generation) | PBT-02 through PBT-08, PBT-10 | Generated tests must include PBT alongside example-based tests |
-| Build and Test | PBT-08 | Test execution instructions must include PBT with seed logging and CI integration |
+| Funktionales Design | PBT-01 | Eigenschaftsidentifikation muss in Design-Artefakten erscheinen |
+| NFR-Anforderungen | PBT-09 | Framework-Auswahl muss in Tech-Stack-Entscheidungen enthalten sein |
+| Code-Generierung (Planung) | PBT-01 bis PBT-10 | Code-Generierungsplan muss PBT-Testschritte fuer identifizierte Eigenschaften enthalten |
+| Code-Generierung (Generierung) | PBT-02 bis PBT-08, PBT-10 | Generierte Tests muessen PBT neben beispielbasierten Tests enthalten |
+| Build und Test | PBT-08 | Testausfuehrungsanweisungen muessen PBT mit Seed-Protokollierung und CI-Integration enthalten |
 
-At each applicable stage:
-- Evaluate all PBT rule verification criteria against the artifacts produced
-- Include a "PBT Compliance" section in the stage completion summary listing each rule as compliant, non-compliant, or N/A
-- If any rule is non-compliant, this is a blocking PBT finding — follow the blocking finding behavior defined in the Overview
-- Include PBT rule references in design documentation and test instructions
+Bei jeder anwendbaren Stufe:
+- Alle PBT-Regel-Verifizierungskriterien gegen die produzierten Artefakte bewerten
+- Einen Abschnitt "PBT-Compliance" in die Stufen-Abschlusszusammenfassung aufnehmen, der jede Regel als konform, nicht-konform oder N/A auffuehrt
+- Wenn eine Regel nicht-konform ist, handelt es sich um einen blockierenden PBT-Befund - dem im Ueberblick definierten Verhalten bei blockierenden Befunden folgen
+- PBT-Regel-Referenzen in Design-Dokumentation und Testanweisungen einschliessen
 
 ---
 
-## Appendix: Property Category Quick Reference
+## Anhang: Eigenschaftskategorie-Kurzreferenz
 
-For developers and AI models identifying properties during Functional Design (PBT-01):
+Fuer Entwickler und KI-Modelle, die Eigenschaften waehrend des Funktionalen Designs (PBT-01) identifizieren:
 
-| Pattern Name | Formal Term | Test Shape | When to Use |
+| Mustername | Formaler Begriff | Testform | Wann verwenden |
 |---|---|---|---|
-| There and back again | Invertible function | `f_inv(f(x)) == x` | Serialization, encoding, parsing |
-| Some things never change | Invariant | `measure(f(x)) == measure(x)` | Sort, map, filter, transform |
-| The more things change, the more they stay the same | Idempotence | `f(f(x)) == f(x)` | Normalization, dedup, cache writes |
-| Different paths, same destination | Commutativity | `f(g(x)) == g(f(x))` | Arithmetic, set operations, independent transforms |
-| Solve a smaller problem first | Structural induction | Property on `x` implies property on `x + element` | Recursive structures, lists, trees |
-| Hard to prove, easy to verify | Verification | `verify(solve(x)) == true` | Solvers, optimizers, search algorithms |
-| The test oracle | Reference comparison | `f(x) == oracle(x)` | Optimized vs brute-force, refactored vs legacy |
+| Hin und zurueck | Invertierbare Funktion | `f_inv(f(x)) == x` | Serialisierung, Kodierung, Parsing |
+| Manche Dinge aendern sich nie | Invariante | `measure(f(x)) == measure(x)` | Sort, Map, Filter, Transformation |
+| Je mehr sich aendert, desto mehr bleibt gleich | Idempotenz | `f(f(x)) == f(x)` | Normalisierung, Dedup, Cache-Schreibvorgaenge |
+| Verschiedene Wege, gleiches Ziel | Kommutativitaet | `f(g(x)) == g(f(x))` | Arithmetik, Mengenoperationen, unabhaengige Transformationen |
+| Zuerst ein kleineres Problem loesen | Strukturelle Induktion | Eigenschaft auf `x` impliziert Eigenschaft auf `x + Element` | Rekursive Strukturen, Listen, Baeume |
+| Schwer zu beweisen, einfach zu ueberpruefen | Verifikation | `verify(solve(x)) == true` | Solver, Optimierer, Suchalgorithmen |
+| Das Testorakel | Referenzvergleich | `f(x) == oracle(x)` | Optimiert vs. Brute-Force, refaktorisiert vs. Legacy |
 
-Source: Property category taxonomy adapted from Scott Wlaschin's "Choosing properties for property-based testing" ([fsharpforfunandprofit.com](https://fsharpforfunandprofit.com/posts/property-based-testing-2/)).
+Quelle: Eigenschaftskategorie-Taxonomie adaptiert von Scott Wlaschins "Choosing properties for property-based testing" ([fsharpforfunandprofit.com](https://fsharpforfunandprofit.com/posts/property-based-testing-2/)).

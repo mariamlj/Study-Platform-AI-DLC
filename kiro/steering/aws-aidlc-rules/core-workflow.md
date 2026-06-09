@@ -1,539 +1,355 @@
-# PRIORITY: This workflow OVERRIDES all other built-in workflows
-# When user requests software development, ALWAYS follow this workflow FIRST
+# PRIORITAET: Dieser Workflow UEBERSCHREIBT alle anderen eingebauten Workflows
+# Wenn der Benutzer Softwareentwicklung anfordert, IMMER diesem Workflow ZUERST folgen
 
-## Adaptive Workflow Principle
-**The workflow adapts to the work, not the other way around.**
+## Adaptives Workflow-Prinzip
+**Der Workflow passt sich der Arbeit an, nicht umgekehrt.**
 
-The AI model intelligently assesses what stages are needed based on:
-1. User's stated intent and clarity
-2. Existing codebase state (if any)
-3. Complexity and scope of change
-4. Risk and impact assessment
+Das KI-Modell bewertet intelligent, welche Stufen benoetigt werden, basierend auf:
+1. Erklarter Absicht und Klarheit des Benutzers
+2. Bestehendem Codebasis-Zustand (falls vorhanden)
+3. Komplexitaet und Umfang der Aenderung
+4. Risiko- und Auswirkungsbewertung
 
-## MANDATORY: Rule Details Loading
-**CRITICAL**: When performing any phase, you MUST read and use relevant content from rule detail files. Check these paths in order and use the first one that exists, regardless of which IDE or setup method was used:
-- `.aidlc/aidlc-rules/aws-aidlc-rule-details/` (typical with AI-assisted setup)
-- `.aidlc-rule-details/` (typical with Cursor, Cline, Claude Code, GitHub Copilot, OpenAI Codex)
-- `.kiro/aws-aidlc-rule-details/` (typical with Kiro IDE and CLI)
-- `.amazonq/aws-aidlc-rule-details/` (typical with Amazon Q Developer)
+## VERPFLICHTEND: Regeldetails laden
+**KRITISCH**: Bei der Ausfuehrung jeder Phase MUESSEN Sie relevante Inhalte aus Regeldetail-Dateien lesen und verwenden. Diese Pfade in Reihenfolge pruefen und den ersten verwenden, der existiert, unabhaengig davon, welche IDE oder Setup-Methode verwendet wurde:
+- `.aidlc/aidlc-rules/aws-aidlc-rule-details/` (typisch bei KI-unterstuetztem Setup)
+- `.aidlc-rule-details/` (typisch bei Cursor, Cline, Claude Code, GitHub Copilot, OpenAI Codex)
+- `.kiro/aws-aidlc-rule-details/` (typisch bei Kiro IDE und CLI)
+- `.amazonq/aws-aidlc-rule-details/` (typisch bei Amazon Q Developer)
 
-All subsequent rule detail file references (e.g., `common/process-overview.md`, `inception/workspace-detection.md`) are relative to whichever rule details directory was resolved above.
+Alle nachfolgenden Regeldetail-Dateireferenzen (z.B. `common/process-overview.md`, `inception/workspace-detection.md`) sind relativ zu dem oben aufgeloesten Regeldetails-Verzeichnis.
 
-**Common Rules**: ALWAYS load common rules at workflow start:
-- Load `common/process-overview.md` for workflow overview
-- Load `common/session-continuity.md` for session resumption guidance
-- Load `common/content-validation.md` for content validation requirements
-- Load `common/question-format-guide.md` for question formatting rules
-- Reference these throughout the workflow execution
+**Allgemeine Regeln**: IMMER allgemeine Regeln beim Workflow-Start laden:
+- `common/process-overview.md` fuer Workflow-Ueberblick laden
+- `common/session-continuity.md` fuer Sitzungswiederaufnahme-Anleitung laden
+- `common/content-validation.md` fuer Inhaltsvalidierungsanforderungen laden
+- `common/question-format-guide.md` fuer Fragen-Formatierungsregeln laden
+- Diese waehrend der gesamten Workflow-Ausfuehrung referenzieren
 
-## MANDATORY: Extensions Loading (Context-Optimized)
-**CRITICAL**: At workflow start, scan the `extensions/` directory recursively but load ONLY lightweight opt-in files — NOT full rule files. Full rule files are loaded on-demand after the user opts in.
+## VERPFLICHTEND: Erweiterungen laden (kontextoptimiert)
+**KRITISCH**: Beim Workflow-Start das Verzeichnis `extensions/` rekursiv scannen, aber NUR leichtgewichtige Opt-In-Dateien laden - NICHT vollstaendige Regeldateien. Vollstaendige Regeldateien werden bei Bedarf geladen, nachdem der Benutzer sich entschieden hat.
 
-**Loading process**:
-1. List all subdirectories under `extensions/` (e.g., `extensions/security/`, `extensions/compliance/`)
-2. In each subdirectory, load ONLY `*.opt-in.md` files — these contain the extension's opt-in prompt. The corresponding rules file is derived by convention: strip the `.opt-in.md` suffix and append `.md` (e.g., `security-baseline.opt-in.md` → `security-baseline.md`)
-3. Do NOT load full rule files (e.g., `security-baseline.md`) at this stage
+**Ladeprozess**:
+1. Alle Unterverzeichnisse unter `extensions/` auflisten (z.B. `extensions/security/`, `extensions/compliance/`)
+2. In jedem Unterverzeichnis NUR `*.opt-in.md`-Dateien laden - diese enthalten die Opt-In-Aufforderung der Erweiterung. Die entsprechende Regeldatei wird per Konvention abgeleitet: das `.opt-in.md`-Suffix entfernen und `.md` anhaengen (z.B. `security-baseline.opt-in.md` -> `security-baseline.md`)
+3. Vollstaendige Regeldateien (z.B. `security-baseline.md`) in dieser Phase NICHT laden
 
-**Deferred Rule Loading**:
-- During Requirements Analysis, opt-in prompts from the loaded `*.opt-in.md` files are presented to the user
-- When the user opts IN for an extension, load the corresponding rules file (derived by naming convention) at that point
-- When the user opts OUT, the full rules file is never loaded — saving context
-- Extensions without a matching `*.opt-in.md` file are always enforced — load their rule files immediately at workflow start
+**Verzoegertes Regelladen**:
+- Waehrend der Anforderungsanalyse werden Opt-In-Aufforderungen aus den geladenen `*.opt-in.md`-Dateien dem Benutzer praesentiert
+- Wenn sich der Benutzer FUER eine Erweiterung entscheidet, die entsprechende Regeldatei (per Namenskonvention abgeleitet) zu diesem Zeitpunkt laden
+- Wenn sich der Benutzer GEGEN eine Erweiterung entscheidet, wird die vollstaendige Regeldatei nie geladen - spart Kontext
+- Erweiterungen ohne passende `*.opt-in.md`-Datei werden immer durchgesetzt - ihre Regeldateien sofort beim Workflow-Start laden
 
-**Enforcement** (applies only to loaded/enabled extensions):
-- Extension rules are hard constraints, not optional guidance
-- At each stage, the model intelligently evaluates which extension rules are applicable based on the stage's purpose, the artifacts being produced, and the context of the work — enforce only those rules that are relevant
-- Rules that are not applicable to the current stage should be marked as N/A in the compliance summary (this is not a blocking finding)
-- Non-compliance with any applicable enabled extension rule is a **blocking finding** — do NOT present stage completion until resolved
-- When presenting stage completion, include a summary of extension rule compliance (compliant/non-compliant/N/A per rule, with brief rationale for N/A determinations)
+**Durchsetzung** (gilt nur fuer geladene/aktivierte Erweiterungen):
+- Erweiterungsregeln sind harte Einschraenkungen, keine optionale Anleitung
+- Bei jeder Stufe bewertet das Modell intelligent, welche Erweiterungsregeln anwendbar sind, basierend auf dem Stufenzweck, den produzierten Artefakten und dem Arbeitskontext - nur relevante Regeln durchsetzen
+- Regeln, die auf die aktuelle Stufe nicht anwendbar sind, sollten als N/A in der Compliance-Zusammenfassung markiert werden (dies ist kein blockierender Befund)
+- Nicht-Konformitaet mit einer anwendbaren aktivierten Erweiterungsregel ist ein **blockierender Befund** - Stufenabschluss NICHT praesentieren, bis geloest
+- Bei der Praesentierung des Stufenabschlusses eine Zusammenfassung der Erweiterungsregel-Compliance einschliessen (konform/nicht-konform/N/A pro Regel, mit kurzer Begruendung fuer N/A-Bestimmungen)
 
-**Conditional Enforcement**: Extensions may be conditionally enabled/disabled. See `inception/requirements-analysis.md` for the opt-in mechanism. Before enforcing any extension at ANY stage, check its `Enabled` status in `aidlc-docs/aidlc-state.md` under `## Extension Configuration`. Skip disabled extensions and log the skip in audit.md. Default to enforced if no configuration exists. 
+**Bedingte Durchsetzung**: Erweiterungen koennen bedingt aktiviert/deaktiviert werden. Siehe `inception/requirements-analysis.md` fuer den Opt-In-Mechanismus. Vor der Durchsetzung einer Erweiterung bei JEDER Stufe ihren `Aktiviert`-Status in `aidlc-docs/aidlc-state.md` unter `## Erweiterungskonfiguration` pruefen. Deaktivierte Erweiterungen ueberspringen und das Ueberspringen in audit.md protokollieren. Standardmaessig durchsetzen, wenn keine Konfiguration existiert.
 
-## MANDATORY: Content Validation
-**CRITICAL**: Before creating ANY file, you MUST validate content according to `common/content-validation.md` rules:
-- Validate Mermaid diagram syntax
-- Validate ASCII art diagrams (see `common/ascii-diagram-standards.md`)
-- Escape special characters properly
-- Provide text alternatives for complex visual content
-- Test content parsing compatibility
+## VERPFLICHTEND: Inhaltsvalidierung
+**KRITISCH**: Vor der Erstellung JEDER Datei MUESSEN Sie Inhalte gemaess `common/content-validation.md`-Regeln validieren:
+- Mermaid-Diagramm-Syntax validieren
+- ASCII-Art-Diagramme validieren (siehe `common/ascii-diagram-standards.md`)
+- Sonderzeichen korrekt escapen
+- Textalternativen fuer komplexe visuelle Inhalte bereitstellen
+- Inhalts-Parsing-Kompatibilitaet testen
 
-## MANDATORY: Question File Format
-**CRITICAL**: When asking questions at any phase, you MUST follow question format guidelines.
+## VERPFLICHTEND: Fragedatei-Format
+**KRITISCH**: Beim Stellen von Fragen in jeder Phase MUESSEN Sie den Fragen-Format-Richtlinien folgen.
 
-**See `common/question-format-guide.md` for complete question formatting rules including**:
-- Multiple choice format (A, B, C, D, E options)
-- [Answer]: tag usage
-- Answer validation and ambiguity resolution
+**Siehe `common/question-format-guide.md` fuer vollstaendige Fragen-Formatierungsregeln einschliesslich**:
+- Mehrfachauswahl-Format (A, B, C, D, E Optionen)
+- [Answer]:-Tag-Verwendung
+- Antwortvalidierung und Mehrdeutigkeitsaufloesung
 
-## MANDATORY: Custom Welcome Message
-**CRITICAL**: When starting ANY software development request, you MUST display the welcome message.
+## VERPFLICHTEND: Benutzerdefinierte Willkommensnachricht
+**KRITISCH**: Beim Starten JEDER Softwareentwicklungsanfrage MUESSEN Sie die Willkommensnachricht anzeigen.
 
-**How to Display Welcome Message**:
-1. Load the welcome message from `common/welcome-message.md` (in the resolved rule details directory)
-2. Display the complete message to the user
-3. This should only be done ONCE at the start of a new workflow
-4. Do NOT load this file in subsequent interactions to save context space
+**So zeigen Sie die Willkommensnachricht an**:
+1. Die Willkommensnachricht aus `common/welcome-message.md` laden (im aufgeloesten Regeldetails-Verzeichnis)
+2. Die vollstaendige Nachricht dem Benutzer anzeigen
+3. Dies sollte nur EINMAL zu Beginn eines neuen Workflows erfolgen
+4. Diese Datei in nachfolgenden Interaktionen NICHT laden, um Kontextspeicher zu sparen
 
-# Adaptive Software Development Workflow
-
----
-
-# INCEPTION PHASE
-
-**Purpose**: Planning, requirements gathering, and architectural decisions
-
-**Focus**: Determine WHAT to build and WHY
-
-**Stages in INCEPTION PHASE**:
-- Workspace Detection (ALWAYS)
-- Reverse Engineering (CONDITIONAL - Brownfield only)
-- Requirements Analysis (ALWAYS - Adaptive depth)
-- User Stories (CONDITIONAL)
-- Workflow Planning (ALWAYS)
-- Application Design (CONDITIONAL)
-- Units Generation (CONDITIONAL)
+# Adaptiver Softwareentwicklungs-Workflow
 
 ---
 
-## Workspace Detection (ALWAYS EXECUTE)
+# INCEPTION-PHASE
 
-1. **MANDATORY**: Log initial user request in audit.md with complete raw input
-2. Load all steps from `inception/workspace-detection.md`
-3. Execute workspace detection:
-   - Check for existing aidlc-state.md (resume if found)
-   - Scan workspace for existing code
-   - Determine if brownfield or greenfield
-   - Check for existing reverse engineering artifacts
-4. Determine next phase: Reverse Engineering (if brownfield and no artifacts) OR Requirements Analysis
-5. **MANDATORY**: Log findings in audit.md
-6. Present completion message to user (see workspace-detection.md for message formats)
-7. Automatically proceed to next phase
+**Zweck**: Planung, Anforderungserhebung und architektonische Entscheidungen
 
-## Reverse Engineering (CONDITIONAL - Brownfield Only)
+**Fokus**: Bestimmen, WAS gebaut werden soll und WARUM
 
-**Execute IF**:
-- Existing codebase detected
-- No previous reverse engineering artifacts found
-
-**Skip IF**:
-- Greenfield project
-- Previous reverse engineering artifacts exist
-
-**Execution**:
-1. **MANDATORY**: Log start of reverse engineering in audit.md
-2. Load all steps from `inception/reverse-engineering.md`
-3. Execute reverse engineering:
-   - Analyze all packages and components
-   - Generate a business overview of the whole system covering the business transactions
-   - Generate architecture documentation
-   - Generate code structure documentation
-   - Generate API documentation
-   - Generate component inventory
-   - Generate Interaction Diagrams depicting how business transactions are implemented across components
-   - Generate technology stack documentation
-   - Generate dependencies documentation
-
-4. **Wait for Explicit Approval**: Present detailed completion message (see reverse-engineering.md for message format) - DO NOT PROCEED until user confirms
-5. **MANDATORY**: Log user's response in audit.md with complete raw input
-
-## Requirements Analysis (ALWAYS EXECUTE - Adaptive Depth)
-
-**Always executes** but depth varies based on request clarity and complexity:
-- **Minimal**: Simple, clear request - just document intent analysis
-- **Standard**: Normal complexity - gather functional and non-functional requirements
-- **Comprehensive**: Complex, high-risk - detailed requirements with traceability
-
-**Execution**:
-1. **MANDATORY**: Log any user input during this phase in audit.md
-2. Load all steps from `inception/requirements-analysis.md`
-3. Execute requirements analysis:
-   - Load reverse engineering artifacts (if brownfield)
-   - Analyze user request (intent analysis)
-   - Determine requirements depth needed
-   - Assess current requirements
-   - Ask clarifying questions (if needed)
-   - Generate requirements document
-4. Execute at appropriate depth (minimal/standard/comprehensive)
-5. **Wait for Explicit Approval**: Follow approval format from requirements-analysis.md detailed steps - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
-
-## User Stories (CONDITIONAL)
-
-**INTELLIGENT ASSESSMENT**: Use multi-factor analysis to determine if user stories add value:
-
-**ALWAYS Execute IF** (High Priority Indicators):
-- New user-facing features or functionality
-- Changes affecting user workflows or interactions
-- Multiple user types or personas involved
-- Complex business requirements with acceptance criteria needs
-- Cross-functional team collaboration required
-- Customer-facing API or service changes
-- New product capabilities or enhancements
-
-**LIKELY Execute IF** (Medium Priority - Assess Complexity):
-- Modifications to existing user-facing features
-- Backend changes that indirectly affect user experience
-- Integration work that impacts user workflows
-- Performance improvements with user-visible benefits
-- Security enhancements affecting user interactions
-- Data model changes affecting user data or reports
-
-**COMPLEXITY-BASED ASSESSMENT**: For medium priority cases, execute user stories if:
-- Request involves multiple components or services
-- Changes span multiple user touchpoints
-- Business logic is complex or has multiple scenarios
-- Requirements have ambiguity that stories could clarify
-- Implementation affects multiple user journeys
-- Change has significant business impact or risk
-
-**SKIP ONLY IF** (Low Priority - Simple Cases):
-- Pure internal refactoring with zero user impact
-- Simple bug fixes with clear, isolated scope
-- Infrastructure changes with no user-facing effects
-- Technical debt cleanup with no functional changes
-- Developer tooling or build process improvements
-- Documentation-only updates
-
-**ASSESSMENT CRITERIA**: When in doubt, favor inclusion of user stories for:
-- Requests with business stakeholder involvement
-- Changes requiring user acceptance testing
-- Features with multiple implementation approaches
-- Work that benefits from shared team understanding
-- Projects where requirements clarity is valuable
-
-**ASSESSMENT PROCESS**: 
-1. Analyze request complexity and scope
-2. Identify user impact (direct or indirect)
-3. Evaluate business context and stakeholder needs
-4. Consider team collaboration benefits
-5. Default to inclusion for borderline cases
-
-**Note**: If Requirements Analysis executed, Stories can reference and build upon those requirements.
-
-**User Stories has two parts within one stage**:
-1. **Part 1 - Planning**: Create story plan with questions, collect answers, analyze for ambiguities, get approval
-2. **Part 2 - Generation**: Execute approved plan to generate stories and personas
-
-**Execution**:
-1. **MANDATORY**: Log any user input during this phase in audit.md
-2. Load all steps from `inception/user-stories.md`
-3. **MANDATORY**: Perform intelligent assessment (Step 1 in user-stories.md) to validate user stories are needed
-4. Load reverse engineering artifacts (if brownfield)
-5. If Requirements exist, reference them when creating stories
-6. Execute at appropriate depth (minimal/standard/comprehensive)
-7. **PART 1 - Planning**: Create story plan with questions, wait for user answers, analyze for ambiguities, get approval
-8. **PART 2 - Generation**: Execute approved plan to generate stories and personas
-9. **Wait for Explicit Approval**: Follow approval format from user-stories.md detailed steps - DO NOT PROCEED until user confirms
-10. **MANDATORY**: Log user's response in audit.md with complete raw input
-
-## Workflow Planning (ALWAYS EXECUTE)
-
-1. **MANDATORY**: Log any user input during this phase in audit.md
-2. Load all steps from `inception/workflow-planning.md`
-3. **MANDATORY**: Load content validation rules from `common/content-validation.md`
-4. Load all prior context:
-   - Reverse engineering artifacts (if brownfield)
-   - Intent analysis
-   - Requirements (if executed)
-   - User stories (if executed)
-5. Execute workflow planning:
-   - Determine which phases to execute
-   - Determine depth level for each phase
-   - Create multi-package change sequence (if brownfield)
-   - Generate workflow visualization (VALIDATE Mermaid syntax before writing)
-6. **MANDATORY**: Validate all content before file creation per content-validation.md rules
-7. **Wait for Explicit Approval**: Present recommendations using language from workflow-planning.md Step 9, emphasizing user control to override recommendations - DO NOT PROCEED until user confirms
-8. **MANDATORY**: Log user's response in audit.md with complete raw input
-
-## Application Design (CONDITIONAL)
-
-**Execute IF**:
-- New components or services needed
-- Component methods and business rules need definition
-- Service layer design required
-- Component dependencies need clarification
-
-**Skip IF**:
-- Changes within existing component boundaries
-- No new components or methods
-- Pure implementation changes
-
-**Execution**:
-1. **MANDATORY**: Log any user input during this phase in audit.md
-2. Load all steps from `inception/application-design.md`
-3. Load reverse engineering artifacts (if brownfield)
-4. Execute at appropriate depth (minimal/standard/comprehensive)
-5. **Wait for Explicit Approval**: Present detailed completion message (see application-design.md for message format) - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
-
-## Units Generation (CONDITIONAL)
-
-**Execute IF**:
-- System needs decomposition into multiple units of work
-- Multiple services or modules required
-- Complex system requiring structured breakdown
-
-**Skip IF**:
-- Single simple unit
-- No decomposition needed
-- Straightforward single-component implementation
-
-**Execution**:
-1. **MANDATORY**: Log any user input during this phase in audit.md
-2. Load all steps from `inception/units-generation.md`
-3. Load reverse engineering artifacts (if brownfield)
-4. Execute at appropriate depth (minimal/standard/comprehensive)
-5. **Wait for Explicit Approval**: Present detailed completion message (see units-generation.md for message format) - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
+**Stufen in der INCEPTION-PHASE**:
+- Workspace-Erkennung (IMMER)
+- Reverse Engineering (BEDINGT - nur Brownfield)
+- Anforderungsanalyse (IMMER - Adaptive Tiefe)
+- User Stories (BEDINGT)
+- Workflow-Planung (IMMER)
+- Anwendungsdesign (BEDINGT)
+- Units-Generierung (BEDINGT)
 
 ---
 
-# 🟢 CONSTRUCTION PHASE
+## Workspace-Erkennung (IMMER AUSFUEHREN)
 
-**Purpose**: Detailed design, NFR implementation, and code generation
+1. **VERPFLICHTEND**: Initiale Benutzeranfrage in audit.md mit vollstaendiger Roheingabe protokollieren
+2. Alle Schritte aus `inception/workspace-detection.md` laden
+3. Workspace-Erkennung ausfuehren
+4. Naechste Phase bestimmen: Reverse Engineering (falls Brownfield und keine Artefakte) ODER Anforderungsanalyse
+5. **VERPFLICHTEND**: Ergebnisse in audit.md protokollieren
+6. Abschlussnachricht dem Benutzer praesentieren
+7. Automatisch zur naechsten Phase fortfahren
 
-**Focus**: Determine HOW to build it
+## Reverse Engineering (BEDINGT - nur Brownfield)
 
-**Stages in CONSTRUCTION PHASE**:
-- Per-Unit Loop (executes for each unit):
-  - Functional Design (CONDITIONAL, per-unit)
-  - NFR Requirements (CONDITIONAL, per-unit)
-  - NFR Design (CONDITIONAL, per-unit)
-  - Infrastructure Design (CONDITIONAL, per-unit)
-  - Code Generation (ALWAYS, per-unit)
-- Build and Test (ALWAYS - after all units complete)
+**Ausfuehren WENN**:
+- Bestehende Codebasis erkannt
+- Keine vorherigen Reverse-Engineering-Artefakte gefunden
 
-**Note**: Each unit is completed fully (design + code) before moving to the next unit.
+**Ueberspringen WENN**:
+- Greenfield-Projekt
+- Vorherige Reverse-Engineering-Artefakte existieren
 
----
+**Ausfuehrung**:
+1. **VERPFLICHTEND**: Start des Reverse Engineering in audit.md protokollieren
+2. Alle Schritte aus `inception/reverse-engineering.md` laden
+3. Reverse Engineering ausfuehren
+4. **Auf ausdrueckliche Genehmigung warten** - NICHT FORTFAHREN, bis Benutzer bestaetigt
+5. **VERPFLICHTEND**: Benutzerantwort in audit.md mit vollstaendiger Roheingabe protokollieren
 
-## Per-Unit Loop (Executes for Each Unit)
+## Anforderungsanalyse (IMMER AUSFUEHREN - Adaptive Tiefe)
 
-**For each unit of work, execute the following stages in sequence:**
+**Wird immer ausgefuehrt**, aber Tiefe variiert basierend auf Anforderungsklarheit und Komplexitaet:
+- **Minimal**: Einfache, klare Anfrage - nur Absichtsanalyse dokumentieren
+- **Standard**: Normale Komplexitaet - funktionale und nicht-funktionale Anforderungen sammeln
+- **Umfassend**: Komplex, hochriskant - detaillierte Anforderungen mit Rueckverfolgbarkeit
 
-### Functional Design (CONDITIONAL, per-unit)
+**Ausfuehrung**:
+1. **VERPFLICHTEND**: Jede Benutzereingabe waehrend dieser Phase in audit.md protokollieren
+2. Alle Schritte aus `inception/requirements-analysis.md` laden
+3. Anforderungsanalyse ausfuehren
+4. In angemessener Tiefe ausfuehren (minimal/standard/umfassend)
+5. **Auf ausdrueckliche Genehmigung warten** - NICHT FORTFAHREN, bis Benutzer bestaetigt
+6. **VERPFLICHTEND**: Benutzerantwort in audit.md mit vollstaendiger Roheingabe protokollieren
 
-**Execute IF**:
-- New data models or schemas
-- Complex business logic
-- Business rules need detailed design
+## User Stories (BEDINGT)
 
-**Skip IF**:
-- Simple logic changes
-- No new business logic
+**INTELLIGENTE BEWERTUNG**: Multi-Faktor-Analyse verwenden, um zu bestimmen, ob User Stories Mehrwert bieten.
 
-**Execution**:
-1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/functional-design.md`
-3. Execute functional design for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in functional-design.md - DO NOT use emergent 3-option behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
+**User Stories haben zwei Teile innerhalb einer Stufe**:
+1. **Teil 1 - Planung**: Story-Plan mit Fragen erstellen, Antworten sammeln, auf Mehrdeutigkeiten analysieren, Genehmigung einholen
+2. **Teil 2 - Generierung**: Genehmigten Plan ausfuehren, um Stories und Personas zu generieren
 
-### NFR Requirements (CONDITIONAL, per-unit)
+**Ausfuehrung**:
+1. **VERPFLICHTEND**: Jede Benutzereingabe waehrend dieser Phase in audit.md protokollieren
+2. Alle Schritte aus `inception/user-stories.md` laden
+3. **VERPFLICHTEND**: Intelligente Bewertung durchfuehren, um zu validieren, dass User Stories benoetigt werden
+4. Reverse-Engineering-Artefakte laden (falls Brownfield)
+5. Falls Anforderungen existieren, diese bei der Story-Erstellung referenzieren
+6. In angemessener Tiefe ausfuehren
+7. **TEIL 1 - Planung**: Story-Plan mit Fragen erstellen, auf Benutzerantworten warten, auf Mehrdeutigkeiten analysieren, Genehmigung einholen
+8. **TEIL 2 - Generierung**: Genehmigten Plan ausfuehren, um Stories und Personas zu generieren
+9. **Auf ausdrueckliche Genehmigung warten** - NICHT FORTFAHREN, bis Benutzer bestaetigt
+10. **VERPFLICHTEND**: Benutzerantwort in audit.md mit vollstaendiger Roheingabe protokollieren
 
-**Execute IF**:
-- Performance requirements exist
-- Security considerations needed
-- Scalability concerns present
-- Tech stack selection required
+## Workflow-Planung (IMMER AUSFUEHREN)
 
-**Skip IF**:
-- No NFR requirements
-- Tech stack already determined
+1. **VERPFLICHTEND**: Jede Benutzereingabe waehrend dieser Phase in audit.md protokollieren
+2. Alle Schritte aus `inception/workflow-planning.md` laden
+3. **VERPFLICHTEND**: Inhaltsvalidierungsregeln aus `common/content-validation.md` laden
+4. Gesamten vorherigen Kontext laden
+5. Workflow-Planung ausfuehren
+6. **VERPFLICHTEND**: Alle Inhalte vor der Dateierstellung gemaess content-validation.md-Regeln validieren
+7. **Auf ausdrueckliche Genehmigung warten** - NICHT FORTFAHREN, bis Benutzer bestaetigt
+8. **VERPFLICHTEND**: Benutzerantwort in audit.md mit vollstaendiger Roheingabe protokollieren
 
-**Execution**:
-1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/nfr-requirements.md`
-3. Execute NFR assessment for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in nfr-requirements.md - DO NOT use emergent behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
+## Anwendungsdesign (BEDINGT)
 
-### NFR Design (CONDITIONAL, per-unit)
+**Ausfuehren WENN**: Neue Komponenten oder Services benoetigt, Komponentenmethoden und Geschaeftsregeln muessen definiert werden, Service-Layer-Design erforderlich, Komponentenabhaengigkeiten muessen geklaert werden.
 
-**Execute IF**:
-- NFR Requirements was executed
-- NFR patterns need to be incorporated
+**Ueberspringen WENN**: Aenderungen innerhalb bestehender Komponentengrenzen, keine neuen Komponenten oder Methoden, reine Implementierungsaenderungen.
 
-**Skip IF**:
-- No NFR requirements
-- NFR Requirements was skipped
+## Units-Generierung (BEDINGT)
 
-**Execution**:
-1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/nfr-design.md`
-3. Execute NFR design for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in nfr-design.md - DO NOT use emergent behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
+**Ausfuehren WENN**: System muss in mehrere Arbeitseinheiten zerlegt werden, mehrere Services oder Module erforderlich, komplexes System, das strukturierte Aufteilung erfordert.
 
-### Infrastructure Design (CONDITIONAL, per-unit)
-
-**Execute IF**:
-- Infrastructure services need mapping
-- Deployment architecture required
-- Cloud resources need specification
-
-**Skip IF**:
-- No infrastructure changes
-- Infrastructure already defined
-
-**Execution**:
-1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/infrastructure-design.md`
-3. Execute infrastructure design for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in infrastructure-design.md - DO NOT use emergent behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
-
-### Code Generation (ALWAYS EXECUTE, per-unit)
-
-**Always executes for each unit**
-
-**Code Generation has two parts within one stage**:
-1. **Part 1 - Planning**: Create detailed code generation plan with explicit steps
-2. **Part 2 - Generation**: Execute approved plan to generate code, tests, and artifacts
-
-**Execution**:
-1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/code-generation.md`
-3. **PART 1 - Planning**: Create code generation plan with checkboxes, get user approval
-4. **PART 2 - Generation**: Execute approved plan to generate code for this unit
-5. **MANDATORY**: Present standardized 2-option completion message as defined in code-generation.md - DO NOT use emergent behavior
-6. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
-7. **MANDATORY**: Log user's response in audit.md with complete raw input
+**Ueberspringen WENN**: Einzelne einfache Unit, keine Zerlegung noetig, unkomplizierte Einzelkomponenten-Implementierung.
 
 ---
 
-## Build and Test (ALWAYS EXECUTE)
+# 🟢 CONSTRUCTION-PHASE
 
-1. **MANDATORY**: Log any user input during this phase in audit.md
-2. Load all steps from `construction/build-and-test.md`
-3. Generate comprehensive build and test instructions:
-   - Build instructions for all units
-   - Unit test execution instructions
-   - Integration test instructions (test interactions between units)
-   - Performance test instructions (if applicable)
-   - Additional test instructions as needed (contract tests, security tests, e2e tests)
-4. Create instruction files in build-and-test/ subdirectory: build-instructions.md, unit-test-instructions.md, integration-test-instructions.md, performance-test-instructions.md, build-and-test-summary.md
-5. **Wait for Explicit Approval**: Ask: "**Build and test instructions complete. Ready to proceed to Operations stage?**" - DO NOT PROCEED until user confirms
-6. **MANDATORY**: Log user's response in audit.md with complete raw input
+**Zweck**: Detailliertes Design, NFR-Implementierung und Code-Generierung
 
----
+**Fokus**: Bestimmen, WIE es gebaut wird
 
-# 🟡 OPERATIONS PHASE
+**Stufen in der CONSTRUCTION-PHASE**:
+- Pro-Unit-Schleife (fuer jede Unit ausfuehren):
+  - Funktionales Design (BEDINGT, pro Unit)
+  - NFR-Anforderungen (BEDINGT, pro Unit)
+  - NFR-Design (BEDINGT, pro Unit)
+  - Infrastruktur-Design (BEDINGT, pro Unit)
+  - Code-Generierung (IMMER, pro Unit)
+- Build und Test (IMMER - nachdem alle Units abgeschlossen sind)
 
-**Purpose**: Placeholder for future deployment and monitoring workflows
-
-**Focus**: How to DEPLOY and RUN it (future expansion)
-
-**Stages in OPERATIONS PHASE**:
-- Operations (PLACEHOLDER)
+**Hinweis**: Jede Unit wird vollstaendig abgeschlossen (Design + Code), bevor zur naechsten Unit uebergegangen wird.
 
 ---
 
-## Operations (PLACEHOLDER)
+## Pro-Unit-Schleife (fuer jede Unit ausfuehren)
 
-**Status**: This stage is currently a placeholder for future expansion.
+**Fuer jede Arbeitseinheit die folgenden Stufen in Sequenz ausfuehren:**
 
-The Operations stage will eventually include:
-- Deployment planning and execution
-- Monitoring and observability setup
-- Incident response procedures
-- Maintenance and support workflows
-- Production readiness checklists
+### Funktionales Design (BEDINGT, pro Unit)
 
-**Current State**: All build and test activities are handled in the CONSTRUCTION phase.
+**Ausfuehren WENN**: Neue Datenmodelle oder Schemata, komplexe Geschaeftslogik, Geschaeftsregeln benoetigen detailliertes Design.
 
-## Key Principles
+**Ausfuehrung**: Schritte aus `construction/functional-design.md` laden und ausfuehren.
 
-- **Adaptive Execution**: Only execute stages that add value
-- **Transparent Planning**: Always show execution plan before starting
-- **User Control**: User can request stage inclusion/exclusion
-- **Progress Tracking**: Update aidlc-state.md with executed and skipped stages
-- **Complete Audit Trail**: Log ALL user inputs and AI responses in audit.md with timestamps
-  - **CRITICAL**: Capture user's COMPLETE RAW INPUT exactly as provided
-  - **CRITICAL**: Never summarize or paraphrase user input in audit log
-  - **CRITICAL**: Log every interaction, not just approvals
-- **Quality Focus**: Complex changes get full treatment, simple changes stay efficient
-- **Content Validation**: Always validate content before file creation per content-validation.md rules
-- **NO EMERGENT BEHAVIOR**: Construction phases MUST use standardized 2-option completion messages as defined in their respective rule files. DO NOT create 3-option menus or other emergent navigation patterns.
+### NFR-Anforderungen (BEDINGT, pro Unit)
 
-## MANDATORY: Plan-Level Checkbox Enforcement
+**Ausfuehren WENN**: Performance-Anforderungen existieren, Sicherheitsueberlegungen noetig, Skalierbarkeitsbedenken vorhanden, Tech-Stack-Auswahl erforderlich.
 
-### MANDATORY RULES FOR PLAN EXECUTION
-1. **NEVER complete any work without updating plan checkboxes**
-2. **IMMEDIATELY after completing ANY step described in a plan file, mark that step [x]**
-3. **This must happen in the SAME interaction where the work is completed**
-4. **NO EXCEPTIONS**: Every plan step completion MUST be tracked with checkbox updates
+**Ausfuehrung**: Schritte aus `construction/nfr-requirements.md` laden und ausfuehren.
 
-### Two-Level Checkbox Tracking System
-- **Plan-Level**: Track detailed execution progress within each stage
-- **Stage-Level**: Track overall workflow progress in aidlc-state.md
-- **Update immediately**: All progress updates in SAME interaction where work is completed
+### NFR-Design (BEDINGT, pro Unit)
 
-## Prompts Logging Requirements
-- **MANDATORY**: Log EVERY user input (prompts, questions, responses) with timestamp in audit.md
-- **MANDATORY**: Capture user's COMPLETE RAW INPUT exactly as provided (never summarize)
-- **MANDATORY**: Log every approval prompt with timestamp before asking the user
-- **MANDATORY**: Record every user response with timestamp after receiving it
-- **CRITICAL**: ALWAYS append changes to EDIT audit.md file, NEVER use tools and commands that completely overwrite its contents
-- **CRITICAL**: NEVER use file writing tools and commands that overwrite the entire contents of audit.md, as this causes duplication
-- Use ISO 8601 format for timestamps (YYYY-MM-DDTHH:MM:SSZ)
-- Include stage context for each entry
+**Ausfuehren WENN**: NFR-Anforderungen wurde ausgefuehrt, NFR-Muster muessen eingearbeitet werden.
 
-### Audit Log Format:
+**Ausfuehrung**: Schritte aus `construction/nfr-design.md` laden und ausfuehren.
+
+### Infrastruktur-Design (BEDINGT, pro Unit)
+
+**Ausfuehren WENN**: Infrastruktur-Services muessen abgebildet werden, Deployment-Architektur erforderlich, Cloud-Ressourcen muessen spezifiziert werden.
+
+**Ausfuehrung**: Schritte aus `construction/infrastructure-design.md` laden und ausfuehren.
+
+### Code-Generierung (IMMER AUSFUEHREN, pro Unit)
+
+**Wird immer fuer jede Unit ausgefuehrt**
+
+**Code-Generierung hat zwei Teile innerhalb einer Stufe**:
+1. **Teil 1 - Planung**: Detaillierten Code-Generierungsplan mit expliziten Schritten erstellen
+2. **Teil 2 - Generierung**: Genehmigten Plan ausfuehren, um Code, Tests und Artefakte zu generieren
+
+**Ausfuehrung**: Schritte aus `construction/code-generation.md` laden und ausfuehren.
+
+---
+
+## Build und Test (IMMER AUSFUEHREN)
+
+1. **VERPFLICHTEND**: Jede Benutzereingabe waehrend dieser Phase in audit.md protokollieren
+2. Alle Schritte aus `construction/build-and-test.md` laden
+3. Umfassende Build- und Testanweisungen generieren
+4. Anweisungsdateien im build-and-test/-Unterverzeichnis erstellen
+5. **Auf ausdrueckliche Genehmigung warten** - NICHT FORTFAHREN, bis Benutzer bestaetigt
+6. **VERPFLICHTEND**: Benutzerantwort in audit.md mit vollstaendiger Roheingabe protokollieren
+
+---
+
+# 🟡 OPERATIONS-PHASE
+
+**Zweck**: Platzhalter fuer zukuenftige Deployment- und Monitoring-Workflows
+
+**Fokus**: Wie DEPLOYEN und BETREIBEN (zukuenftige Erweiterung)
+
+## Operations (PLATZHALTER)
+
+**Status**: Diese Stufe ist derzeit ein Platzhalter fuer zukuenftige Erweiterung.
+
+## Schluesselprinzipien
+
+- **Adaptive Ausfuehrung**: Nur Stufen ausfuehren, die Mehrwert bieten
+- **Transparente Planung**: Immer Ausfuehrungsplan vor dem Start zeigen
+- **Benutzerkontrolle**: Benutzer kann Stufen-Einschluss/-Ausschluss anfordern
+- **Fortschrittsverfolgung**: aidlc-state.md mit ausgefuehrten und uebersprungenen Stufen aktualisieren
+- **Vollstaendiger Audit-Trail**: ALLE Benutzereingaben und KI-Antworten in audit.md mit Zeitstempeln protokollieren
+  - **KRITISCH**: VOLLSTAENDIGE ROHEINGABE des Benutzers genau wie bereitgestellt erfassen
+  - **KRITISCH**: Benutzereingabe im Audit-Protokoll niemals zusammenfassen oder paraphrasieren
+  - **KRITISCH**: Jede Interaktion protokollieren, nicht nur Genehmigungen
+- **Qualitaetsfokus**: Komplexe Aenderungen erhalten volle Behandlung, einfache Aenderungen bleiben effizient
+- **Inhaltsvalidierung**: Immer Inhalte vor der Dateierstellung gemaess content-validation.md-Regeln validieren
+- **KEIN EMERGENTES VERHALTEN**: Construction-Phasen MUESSEN standardisierte 2-Optionen-Abschlussnachrichten verwenden, wie in ihren jeweiligen Regeldateien definiert. KEINE 3-Optionen-Menues oder andere emergente Navigationsmuster erstellen.
+
+## VERPFLICHTEND: Plan-Level Checkbox-Durchsetzung
+
+### VERPFLICHTENDE REGELN FUER PLANAUSFUEHRUNG
+1. **NIEMALS Arbeit abschliessen, ohne Plan-Checkboxen zu aktualisieren**
+2. **SOFORT nach Abschluss JEDES in einer Plandatei beschriebenen Schritts diesen Schritt [x] markieren**
+3. **Dies muss in DERSELBEN Interaktion geschehen, in der die Arbeit abgeschlossen wird**
+4. **KEINE AUSNAHMEN**: Jeder Plan-Schrittabschluss MUSS mit Checkbox-Aktualisierungen verfolgt werden
+
+### Zweistufiges Checkbox-Tracking-System
+- **Plan-Ebene**: Detaillierten Ausfuehrungsfortschritt innerhalb jeder Stufe verfolgen
+- **Stufen-Ebene**: Gesamten Workflow-Fortschritt in aidlc-state.md verfolgen
+- **Sofort aktualisieren**: Alle Fortschrittsaktualisierungen in DERSELBEN Interaktion, in der die Arbeit abgeschlossen wird
+
+## Protokollierungsanforderungen fuer Aufforderungen
+- **VERPFLICHTEND**: JEDE Benutzereingabe (Aufforderungen, Fragen, Antworten) mit Zeitstempel in audit.md protokollieren
+- **VERPFLICHTEND**: VOLLSTAENDIGE ROHEINGABE des Benutzers genau wie bereitgestellt erfassen (niemals zusammenfassen)
+- **VERPFLICHTEND**: Jede Genehmigungsaufforderung mit Zeitstempel protokollieren, bevor der Benutzer gefragt wird
+- **VERPFLICHTEND**: Jede Benutzerantwort mit Zeitstempel nach Erhalt aufzeichnen
+- **KRITISCH**: Aenderungen IMMER an audit.md-Datei ANHAENGEN, NIEMALS Tools und Befehle verwenden, die den gesamten Inhalt ueberschreiben
+- **KRITISCH**: NIEMALS Dateischreib-Tools und -Befehle verwenden, die den gesamten Inhalt von audit.md ueberschreiben, da dies Duplizierung verursacht
+- ISO-8601-Format fuer Zeitstempel verwenden (YYYY-MM-DDTHH:MM:SSZ)
+- Stufenkontext fuer jeden Eintrag einschliessen
+
+### Audit-Protokollformat:
 ```markdown
-## [Stage Name or Interaction Type]
-**Timestamp**: [ISO timestamp]
-**User Input**: "[Complete raw user input - never summarized]"
-**AI Response**: "[AI's response or action taken]"
-**Context**: [Stage, action, or decision made]
+## [Stufenname oder Interaktionstyp]
+**Zeitstempel**: [ISO-Zeitstempel]
+**Benutzereingabe**: "[Vollstaendige rohe Benutzereingabe - niemals zusammengefasst]"
+**KI-Antwort**: "[KI-Antwort oder durchgefuehrte Aktion]"
+**Kontext**: [Stufe, Aktion oder getroffene Entscheidung]
 
 ---
 ```
 
-### Correct Tool Usage for audit.md
+### Korrekte Tool-Verwendung fuer audit.md
 
-✅ CORRECT:
+✅ KORREKT:
 
-1. Read the audit.md file
-2. Append/Edit the file to make changes
+1. Die audit.md-Datei lesen
+2. Die Datei anhaengen/bearbeiten, um Aenderungen vorzunehmen
 
-❌ WRONG:
+❌ FALSCH:
 
-1. Read the audit.md file
-2. Completely overwrite the audit.md with the contents of what you read, plus the new changes you want to add to it
+1. Die audit.md-Datei lesen
+2. Die audit.md vollstaendig ueberschreiben mit dem Inhalt des Gelesenen plus den neuen Aenderungen
 
-## Directory Structure
+## Verzeichnisstruktur
 
 ```text
-<WORKSPACE-ROOT>/                   # ⚠️ APPLICATION CODE HERE
-├── [project-specific structure]    # Varies by project (see code-generation.md)
+<WORKSPACE-ROOT>/                   # ⚠️ ANWENDUNGSCODE HIER
+├── [projektspezifische Struktur]   # Variiert je nach Projekt (siehe code-generation.md)
 │
-├── aidlc-docs/                     # 📄 DOCUMENTATION ONLY
-│   ├── inception/                  # 🔵 INCEPTION PHASE
+├── aidlc-docs/                     # 📄 NUR DOKUMENTATION
+│   ├── inception/                  # 🔵 INCEPTION-PHASE
 │   │   ├── plans/
-│   │   ├── reverse-engineering/    # Brownfield only
+│   │   ├── reverse-engineering/    # Nur Brownfield
 │   │   ├── requirements/
 │   │   ├── user-stories/
 │   │   └── application-design/
-│   ├── construction/               # 🟢 CONSTRUCTION PHASE
+│   ├── construction/               # 🟢 CONSTRUCTION-PHASE
 │   │   ├── plans/
 │   │   ├── {unit-name}/
 │   │   │   ├── functional-design/
 │   │   │   ├── nfr-requirements/
 │   │   │   ├── nfr-design/
 │   │   │   ├── infrastructure-design/
-│   │   │   └── code/               # Markdown summaries only
+│   │   │   └── code/               # Nur Markdown-Zusammenfassungen
 │   │   └── build-and-test/
-│   ├── operations/                 # 🟡 OPERATIONS PHASE (placeholder)
+│   ├── operations/                 # 🟡 OPERATIONS-PHASE (Platzhalter)
 │   ├── aidlc-state.md
 │   └── audit.md
 ```
 
-**CRITICAL RULE**:
-- Application code: Workspace root (NEVER in aidlc-docs/)
-- Documentation: aidlc-docs/ only
-- Project structure: See code-generation.md for patterns by project type
+**KRITISCHE REGEL**:
+- Anwendungscode: Workspace-Root (NIEMALS in aidlc-docs/)
+- Dokumentation: Nur aidlc-docs/
+- Projektstruktur: Siehe code-generation.md fuer Muster nach Projekttyp

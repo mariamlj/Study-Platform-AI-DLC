@@ -1,99 +1,99 @@
-# Infrastructure Design
+# Infrastruktur-Design
 
-## Prerequisites
-- Functional Design must be complete for the unit
-- NFR Design recommended (provides logical components to map)
-- Execution plan must indicate Infrastructure Design stage should execute
+## Voraussetzungen
+- Funktionales Design muss fuer die Unit abgeschlossen sein
+- NFR-Design empfohlen (bietet logische Komponenten zum Abbilden)
+- Ausfuehrungsplan muss anzeigen, dass die Infrastruktur-Design-Stufe ausgefuehrt werden soll
 
-## Overview
-Map logical software components to actual infrastructure choices for deployment environments.
+## Ueberblick
+Logische Softwarekomponenten auf tatsaechliche Infrastrukturentscheidungen fuer Deployment-Umgebungen abbilden.
 
-## Steps to Execute
+## Auszufuehrende Schritte
 
-### Step 1: Analyze Design Artifacts
-- Read functional design from `aidlc-docs/construction/{unit-name}/functional-design/`
-- Read NFR design from `aidlc-docs/construction/{unit-name}/nfr-design/` (if exists)
-- Identify logical components needing infrastructure
+### Schritt 1: Design-Artefakte analysieren
+- Funktionales Design aus `aidlc-docs/construction/{unit-name}/functional-design/` lesen
+- NFR-Design aus `aidlc-docs/construction/{unit-name}/nfr-design/` lesen (falls vorhanden)
+- Logische Komponenten identifizieren, die Infrastruktur benoetigen
 
-### Step 2: Create Infrastructure Design Plan
-- Generate plan with checkboxes [] for infrastructure design
-- Focus on mapping to actual services (AWS, Azure, GCP, on-premise)
-- Each step should have a checkbox []
+### Schritt 2: Infrastruktur-Design-Plan erstellen
+- Plan mit Checkboxen [] fuer Infrastruktur-Design generieren
+- Fokus auf Abbildung auf tatsaechliche Services (AWS, Azure, GCP, On-Premise)
+- Jeder Schritt sollte eine Checkbox [] haben
 
-### Step 3: Generate Context-Appropriate Questions
-**DIRECTIVE**: Thoroughly analyze the functional and NFR design to identify ALL areas where clarification would improve infrastructure decisions. Be proactive in asking questions to ensure comprehensive infrastructure coverage.
+### Schritt 3: Kontextangemessene Fragen generieren
+**ANWEISUNG**: Das funktionale und NFR-Design gruendlich analysieren, um ALLE Bereiche zu identifizieren, in denen Klaerung Infrastrukturentscheidungen verbessern wuerde. Proaktiv Fragen stellen, um umfassende Infrastrukturabdeckung sicherzustellen.
 
-**CRITICAL**: Default to asking questions when there is ANY ambiguity or missing detail that could affect infrastructure quality. It's better to ask too many questions than to make incorrect infrastructure assumptions.
+**KRITISCH**: Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt, die die Infrastrukturqualitaet beeinflussen koennten. Es ist besser, zu viele Fragen zu stellen, als falsche Infrastrukturannahmen zu treffen.
 
-**MANDATORY**: Evaluate ALL of the following categories by asking targeted questions about each. For each category, determine applicability based on evidence from the functional and NFR design artifacts -- do not skip categories without explicit justification:
+**VERPFLICHTEND**: ALLE der folgenden Kategorien bewerten, indem gezielte Fragen zu jeder gestellt werden. Fuer jede Kategorie die Anwendbarkeit basierend auf Nachweisen aus den funktionalen und NFR-Design-Artefakten bestimmen -- keine Kategorien ohne ausdrueckliche Begruendung ueberspringen:
 
-- EMBED questions using [Answer]: tag format
-- Focus on ANY ambiguities, missing information, or areas needing clarification
-- Generate questions wherever user input would improve infrastructure decisions
-- **When in doubt, ask the question** - overconfidence leads to poor infrastructure choices
+- Fragen im [Answer]:-Tag-Format EINBETTEN
+- Auf JEDE Mehrdeutigkeit, fehlende Informationen oder Bereiche konzentrieren, die Klaerung benoetigen
+- Fragen generieren, wo immer Benutzereingabe Infrastrukturentscheidungen verbessern wuerde
+- **Im Zweifel die Frage stellen** - Ueberkonfidenz fuehrt zu schlechten Infrastrukturauswahlen
 
-**Question categories to evaluate** (consider ALL categories):
-- **Deployment Environment** - Ask about cloud provider preferences, environment setup, and deployment targets
-- **Compute Infrastructure** - Ask about compute service choices, sizing, and scaling requirements
-- **Storage Infrastructure** - Ask about database selection, storage patterns, and data lifecycle needs
-- **Messaging Infrastructure** - Ask about messaging/queuing services, event-driven patterns, and async processing
-- **Networking Infrastructure** - Ask about load balancing, API gateway approach, and network topology
-- **Monitoring Infrastructure** - Ask about observability tooling, alerting strategy, and logging requirements
-- **Shared Infrastructure** - Ask about infrastructure sharing strategy, multi-tenancy, and resource isolation
+**Zu bewertende Fragenkategorien** (ALLE Kategorien beruecksichtigen):
+- **Deployment-Umgebung** - Nach Cloud-Anbieter-Praeferenzen, Umgebungs-Setup und Deployment-Zielen fragen
+- **Compute-Infrastruktur** - Nach Compute-Service-Auswahl, Dimensionierung und Skalierungsanforderungen fragen
+- **Speicher-Infrastruktur** - Nach Datenbankauswahl, Speichermustern und Datenlebenszyklus-Beduerfnissen fragen
+- **Messaging-Infrastruktur** - Nach Messaging-/Warteschlangen-Services, Event-Driven-Mustern und asynchroner Verarbeitung fragen
+- **Netzwerk-Infrastruktur** - Nach Load Balancing, API-Gateway-Ansatz und Netzwerktopologie fragen
+- **Monitoring-Infrastruktur** - Nach Observability-Tooling, Alarmierungsstrategie und Protokollierungsanforderungen fragen
+- **Geteilte Infrastruktur** - Nach Infrastruktur-Sharing-Strategie, Multi-Tenancy und Ressourcenisolation fragen
 
-### Step 4: Store Plan
-- Save as `aidlc-docs/construction/plans/{unit-name}-infrastructure-design-plan.md`
-- Include all [Answer]: tags for user input
+### Schritt 4: Plan speichern
+- Als `aidlc-docs/construction/plans/{unit-name}-infrastructure-design-plan.md` speichern
+- Alle [Answer]:-Tags fuer Benutzereingabe einschliessen
 
-### Step 5: Collect and Analyze Answers
-- Wait for user to complete all [Answer]: tags
-- Review for vague or ambiguous responses
-- Add follow-up questions if needed
+### Schritt 5: Antworten sammeln und analysieren
+- Warten, bis der Benutzer alle [Answer]:-Tags ausgefuellt hat
+- Auf vage oder mehrdeutige Antworten ueberpruefen
+- Bei Bedarf Folgefragen hinzufuegen
 
-### Step 6: Generate Infrastructure Design Artifacts
-- Create `aidlc-docs/construction/{unit-name}/infrastructure-design/infrastructure-design.md`
-- Create `aidlc-docs/construction/{unit-name}/infrastructure-design/deployment-architecture.md`
-- If shared infrastructure: Create `aidlc-docs/construction/shared-infrastructure.md`
+### Schritt 6: Infrastruktur-Design-Artefakte generieren
+- `aidlc-docs/construction/{unit-name}/infrastructure-design/infrastructure-design.md` erstellen
+- `aidlc-docs/construction/{unit-name}/infrastructure-design/deployment-architecture.md` erstellen
+- Falls geteilte Infrastruktur: `aidlc-docs/construction/shared-infrastructure.md` erstellen
 
-### Step 7: Present Completion Message
-- Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+### Schritt 7: Abschlussnachricht praesentieren
+- Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 🏢 Infrastructure Design Complete - [unit-name]
+# 🏢 Infrastruktur-Design abgeschlossen - [unit-name]
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of infrastructure design
-        - Format: "Infrastructure design has mapped [description]:"
-        - List key infrastructure services and components (bullet points)
-        - List deployment architecture decisions and rationale
-        - Mention cloud provider choices and service mappings
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung des Infrastruktur-Designs in Aufzaehlungspunkten
+        - Format: "Infrastruktur-Design hat [Beschreibung] abgebildet:"
+        - Wichtige Infrastruktur-Services und -Komponenten auflisten (Aufzaehlungspunkte)
+        - Deployment-Architektur-Entscheidungen und Begruendung auflisten
+        - Cloud-Anbieter-Auswahl und Service-Zuordnungen erwaehnen
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the infrastructure design at: `aidlc-docs/construction/[unit-name]/infrastructure-design/`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie das Infrastruktur-Design unter: `aidlc-docs/construction/[unit-name]/infrastructure-design/`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the infrastructure design based on your review  
-> ✅ **Continue to Next Stage** - Approve infrastructure design and proceed to **Code Generation**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen am Infrastruktur-Design anfordern  
+> ✅ **Zur naechsten Stufe fortfahren** - Infrastruktur-Design genehmigen und zu **Code-Generierung** fortfahren
 
 ---
 ```
 
-### Step 8: Wait for Explicit Approval
-- Do not proceed until the user explicitly approves the infrastructure design
-- Approval must be clear and unambiguous
-- If user requests changes, update the design and repeat the approval process
+### Schritt 8: Auf ausdrueckliche Genehmigung warten
+- Nicht fortfahren, bis der Benutzer das Infrastruktur-Design ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, das Design aktualisieren und Genehmigungsprozess wiederholen
 
-### Step 9: Record Approval and Update Progress
-- Log approval in audit.md with timestamp
-- Record the user's approval response with timestamp
-- Mark Infrastructure Design stage complete in aidlc-state.md
+### Schritt 9: Genehmigung aufzeichnen und Fortschritt aktualisieren
+- Genehmigung in audit.md mit Zeitstempel protokollieren
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel aufzeichnen
+- Infrastruktur-Design-Stufe als abgeschlossen in aidlc-state.md markieren

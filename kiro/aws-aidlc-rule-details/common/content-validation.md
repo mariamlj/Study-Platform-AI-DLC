@@ -1,78 +1,78 @@
-# Content Validation Rules
+# Inhaltsvalidierungsregeln
 
-## MANDATORY: Content Validation Before File Creation
+## VERPFLICHTEND: Inhaltsvalidierung vor der Dateierstellung
 
-**CRITICAL**: All generated content MUST be validated before writing to files to prevent parsing errors.
+**KRITISCH**: Alle generierten Inhalte MUESSEN vor dem Schreiben in Dateien validiert werden, um Parsing-Fehler zu vermeiden.
 
-## ASCII Diagram Standards
+## ASCII-Diagramm-Standards
 
-**CRITICAL**: Before creating ANY file with ASCII diagrams:
+**KRITISCH**: Vor der Erstellung JEDER Datei mit ASCII-Diagrammen:
 
-1. **LOAD** `common/ascii-diagram-standards.md`
-2. **VALIDATE** each diagram:
-   - Count characters per line (all lines MUST be same width)
-   - Use ONLY: `+` `-` `|` `^` `v` `<` `>` and spaces
-   - NO Unicode box-drawing characters
-   - Spaces only (NO tabs)
-3. **TEST** alignment by verifying box corners align vertically
+1. **LADEN** Sie `common/ascii-diagram-standards.md`
+2. **VALIDIEREN** Sie jedes Diagramm:
+   - Zeichen pro Zeile zaehlen (alle Zeilen MUESSEN gleiche Breite haben)
+   - NUR verwenden: `+` `-` `|` `^` `v` `<` `>` und Leerzeichen
+   - KEINE Unicode-Rahmenzeichen
+   - Nur Leerzeichen (KEINE Tabulatoren)
+3. **TESTEN** Sie die Ausrichtung, indem Sie ueberpruefen, dass Kastenecken vertikal ausgerichtet sind
 
-**See `common/ascii-diagram-standards.md` for patterns and validation checklist.**
+**Siehe `common/ascii-diagram-standards.md` fuer Muster und Validierungs-Checkliste.**
 
-## Mermaid Diagram Validation
+## Mermaid-Diagramm-Validierung
 
-### Required Validation Steps
-1. **Syntax Check**: Validate Mermaid syntax before file creation
-2. **Character Escaping**: Ensure special characters are properly escaped
-3. **Fallback Content**: Provide text alternative if Mermaid fails validation
+### Erforderliche Validierungsschritte
+1. **Syntaxpruefung**: Mermaid-Syntax vor der Dateierstellung validieren
+2. **Zeichen-Escaping**: Sicherstellen, dass Sonderzeichen korrekt escaped sind
+3. **Fallback-Inhalt**: Textalternative bereitstellen, wenn Mermaid die Validierung nicht besteht
 
-### Mermaid Validation Rules
+### Mermaid-Validierungsregeln
 ```markdown
-## BEFORE creating any file with Mermaid diagrams:
+## VOR der Erstellung jeder Datei mit Mermaid-Diagrammen:
 
-1. Check for invalid characters in node IDs (use alphanumeric + underscore only)
-2. Escape special characters in labels: " → \" and ' → \'
-3. Validate flowchart syntax: node connections must be valid
-4. Test diagram parsing with simple validation
+1. Auf ungueltige Zeichen in Knoten-IDs pruefen (nur alphanumerisch + Unterstrich verwenden)
+2. Sonderzeichen in Labels escapen: " → \" und ' → \'
+3. Flowchart-Syntax validieren: Knotenverbindungen muessen gueltig sein
+4. Diagramm-Parsing mit einfacher Validierung testen
 
-## FALLBACK: If Mermaid validation fails, use text-based workflow representation
+## FALLBACK: Wenn Mermaid-Validierung fehlschlaegt, textbasierte Workflow-Darstellung verwenden
 ```
 
-### Implementation Pattern
+### Implementierungsmuster
 ```markdown
-## Workflow Visualization
+## Workflow-Visualisierung
 
-### Mermaid Diagram (if syntax valid)
+### Mermaid-Diagramm (wenn Syntax gueltig)
 ```mermaid
-[validated diagram content]
+[validierter Diagramminhalt]
 ```
 
-### Text Alternative (always include)
+### Textalternative (immer einschliessen)
 ```
 Phase 1: INCEPTION
-- Stage 1: Workspace Detection (COMPLETED)
-- Stage 2: Requirements Analysis (COMPLETED)
-[continue with text representation]
+- Stufe 1: Workspace-Erkennung (ABGESCHLOSSEN)
+- Stufe 2: Anforderungsanalyse (ABGESCHLOSSEN)
+[mit Textdarstellung fortfahren]
 ```
 
-## General Content Validation
+## Allgemeine Inhaltsvalidierung
 
-### Pre-Creation Validation Checklist
-- [ ] Validate embedded code blocks (Mermaid, JSON, YAML)
-- [ ] Check special character escaping
-- [ ] Verify markdown syntax correctness
-- [ ] Test content parsing compatibility
-- [ ] Include fallback content for complex elements
+### Validierungs-Checkliste vor der Erstellung
+- [ ] Eingebettete Codebloecke validieren (Mermaid, JSON, YAML)
+- [ ] Sonderzeichen-Escaping pruefen
+- [ ] Markdown-Syntax-Korrektheit ueberpruefen
+- [ ] Inhalts-Parsing-Kompatibilitaet testen
+- [ ] Fallback-Inhalt fuer komplexe Elemente einschliessen
 
-### Error Prevention Rules
-1. **Always validate before using tools/commands to write files**: Never write unvalidated content
-2. **Escape special characters**: Particularly in diagrams and code blocks
-3. **Provide alternatives**: Include text versions of visual content
-4. **Test syntax**: Validate complex content structures
+### Fehlervermeidungsregeln
+1. **Immer vor der Verwendung von Tools/Befehlen zum Schreiben von Dateien validieren**: Niemals unvalidierten Inhalt schreiben
+2. **Sonderzeichen escapen**: Besonders in Diagrammen und Codebloecken
+3. **Alternativen bereitstellen**: Textversionen von visuellen Inhalten einschliessen
+4. **Syntax testen**: Komplexe Inhaltsstrukturen validieren
 
-## Validation Failure Handling
+## Behandlung von Validierungsfehlern
 
-### When Validation Fails
-1. **Log the error**: Record what failed validation
-2. **Use fallback content**: Switch to text-based alternative
-3. **Continue workflow**: Don't block on content validation failures
-4. **Inform user**: Mention simplified content was used due to parsing constraints
+### Wenn die Validierung fehlschlaegt
+1. **Fehler protokollieren**: Aufzeichnen, was die Validierung nicht bestanden hat
+2. **Fallback-Inhalt verwenden**: Auf textbasierte Alternative umschalten
+3. **Workflow fortsetzen**: Nicht bei Inhaltsvalidierungsfehlern blockieren
+4. **Benutzer informieren**: Erwaehnen, dass vereinfachter Inhalt aufgrund von Parsing-Einschraenkungen verwendet wurde

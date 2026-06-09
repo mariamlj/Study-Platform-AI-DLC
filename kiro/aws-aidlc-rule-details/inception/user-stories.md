@@ -1,327 +1,327 @@
-# User Stories - Detailed Steps
+# User Stories - Detaillierte Schritte
 
-## Purpose
-**Convert requirements into user-centered stories with acceptance criteria**
+## Zweck
+**Anforderungen in benutzerzentrierte Stories mit Akzeptanzkriterien umwandeln**
 
-User Stories focus on:
-- Translating business requirements into user-centered narratives
-- Defining clear acceptance criteria for each story
-- Creating user personas that represent different stakeholder types
-- Establishing shared understanding across teams
-- Providing testable specifications for implementation
+User Stories konzentriert sich auf:
+- Geschaeftsanforderungen in benutzerzentrierte Narrative uebersetzen
+- Klare Akzeptanzkriterien fuer jede Story definieren
+- Benutzer-Personas erstellen, die verschiedene Stakeholder-Typen repraesentieren
+- Gemeinsames Verstaendnis ueber Teams hinweg herstellen
+- Testbare Spezifikationen fuer die Implementierung bereitstellen
 
-## Prerequisites
-- Workspace Detection must be complete
-- Requirements Analysis recommended (can reference requirements if available)
-- Workflow Planning must indicate User Stories stage should execute
+## Voraussetzungen
+- Workspace-Erkennung muss abgeschlossen sein
+- Anforderungsanalyse empfohlen (kann auf Anforderungen verweisen, wenn verfuegbar)
+- Workflow-Planung muss anzeigen, dass die User-Stories-Stufe ausgefuehrt werden soll
 
-## Intelligent Assessment Guidelines
+## Intelligente Bewertungsrichtlinien
 
-**WHEN TO EXECUTE USER STORIES**: Use this enhanced assessment before proceeding:
+**WANN USER STORIES AUSFUEHREN**: Diese erweiterte Bewertung vor dem Fortfahren verwenden:
 
-### High Priority Execution (ALWAYS Execute)
-- **New User Features**: Any new functionality users will directly interact with
-- **User Experience Changes**: Modifications to existing user workflows or interfaces
-- **Multi-Persona Systems**: Applications serving different types of users
-- **Customer-Facing APIs**: Services that external users or systems will consume
-- **Complex Business Logic**: Requirements with multiple scenarios or business rules
-- **Cross-Team Projects**: Work requiring shared understanding across multiple teams
+### Hohe Prioritaet (IMMER ausfuehren)
+- **Neue Benutzer-Features**: Jede neue Funktionalitaet, mit der Benutzer direkt interagieren
+- **Benutzererfahrungsaenderungen**: Aenderungen an bestehenden Benutzer-Workflows oder -Schnittstellen
+- **Multi-Persona-Systeme**: Anwendungen, die verschiedene Benutzertypen bedienen
+- **Kundenorientierte APIs**: Services, die externe Benutzer oder Systeme konsumieren werden
+- **Komplexe Geschaeftslogik**: Anforderungen mit mehreren Szenarien oder Geschaeftsregeln
+- **Teamuebergreifende Projekte**: Arbeit, die gemeinsames Verstaendnis ueber mehrere Teams erfordert
 
-### Medium Priority Execution (Assess Complexity)
-- **Backend User Impact**: Internal changes that indirectly affect user experience
-- **Performance Improvements**: Enhancements with user-visible benefits
-- **Integration Work**: Connecting systems that affect user workflows
-- **Data Changes**: Modifications affecting user data, reports, or analytics
-- **Security Enhancements**: Changes affecting user authentication or permissions
+### Mittlere Prioritaet (Komplexitaet bewerten)
+- **Backend-Benutzerauswirkung**: Interne Aenderungen, die Benutzererfahrung indirekt beeinflussen
+- **Performance-Verbesserungen**: Verbesserungen mit benutzer-sichtbaren Vorteilen
+- **Integrationsarbeit**: Systeme verbinden, die Benutzer-Workflows beeinflussen
+- **Datenaenderungen**: Aenderungen, die Benutzerdaten, Berichte oder Analysen betreffen
+- **Sicherheitsverbesserungen**: Aenderungen, die Benutzerauthentifizierung oder -berechtigungen betreffen
 
-### Complexity Assessment Factors
-For medium priority cases, execute user stories if ANY of these apply:
-- **Scope**: Changes span multiple components or user touchpoints
-- **Ambiguity**: Requirements have unclear aspects that stories could clarify
-- **Risk**: High business impact or potential for misunderstanding
-- **Stakeholders**: Multiple business stakeholders involved in requirements
-- **Testing**: User acceptance testing will be required
-- **Options**: Multiple valid implementation approaches exist
+### Komplexitaetsbewertungsfaktoren
+Fuer mittlere Prioritaet User Stories ausfuehren, wenn EINES davon zutrifft:
+- **Umfang**: Aenderungen ueberspannen mehrere Komponenten oder Benutzer-Beruehrungspunkte
+- **Mehrdeutigkeit**: Anforderungen haben unklare Aspekte, die Stories klaeren koennten
+- **Risiko**: Hohe Geschaeftsauswirkung oder Potenzial fuer Missverstaendnisse
+- **Stakeholder**: Mehrere Geschaefts-Stakeholder in Anforderungen involviert
+- **Tests**: Benutzerakzeptanztests werden erforderlich sein
+- **Optionen**: Mehrere gueltige Implementierungsansaetze existieren
 
-### Skip Only For Simple Cases
-- **Pure Refactoring**: Internal code improvements with zero user impact
-- **Isolated Bug Fixes**: Simple, well-defined fixes with clear scope
-- **Infrastructure Only**: Changes with no user-facing effects
-- **Developer Tooling**: Build processes, CI/CD, or development environment changes
-- **Documentation**: Updates that don't affect functionality
+### Nur bei einfachen Faellen ueberspringen
+- **Reines Refactoring**: Interne Code-Verbesserungen ohne jegliche Benutzerauswirkung
+- **Isolierte Bugfixes**: Einfache, klar definierte Fixes mit klarem Umfang
+- **Nur Infrastruktur**: Aenderungen ohne benutzer-sichtbare Auswirkungen
+- **Entwickler-Tooling**: Build-Prozesse, CI/CD oder Entwicklungsumgebungsaenderungen
+- **Dokumentation**: Aktualisierungen, die Funktionalitaet nicht beeinflussen
 
-### Default Decision Rule
-**When in doubt, include user stories AND ask clarifying questions.** The overhead of creating comprehensive stories with proper clarification is typically outweighed by the benefits of:
-- Clearer requirements understanding
-- Better team alignment
-- Improved testing criteria
-- Enhanced stakeholder communication
-- Reduced implementation risks
-- Fewer costly changes during development
-- Better user experience outcomes
-
----
-
-# PART 1: PLANNING
-
-## Step 1: Validate User Stories Need (MANDATORY)
-
-**CRITICAL**: Before proceeding with user stories, perform this assessment:
-
-### Assessment Process
-1. **Analyze Request Context**:
-   - Review the original user request and requirements
-   - Identify user-facing vs internal-only changes
-   - Assess complexity and scope of the work
-   - Evaluate business stakeholder involvement
-
-2. **Apply Assessment Criteria**:
-   - Check against High Priority indicators (always execute)
-   - Evaluate Medium Priority factors (complexity-based decision)
-   - Confirm this isn't a simple case that should be skipped
-
-3. **Document Assessment Decision**:
-   - Create `aidlc-docs/inception/plans/user-stories-assessment.md`
-   - Include reasoning for why user stories are valuable for this request
-   - Reference specific assessment criteria that apply
-   - Explain expected benefits (clarity, testing, stakeholder alignment)
-
-4. **Proceed Only If Justified**:
-   - User stories must add clear value to the project
-   - Assessment must show concrete benefits outweigh overhead
-   - Decision should be defensible to project stakeholders
-
-### Assessment Documentation Template
-```markdown
-# User Stories Assessment
-
-## Request Analysis
-- **Original Request**: [Brief summary]
-- **User Impact**: [Direct/Indirect/None]
-- **Complexity Level**: [Simple/Medium/Complex]
-- **Stakeholders**: [List involved parties]
-
-## Assessment Criteria Met
-- [ ] High Priority: [List applicable criteria]
-- [ ] Medium Priority: [List applicable criteria with complexity justification]
-- [ ] Benefits: [Expected value from user stories]
-
-## Decision
-**Execute User Stories**: [Yes/No]
-**Reasoning**: [Detailed justification]
-
-## Expected Outcomes
-- [List specific benefits user stories will provide]
-- [How stories will improve project success]
-```
-
-## Step 2: Create Story Plan
-- Assume the role of a product owner
-- Generate a comprehensive plan with step-by-step execution checklist for story development
-- Each step and sub-step should have a checkbox []
-- Focus on methodology and approach for converting requirements into user stories
-
-## Step 3: Generate Context-Appropriate Questions
-**DIRECTIVE**: Thoroughly analyze the requirements and context to identify ALL areas where clarification would improve story quality and team understanding. Be proactive in asking questions to ensure comprehensive user story development.
-
-**CRITICAL**: Default to asking questions when there is ANY ambiguity or missing detail that could affect story quality. It's better to ask too many questions than to create incomplete or unclear stories.
-
-**See `common/question-format-guide.md` for question formatting rules**
-
-- EMBED questions using [Answer]: tag format
-- Focus on ANY ambiguities, missing information, or areas needing clarification
-- Generate questions wherever user input would improve story creation decisions
-- **When in doubt, ask the question** - overconfidence leads to poor stories
-
-**Question categories to evaluate** (consider ALL categories):
-- **User Personas** - Ask about user types, roles, characteristics, and motivations
-- **Story Granularity** - Ask about appropriate level of detail, story size, and breakdown approach
-- **Story Format** - Ask about format preferences, template usage, and documentation standards
-- **Breakdown Approach** - Ask about organization method, prioritization, and grouping strategies
-- **Acceptance Criteria** - Ask about detail level, format, testing approach, and validation methods
-- **User Journeys** - Ask about user workflows, interaction patterns, and experience flows
-- **Business Context** - Ask about business goals, success metrics, and stakeholder needs
-- **Technical Constraints** - Ask about technical limitations, integration requirements, and system boundaries
-
-## Step 4: Include Mandatory Story Artifacts in Plan
-- **ALWAYS** include these mandatory artifacts in the story plan:
-  - [ ] Generate stories.md with user stories following INVEST criteria
-  - [ ] Generate personas.md with user archetypes and characteristics
-  - [ ] Ensure stories are Independent, Negotiable, Valuable, Estimable, Small, Testable
-  - [ ] Include acceptance criteria for each story
-  - [ ] Map personas to relevant user stories
-
-## Step 5: Present Story Options
-- Include different approaches for story breakdown in the plan document:
-  - **User Journey-Based**: Stories follow user workflows and interactions
-  - **Feature-Based**: Stories organized around system features and capabilities
-  - **Persona-Based**: Stories grouped by different user types and their needs
-  - **Domain-Based**: Stories organized around business domains or contexts
-  - **Epic-Based**: Stories structured as hierarchical epics with sub-stories
-- Explain trade-offs and benefits of each approach
-- Allow for hybrid approaches with clear decision criteria
-
-## Step 6: Store Story Plan
-- Save the complete story plan with embedded questions in `aidlc-docs/inception/plans/` directory
-- Filename: `story-generation-plan.md`
-- Include all [Answer]: tags for user input
-- Ensure plan is comprehensive and covers all story development aspects
-
-## Step 7: Request User Input
-- Ask user to fill in all [Answer]: tags directly in the story plan document
-- Emphasize importance of audit trail and decision documentation
-- Provide clear instructions on how to fill in the [Answer]: tags
-- Explain that all questions must be answered before proceeding
-
-## Step 8: Collect Answers
-- Wait for user to provide answers to all questions using [Answer]: tags in the document
-- Do not proceed until ALL [Answer]: tags are completed
-- Review the document to ensure no [Answer]: tags are left blank
-
-## Step 9: ANALYZE ANSWERS (MANDATORY)
-Before proceeding, you MUST carefully review all user answers for:
-- **Vague or ambiguous responses**: "mix of", "somewhere between", "not sure", "depends", "maybe", "probably"
-- **Undefined criteria or terms**: References to concepts without clear definitions
-- **Contradictory answers**: Responses that conflict with each other
-- **Missing generation details**: Answers that lack specific guidance for implementation
-- **Answers that combine options**: Responses that merge different approaches without clear decision rules
-- **Incomplete explanations**: Answers that reference external factors without defining them
-- **Assumption-based responses**: Answers that assume knowledge not explicitly stated
-
-## Step 10: MANDATORY Follow-up Questions
-If the analysis in step 9 reveals ANY ambiguous answers, you MUST:
-- Create a separate clarification questions file using [Answer]: tags
-- DO NOT proceed to approval until ALL ambiguities are completely resolved
-- **CRITICAL**: Be thorough - ask follow-up questions for every unclear response
-- Examples of required follow-ups:
-  - "You mentioned 'mix of A and B' - what specific criteria should determine when to use A vs B?"
-  - "You said 'somewhere between A and B' - can you define the exact middle ground approach?"
-  - "You indicated 'not sure' - what additional information would help you decide?"
-  - "You mentioned 'depends on complexity' - how do you define complexity levels and thresholds?"
-  - "You chose 'hybrid approach' - what are the specific rules for when to use each method?"
-  - "You said 'probably X' - what factors would make it definitely X vs definitely not X?"
-  - "You referenced 'standard practice' - can you define what that standard practice is?"
-
-## Step 11: Avoid Implementation Details
-- Focus on story creation methodology, not prioritization or development tasks
-- Do not discuss technical generation at this stage
-- Avoid creating development timelines or sprint planning
-- Keep focus on story structure and format decisions
-
-## Step 12: Log Approval Prompt
-- Before asking for approval, log the prompt with timestamp in `aidlc-docs/audit.md`
-- Include the complete approval prompt text
-- Use ISO 8601 timestamp format
-
-## Step 13: Wait for Explicit Approval of Plan
-- Do not proceed until the user explicitly approves the story approach
-- Approval must be clear and unambiguous
-- If user requests changes, update the plan and repeat the approval process
-
-## Step 14: Record Approval Response
-- Log the user's approval response with timestamp in `aidlc-docs/audit.md`
-- Include the exact user response text
-- Mark the approval status clearly
+### Standard-Entscheidungsregel
+**Im Zweifel User Stories einschliessen UND klaerende Fragen stellen.** Der Mehraufwand fuer umfassende Stories mit ordentlicher Klaerung wird typischerweise aufgewogen durch die Vorteile von:
+- Klarerem Anforderungsverstaendnis
+- Besserer Team-Ausrichtung
+- Verbesserten Testkriterien
+- Verbesserter Stakeholder-Kommunikation
+- Reduzierten Implementierungsrisiken
+- Weniger kostspieligen Aenderungen waehrend der Entwicklung
+- Besseren Benutzererfahrungsergebnissen
 
 ---
 
-# PART 2: GENERATION
+# TEIL 1: PLANUNG
 
-## Step 15: Load Story Generation Plan
-- [ ] Read the complete story plan from `aidlc-docs/inception/plans/story-generation-plan.md`
-- [ ] Identify the next uncompleted step (first [ ] checkbox)
-- [ ] Load the context and requirements for that step
+## Schritt 1: User-Stories-Bedarf validieren (VERPFLICHTEND)
 
-## Step 16: Execute Current Step
-- [ ] Perform exactly what the current step describes
-- [ ] Generate story artifacts as specified in the plan
-- [ ] Follow the approved methodology and format from Planning
-- [ ] Use the story breakdown approach specified in the plan
+**KRITISCH**: Vor dem Fortfahren mit User Stories diese Bewertung durchfuehren:
 
-## Step 17: Update Progress
-- [ ] Mark the completed step as [x] in the story generation plan
-- [ ] Update `aidlc-docs/aidlc-state.md` current status
-- [ ] Save all generated artifacts
+### Bewertungsprozess
+1. **Anfragekontext analysieren**:
+   - Die urspruengliche Benutzeranfrage und Anforderungen ueberpruefen
+   - Benutzer-sichtbare vs. nur interne Aenderungen identifizieren
+   - Komplexitaet und Umfang der Arbeit bewerten
+   - Geschaefts-Stakeholder-Beteiligung evaluieren
 
-## Step 18: Continue or Complete Generation
-- [ ] If more steps remain, return to Step 15
-- [ ] If all steps complete, verify stories are ready for next stage
-- [ ] Ensure all mandatory artifacts are generated
+2. **Bewertungskriterien anwenden**:
+   - Gegen Hohe-Prioritaet-Indikatoren pruefen (immer ausfuehren)
+   - Mittlere-Prioritaet-Faktoren evaluieren (komplexitaetsbasierte Entscheidung)
+   - Bestaetigen, dass dies kein einfacher Fall ist, der uebersprungen werden sollte
 
-## Step 19: Log Approval Prompt
-- Before asking for approval, log the prompt with timestamp in `aidlc-docs/audit.md`
-- Include the complete approval prompt text
-- Use ISO 8601 timestamp format
+3. **Bewertungsentscheidung dokumentieren**:
+   - `aidlc-docs/inception/plans/user-stories-assessment.md` erstellen
+   - Begruendung einschliessen, warum User Stories fuer diese Anfrage wertvoll sind
+   - Spezifische zutreffende Bewertungskriterien referenzieren
+   - Erwartete Vorteile erklaeren (Klarheit, Tests, Stakeholder-Ausrichtung)
 
-## Step 20: Present Completion Message
-- Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+4. **Nur bei Begruendung fortfahren**:
+   - User Stories muessen klaren Mehrwert fuer das Projekt bieten
+   - Bewertung muss zeigen, dass konkrete Vorteile den Mehraufwand ueberwiegen
+   - Entscheidung sollte gegenueber Projekt-Stakeholdern vertretbar sein
 
+### Bewertungsdokumentations-Vorlage
 ```markdown
-# 📚 User Stories Complete
+# User-Stories-Bewertung
+
+## Anfrageanalyse
+- **Urspruengliche Anfrage**: [Kurze Zusammenfassung]
+- **Benutzerauswirkung**: [Direkt/Indirekt/Keine]
+- **Komplexitaetsstufe**: [Einfach/Mittel/Komplex]
+- **Stakeholder**: [Beteiligte Parteien auflisten]
+
+## Erfuellte Bewertungskriterien
+- [ ] Hohe Prioritaet: [Zutreffende Kriterien auflisten]
+- [ ] Mittlere Prioritaet: [Zutreffende Kriterien mit Komplexitaetsbegruendung auflisten]
+- [ ] Vorteile: [Erwarteter Wert von User Stories]
+
+## Entscheidung
+**User Stories ausfuehren**: [Ja/Nein]
+**Begruendung**: [Detaillierte Rechtfertigung]
+
+## Erwartete Ergebnisse
+- [Spezifische Vorteile auflisten, die User Stories bieten werden]
+- [Wie Stories den Projekterfolg verbessern werden]
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of generated stories
-        - Format: "User stories generation has created [description]:"
-        - List key personas generated (bullet points)
-        - List user stories created with counts and organization
-        - Mention story structure and compliance (INVEST criteria, acceptance criteria)
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+## Schritt 2: Story-Plan erstellen
+- Die Rolle eines Product Owners einnehmen
+- Einen umfassenden Plan mit Schritt-fuer-Schritt-Ausfuehrungs-Checkliste fuer Story-Entwicklung generieren
+- Jeder Schritt und Unterschritt sollte eine Checkbox [] haben
+- Fokus auf Methodik und Ansatz fuer die Umwandlung von Anforderungen in User Stories
+
+## Schritt 3: Kontextangemessene Fragen generieren
+**ANWEISUNG**: Die Anforderungen und den Kontext gruendlich analysieren, um ALLE Bereiche zu identifizieren, in denen Klaerung die Story-Qualitaet und das Team-Verstaendnis verbessern wuerde. Proaktiv Fragen stellen, um umfassende User-Story-Entwicklung sicherzustellen.
+
+**KRITISCH**: Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt, die die Story-Qualitaet beeinflussen koennten. Es ist besser, zu viele Fragen zu stellen, als unvollstaendige oder unklare Stories zu erstellen.
+
+**Siehe `common/question-format-guide.md` fuer Fragen-Formatierungsregeln**
+
+- Fragen im [Answer]:-Tag-Format EINBETTEN
+- Auf JEDE Mehrdeutigkeit, fehlende Informationen oder Bereiche konzentrieren, die Klaerung benoetigen
+- Fragen generieren, wo immer Benutzereingabe Story-Erstellungsentscheidungen verbessern wuerde
+- **Im Zweifel die Frage stellen** - Ueberkonfidenz fuehrt zu schlechten Stories
+
+**Zu bewertende Fragenkategorien** (ALLE Kategorien beruecksichtigen):
+- **Benutzer-Personas** - Nach Benutzertypen, Rollen, Eigenschaften und Motivationen fragen
+- **Story-Granularitaet** - Nach angemessenem Detaillierungsgrad, Story-Groesse und Aufteilungsansatz fragen
+- **Story-Format** - Nach Formatpraeferenzen, Template-Verwendung und Dokumentationsstandards fragen
+- **Aufteilungsansatz** - Nach Organisationsmethode, Priorisierung und Gruppierungsstrategien fragen
+- **Akzeptanzkriterien** - Nach Detailgrad, Format, Testansatz und Validierungsmethoden fragen
+- **Benutzerreisen** - Nach Benutzer-Workflows, Interaktionsmustern und Erlebnisfluessen fragen
+- **Geschaeftskontext** - Nach Geschaeftszielen, Erfolgsmetriken und Stakeholder-Beduerfnissen fragen
+- **Technische Einschraenkungen** - Nach technischen Limitierungen, Integrationsanforderungen und Systemgrenzen fragen
+
+## Schritt 4: Verpflichtende Story-Artefakte in Plan einschliessen
+- **IMMER** diese verpflichtenden Artefakte in den Story-Plan einschliessen:
+  - [ ] stories.md mit User Stories gemaess INVEST-Kriterien generieren
+  - [ ] personas.md mit Benutzer-Archetypen und Eigenschaften generieren
+  - [ ] Sicherstellen, dass Stories Independent, Negotiable, Valuable, Estimable, Small, Testable sind
+  - [ ] Akzeptanzkriterien fuer jede Story einschliessen
+  - [ ] Personas relevanten User Stories zuordnen
+
+## Schritt 5: Story-Optionen praesentieren
+- Verschiedene Ansaetze fuer Story-Aufteilung im Plandokument einschliessen:
+  - **Benutzerreise-basiert**: Stories folgen Benutzer-Workflows und Interaktionen
+  - **Feature-basiert**: Stories um Systemfeatures und -faehigkeiten organisiert
+  - **Persona-basiert**: Stories nach verschiedenen Benutzertypen und deren Beduerfnissen gruppiert
+  - **Domaenen-basiert**: Stories um Geschaeftsdomaenen oder -kontexte organisiert
+  - **Epic-basiert**: Stories als hierarchische Epics mit Sub-Stories strukturiert
+- Kompromisse und Vorteile jedes Ansatzes erklaeren
+- Hybridansaetze mit klaren Entscheidungskriterien ermoeglichen
+
+## Schritt 6: Story-Plan speichern
+- Den vollstaendigen Story-Plan mit eingebetteten Fragen im Verzeichnis `aidlc-docs/inception/plans/` speichern
+- Dateiname: `story-generation-plan.md`
+- Alle [Answer]:-Tags fuer Benutzereingabe einschliessen
+- Sicherstellen, dass der Plan umfassend ist und alle Story-Entwicklungsaspekte abdeckt
+
+## Schritt 7: Benutzereingabe anfordern
+- Benutzer bitten, alle [Answer]:-Tags direkt im Story-Plan-Dokument auszufuellen
+- Wichtigkeit des Audit-Trails und der Entscheidungsdokumentation betonen
+- Klare Anweisungen zum Ausfuellen der [Answer]:-Tags bereitstellen
+- Erklaeren, dass alle Fragen vor dem Fortfahren beantwortet werden muessen
+
+## Schritt 8: Antworten sammeln
+- Warten, bis der Benutzer Antworten zu allen Fragen mit [Answer]:-Tags im Dokument bereitstellt
+- Nicht fortfahren, bis ALLE [Answer]:-Tags ausgefuellt sind
+- Das Dokument ueberpruefen, um sicherzustellen, dass keine [Answer]:-Tags leer sind
+
+## Schritt 9: ANTWORTEN ANALYSIEREN (VERPFLICHTEND)
+Vor dem Fortfahren MUESSEN Sie alle Benutzerantworten sorgfaeltig ueberpruefen auf:
+- **Vage oder mehrdeutige Antworten**: "Mischung aus", "irgendwo zwischen", "nicht sicher", "kommt darauf an", "vielleicht", "wahrscheinlich"
+- **Undefinierte Kriterien oder Begriffe**: Verweise auf Konzepte ohne klare Definitionen
+- **Widerspruechliche Antworten**: Antworten, die miteinander in Konflikt stehen
+- **Fehlende Generierungsdetails**: Antworten ohne spezifische Anleitung fuer die Implementierung
+- **Antworten, die Optionen kombinieren**: Antworten, die verschiedene Ansaetze zusammenfuehren, ohne klare Entscheidungsregeln
+- **Unvollstaendige Erklaerungen**: Antworten, die externe Faktoren referenzieren, ohne sie zu definieren
+- **Annahmenbasierte Antworten**: Antworten, die Wissen voraussetzen, das nicht explizit angegeben wurde
+
+## Schritt 10: VERPFLICHTENDE Folgefragen
+Wenn die Analyse in Schritt 9 IRGENDWELCHE mehrdeutigen Antworten aufdeckt, MUESSEN Sie:
+- Eine separate Klaerungsfragedatei mit [Answer]:-Tags erstellen
+- NICHT zur Genehmigung fortfahren, bis ALLE Mehrdeutigkeiten vollstaendig geloest sind
+- **KRITISCH**: Gruendlich sein - Folgefragen fuer jede unklare Antwort stellen
+- Beispiele fuer erforderliche Nachfragen:
+  - "Sie erwahnten 'Mischung aus A und B' - welches spezifische Kriterium sollte bestimmen, wann A vs. B verwendet wird?"
+  - "Sie sagten 'irgendwo zwischen A und B' - koennen Sie den genauen Mittelweg-Ansatz definieren?"
+  - "Sie gaben an 'nicht sicher' - welche zusaetzlichen Informationen wuerden Ihnen bei der Entscheidung helfen?"
+  - "Sie erwahnten 'kommt auf Komplexitaet an' - wie definieren Sie Komplexitaetsstufen und Schwellenwerte?"
+  - "Sie waehlten 'Hybridansatz' - was sind die spezifischen Regeln, wann welche Methode verwendet wird?"
+  - "Sie sagten 'wahrscheinlich X' - welche Faktoren wuerden es definitiv X vs. definitiv nicht X machen?"
+  - "Sie referierten 'Standardpraxis' - koennen Sie definieren, was diese Standardpraxis ist?"
+
+## Schritt 11: Implementierungsdetails vermeiden
+- Auf Story-Erstellungsmethodik fokussieren, nicht auf Priorisierung oder Entwicklungsaufgaben
+- Technische Generierung in dieser Stufe nicht diskutieren
+- Keine Entwicklungszeitplaene oder Sprint-Planung erstellen
+- Fokus auf Story-Struktur und Formatentscheidungen behalten
+
+## Schritt 12: Genehmigungsaufforderung protokollieren
+- Vor der Genehmigungsanfrage die Aufforderung mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- Den vollstaendigen Genehmigungsaufforderungstext einschliessen
+- ISO-8601-Zeitstempelformat verwenden
+
+## Schritt 13: Auf ausdrueckliche Genehmigung des Plans warten
+- Nicht fortfahren, bis der Benutzer den Story-Ansatz ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, den Plan aktualisieren und Genehmigungsprozess wiederholen
+
+## Schritt 14: Genehmigungsantwort aufzeichnen
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- Den genauen Antworttext des Benutzers einschliessen
+- Den Genehmigungsstatus klar markieren
+
+---
+
+# TEIL 2: GENERIERUNG
+
+## Schritt 15: Story-Generierungsplan laden
+- [ ] Den vollstaendigen Story-Plan aus `aidlc-docs/inception/plans/story-generation-plan.md` lesen
+- [ ] Den naechsten unvollstaendigen Schritt identifizieren (erste [ ] Checkbox)
+- [ ] Den Kontext und die Anforderungen fuer diesen Schritt laden
+
+## Schritt 16: Aktuellen Schritt ausfuehren
+- [ ] Genau das ausfuehren, was der aktuelle Schritt beschreibt
+- [ ] Story-Artefakte wie im Plan spezifiziert generieren
+- [ ] Der genehmigten Methodik und dem Format aus der Planung folgen
+- [ ] Den im Plan spezifizierten Story-Aufteilungsansatz verwenden
+
+## Schritt 17: Fortschritt aktualisieren
+- [ ] Den abgeschlossenen Schritt als [x] im Story-Generierungsplan markieren
+- [ ] `aidlc-docs/aidlc-state.md` aktuellen Status aktualisieren
+- [ ] Alle generierten Artefakte speichern
+
+## Schritt 18: Generierung fortsetzen oder abschliessen
+- [ ] Wenn weitere Schritte verbleiben, zu Schritt 15 zurueckkehren
+- [ ] Wenn alle Schritte abgeschlossen sind, ueberpruefen, dass Stories bereit fuer die naechste Stufe sind
+- [ ] Sicherstellen, dass alle verpflichtenden Artefakte generiert sind
+
+## Schritt 19: Genehmigungsaufforderung protokollieren
+- Vor der Genehmigungsanfrage die Aufforderung mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- Den vollstaendigen Genehmigungsaufforderungstext einschliessen
+- ISO-8601-Zeitstempelformat verwenden
+
+## Schritt 20: Abschlussnachricht praesentieren
+- Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the user stories and personas at: `aidlc-docs/inception/user-stories/stories.md` and `aidlc-docs/inception/user-stories/personas.md`
+# 📚 User Stories abgeschlossen
+```
+
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung der generierten Stories in Aufzaehlungspunkten
+        - Format: "User-Stories-Generierung hat [Beschreibung] erstellt:"
+        - Generierte Schluessel-Personas auflisten (Aufzaehlungspunkte)
+        - Erstellte User Stories mit Anzahl und Organisation auflisten
+        - Story-Struktur und Compliance erwaehnen (INVEST-Kriterien, Akzeptanzkriterien)
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
+
+```markdown
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie die User Stories und Personas unter: `aidlc-docs/inception/user-stories/stories.md` und `aidlc-docs/inception/user-stories/personas.md`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** -  Ask for modifications to the stories or personas based on your review  
-> ✅ **Approve & Continue** - Approve user stories and proceed to **Workflow Planning**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen an den Stories oder Personas anfordern  
+> ✅ **Genehmigen & Fortfahren** - User Stories genehmigen und zu **Workflow-Planung** fortfahren
 
 ---
 ```
 
-## Step 21: Wait for Explicit Approval of Generated Stories
-- Do not proceed until the user explicitly approves the generated stories
-- Approval must be clear and unambiguous
-- If user requests changes, update stories and repeat the approval process
+## Schritt 21: Auf ausdrueckliche Genehmigung der generierten Stories warten
+- Nicht fortfahren, bis der Benutzer die generierten Stories ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, Stories aktualisieren und Genehmigungsprozess wiederholen
 
-## Step 22: Record Approval Response
-- Log the user's approval response with timestamp in `aidlc-docs/audit.md`
-- Include the exact user response text
-- Mark the approval status clearly
+## Schritt 22: Genehmigungsantwort aufzeichnen
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- Den genauen Antworttext des Benutzers einschliessen
+- Den Genehmigungsstatus klar markieren
 
-## Step 23: Update Progress
-- Mark User Stories stage complete in `aidlc-state.md`
-- Update the "Current Status" section
-- Prepare for transition to next stage
+## Schritt 23: Fortschritt aktualisieren
+- User-Stories-Stufe als abgeschlossen in `aidlc-state.md` markieren
+- Den Abschnitt "Aktueller Status" aktualisieren
+- Fuer den Uebergang zur naechsten Stufe vorbereiten
 
 ---
 
-# CRITICAL RULES
+# KRITISCHE REGELN
 
-## Planning Phase Rules
-- **CONTEXT-APPROPRIATE QUESTIONS**: Only ask questions relevant to this specific context
-- **MANDATORY ANSWER ANALYSIS**: Always analyze answers for ambiguities before proceeding
-- **NO PROCEEDING WITH AMBIGUITY**: Must resolve all vague answers before generation
-- **EXPLICIT APPROVAL REQUIRED**: User must approve plan before generation starts
+## Planungsphase-Regeln
+- **KONTEXTANGEMESSENE FRAGEN**: Nur Fragen stellen, die fuer diesen spezifischen Kontext relevant sind
+- **VERPFLICHTENDE ANTWORTANALYSE**: Immer Antworten auf Mehrdeutigkeiten analysieren, bevor fortgefahren wird
+- **NICHT MIT MEHRDEUTIGKEIT FORTFAHREN**: Alle vagen Antworten vor der Generierung loesen
+- **AUSDRUECKLICHE GENEHMIGUNG ERFORDERLICH**: Benutzer muss Plan vor Beginn der Generierung genehmigen
 
-## Generation Phase Rules
-- **NO HARDCODED LOGIC**: Only execute what's written in the story generation plan
-- **FOLLOW PLAN EXACTLY**: Do not deviate from the step sequence
-- **UPDATE CHECKBOXES**: Mark [x] immediately after completing each step
-- **USE APPROVED METHODOLOGY**: Follow the story approach from Planning
-- **VERIFY COMPLETION**: Ensure all story artifacts are complete before proceeding
+## Generierungsphase-Regeln
+- **KEINE HARDCODIERTE LOGIK**: Nur ausfuehren, was im Story-Generierungsplan geschrieben steht
+- **PLAN GENAU FOLGEN**: Nicht von der Schrittsequenz abweichen
+- **CHECKBOXEN AKTUALISIEREN**: [x] sofort nach Abschluss jedes Schritts markieren
+- **GENEHMIGTE METHODIK VERWENDEN**: Dem Story-Ansatz aus der Planung folgen
+- **ABSCHLUSS UEBERPRUEFEN**: Sicherstellen, dass alle Story-Artefakte vollstaendig sind, bevor fortgefahren wird
 
-## Completion Criteria
-- All planning questions answered and ambiguities resolved
-- Story plan explicitly approved by user
-- All steps in story generation plan marked [x]
-- All story artifacts generated according to plan (stories.md, personas.md)
-- Generated stories explicitly approved by user
-- Stories verified and ready for next stage
+## Abschlusskriterien
+- Alle Planungsfragen beantwortet und Mehrdeutigkeiten geloest
+- Story-Plan ausdruecklich vom Benutzer genehmigt
+- Alle Schritte im Story-Generierungsplan mit [x] markiert
+- Alle Story-Artefakte gemaess Plan generiert (stories.md, personas.md)
+- Generierte Stories ausdruecklich vom Benutzer genehmigt
+- Stories verifiziert und bereit fuer die naechste Stufe

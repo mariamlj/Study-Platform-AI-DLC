@@ -1,112 +1,112 @@
-# Build and Test Summary — Plataforma de Estudo para Vestibular
+# Build- und Test-Zusammenfassung -- Lernplattform fuer Vestibular
 
-## Build Status
+## Build-Status
 
-| Componente | Build Tool | Status | Artefatos |
+| Komponente | Build-Tool | Status | Artefakte |
 |-----------|-----------|--------|-----------|
-| Backend | Maven 3.9 + Java 21 | Ready | `backend/target/*.jar` |
-| Frontend | npm + CRA | Ready | `frontend/build/` |
+| Backend | Maven 3.9 + Java 21 | Bereit | `backend/target/*.jar` |
+| Frontend | npm + CRA | Bereit | `frontend/build/` |
 
-## Test Execution Summary
+## Zusammenfassung der Testausfuehrung
 
-### Unit Tests (Backend)
+### Unit-Tests (Backend)
 
-| Category | Tests | Framework | Status |
-|----------|-------|-----------|--------|
-| AuthService | 6+ | JUnit 5 | Pending execution |
-| ContentService | 4+ | JUnit 5 | Pending execution |
-| QuizService | 5+ | JUnit 5 | Pending execution |
-| FlashcardService (SM-2) | 6+ | JUnit 5 | Pending execution |
-| QuizGeneratorService | 4+ | JUnit 5 | Pending execution |
-| PBT: Password round-trip | 1 | jqwik | Pending execution |
-| PBT: Quiz scoring invariants | 3 | jqwik | Pending execution |
-| PBT: SM-2 invariants | 3 | jqwik | Pending execution |
-| PBT: Cloze round-trip | 1 | jqwik | Pending execution |
-| PBT: Content access idempotence | 1 | jqwik | Pending execution |
+| Kategorie | Tests | Framework | Status |
+|-----------|-------|-----------|--------|
+| AuthService | 6+ | JUnit 5 | Ausfuehrung ausstehend |
+| ContentService | 4+ | JUnit 5 | Ausfuehrung ausstehend |
+| QuizService | 5+ | JUnit 5 | Ausfuehrung ausstehend |
+| FlashcardService (SM-2) | 6+ | JUnit 5 | Ausfuehrung ausstehend |
+| QuizGeneratorService | 4+ | JUnit 5 | Ausfuehrung ausstehend |
+| PBT: Password round-trip | 1 | jqwik | Ausfuehrung ausstehend |
+| PBT: Quiz scoring invariants | 3 | jqwik | Ausfuehrung ausstehend |
+| PBT: SM-2 invariants | 3 | jqwik | Ausfuehrung ausstehend |
+| PBT: Cloze round-trip | 1 | jqwik | Ausfuehrung ausstehend |
+| PBT: Content access idempotence | 1 | jqwik | Ausfuehrung ausstehend |
 
-### Unit Tests (Frontend)
+### Unit-Tests (Frontend)
 
-| Category | Tests | Framework | Status |
-|----------|-------|-----------|--------|
-| useAuth hook | 4+ | Jest + RTL | Pending execution |
-| useQuiz hook | 5+ | Jest + RTL | Pending execution |
-| QuestionCard | 3+ | Jest + RTL | Pending execution |
-| LoginPage | 3+ | Jest + RTL | Pending execution |
-| PBT: Quiz state transitions | 1 | fast-check | Pending execution |
-| PBT: Form validation | 1 | fast-check | Pending execution |
+| Kategorie | Tests | Framework | Status |
+|-----------|-------|-----------|--------|
+| useAuth Hook | 4+ | Jest + RTL | Ausfuehrung ausstehend |
+| useQuiz Hook | 5+ | Jest + RTL | Ausfuehrung ausstehend |
+| QuestionCard | 3+ | Jest + RTL | Ausfuehrung ausstehend |
+| LoginPage | 3+ | Jest + RTL | Ausfuehrung ausstehend |
+| PBT: Quiz state transitions | 1 | fast-check | Ausfuehrung ausstehend |
+| PBT: Form validation | 1 | fast-check | Ausfuehrung ausstehend |
 
-### Integration Tests
+### Integrationstests
 
-| Scenario | Status |
+| Szenario | Status |
 |----------|--------|
-| Fluxo de Autenticação | Pending (manual) |
-| Fluxo de Estudo (Conteúdo + Quiz) | Pending (manual) |
-| Upload e Geração de Quiz | Pending (manual) |
-| Flashcards com SM-2 | Pending (manual) |
-| Painel de Progresso | Pending (manual) |
-| Segurança (401, 429, headers, ownership) | Pending (manual) |
+| Authentifizierungsablauf | Ausstehend (manuell) |
+| Lernablauf (Inhalt + Quiz) | Ausstehend (manuell) |
+| Upload und Quiz-Generierung | Ausstehend (manuell) |
+| Karteikarten mit SM-2 | Ausstehend (manuell) |
+| Fortschritts-Dashboard | Ausstehend (manuell) |
+| Sicherheit (401, 429, Header, Eigentuemerpruefung) | Ausstehend (manuell) |
 
-### Performance Tests
-- **Status**: N/A para MVP local
-- **Nota**: Performance testing recomendado antes de deploy em produção
+### Performance-Tests
+- **Status**: Nicht zutreffend fuer lokales MVP
+- **Hinweis**: Performance-Tests empfohlen vor Produktions-Deployment
 
-## Extension Compliance
+## Extension-Konformitaet
 
 ### Security Baseline
-| Rule | Status | Notes |
-|------|--------|-------|
-| SECURITY-03 | ✅ Implemented | Structured logging + correlation ID |
-| SECURITY-04 | ✅ Implemented | SecurityHeadersFilter |
-| SECURITY-05 | ✅ Implemented | Bean Validation + JPA parameterized queries |
-| SECURITY-08 | ✅ Implemented | AuthenticationFilter + ownership checks |
-| SECURITY-09 | ✅ Implemented | GlobalExceptionHandler (generic errors) |
-| SECURITY-10 | ✅ Implemented | Fixed versions in pom.xml + package.json |
-| SECURITY-11 | ✅ Implemented | Auth in dedicated module + RateLimitFilter |
-| SECURITY-12 | ✅ Implemented | bcrypt + HttpOnly/Secure/SameSite cookies + brute-force |
-| SECURITY-14 | ✅ Implemented | WARN-level logging on auth failures |
-| SECURITY-15 | ✅ Implemented | GlobalExceptionHandler + fail-closed auth |
+| Regel | Status | Hinweise |
+|-------|--------|----------|
+| SECURITY-03 | ✅ Implementiert | Strukturiertes Logging + Korrelations-ID |
+| SECURITY-04 | ✅ Implementiert | SecurityHeadersFilter |
+| SECURITY-05 | ✅ Implementiert | Bean Validation + JPA parametrisierte Abfragen |
+| SECURITY-08 | ✅ Implementiert | AuthenticationFilter + Eigentuemerpruefungen |
+| SECURITY-09 | ✅ Implementiert | GlobalExceptionHandler (generische Fehler) |
+| SECURITY-10 | ✅ Implementiert | Fixierte Versionen in pom.xml + package.json |
+| SECURITY-11 | ✅ Implementiert | Auth in dediziertem Modul + RateLimitFilter |
+| SECURITY-12 | ✅ Implementiert | bcrypt + HttpOnly/Secure/SameSite Cookies + Brute-Force |
+| SECURITY-14 | ✅ Implementiert | WARN-Level Logging bei Auth-Fehlern |
+| SECURITY-15 | ✅ Implementiert | GlobalExceptionHandler + Fail-Closed Auth |
 
 ### Property-Based Testing
-| Rule | Status | Notes |
-|------|--------|-------|
-| PBT-01 | ✅ Done | Properties identified in functional design |
-| PBT-02 | ✅ Planned | Password hash, cloze generation round-trips |
-| PBT-03 | ✅ Planned | Quiz scoring, SM-2 invariants |
-| PBT-04 | ✅ Planned | Content access dedup, SM-2 monotonic growth |
-| PBT-06 | ✅ Planned | Flashcard lifecycle stateful test |
-| PBT-07 | ✅ Planned | Custom generators for domain objects |
-| PBT-08 | ✅ Configured | Shrinking enabled, seed logging |
-| PBT-09 | ✅ Done | jqwik (Java) + fast-check (JS) selected |
-| PBT-10 | ✅ Planned | PBT complements example-based tests |
+| Regel | Status | Hinweise |
+|-------|--------|----------|
+| PBT-01 | ✅ Erledigt | Eigenschaften im Functional Design identifiziert |
+| PBT-02 | ✅ Geplant | Password-Hash, Cloze-Generierung Round-Trips |
+| PBT-03 | ✅ Geplant | Quiz-Scoring, SM-2-Invarianten |
+| PBT-04 | ✅ Geplant | Content-Access-Dedup, SM-2 monotones Wachstum |
+| PBT-06 | ✅ Geplant | Karteikarten-Lebenszyklus Stateful Test |
+| PBT-07 | ✅ Geplant | Benutzerdefinierte Generatoren fuer Domain-Objekte |
+| PBT-08 | ✅ Konfiguriert | Shrinking aktiviert, Seed-Logging |
+| PBT-09 | ✅ Erledigt | jqwik (Java) + fast-check (JS) ausgewaehlt |
+| PBT-10 | ✅ Geplant | PBT ergaenzt beispielbasierte Tests |
 
-## Overall Status
+## Gesamtstatus
 
-| Aspect | Status |
+| Aspekt | Status |
 |--------|--------|
-| Build | ✅ Ready (code compiles) |
-| Unit Tests | ⏳ Pending execution |
-| Integration Tests | ⏳ Pending execution (manual) |
-| Performance Tests | N/A (MVP local) |
-| Security Compliance | ✅ All applicable rules implemented |
-| PBT Compliance | ✅ Framework configured, properties identified |
-| Ready for Use | ✅ Yes (after build + manual verification) |
+| Build | ✅ Bereit (Code kompiliert) |
+| Unit-Tests | ⏳ Ausfuehrung ausstehend |
+| Integrationstests | ⏳ Ausfuehrung ausstehend (manuell) |
+| Performance-Tests | Nicht zutreffend (lokales MVP) |
+| Sicherheitskonformitaet | ✅ Alle anwendbaren Regeln implementiert |
+| PBT-Konformitaet | ✅ Framework konfiguriert, Eigenschaften identifiziert |
+| Einsatzbereit | ✅ Ja (nach Build + manueller Verifikation) |
 
-## Quick Start
+## Schnellstart
 
 ```bash
-# 1. Start backend
+# 1. Backend starten
 cd backend && ./mvnw spring-boot:run
 
-# 2. Start frontend (new terminal)
+# 2. Frontend starten (neues Terminal)
 cd frontend && npm install && npm start
 
-# 3. Open browser
+# 3. Browser oeffnen
 open http://localhost:3000
 ```
 
-## Next Steps
-- Execute unit tests and fix any failures
-- Run integration test scenarios manually
-- Write automated integration tests (future)
-- Configure CI/CD pipeline (future)
-- Deploy to cloud (future - Operations phase)
+## Naechste Schritte
+- Unit-Tests ausfuehren und etwaige Fehler beheben
+- Integrationstest-Szenarien manuell durchfuehren
+- Automatisierte Integrationstests schreiben (zukuenftig)
+- CI/CD-Pipeline konfigurieren (zukuenftig)
+- In die Cloud deployen (zukuenftig - Operations-Phase)

@@ -1,273 +1,273 @@
 # Reverse Engineering
 
-**Purpose**: Analyze existing codebase and generate comprehensive design artifacts
+**Zweck**: Bestehende Codebasis analysieren und umfassende Design-Artefakte generieren
 
-**Execute when**: Brownfield project detected (existing code found in workspace)
+**Ausfuehren wenn**: Brownfield-Projekt erkannt (bestehender Code im Workspace gefunden)
 
-**Skip when**: Greenfield project (no existing code)
+**Ueberspringen wenn**: Greenfield-Projekt (kein bestehender Code)
 
-**Rerun behavior**: Rerun is controlled by workspace-detection.md. If existing reverse engineering artifacts are found and are still current, they are loaded and reverse engineering is skipped. If artifacts are stale (older than the codebase's last significant modification) or the user explicitly requests a rerun, reverse engineering executes again to ensure artifacts reflect current code state
+**Verhalten bei erneuter Ausfuehrung**: Erneute Ausfuehrung wird durch workspace-detection.md gesteuert. Wenn bestehende Reverse-Engineering-Artefakte gefunden werden und noch aktuell sind, werden sie geladen und Reverse Engineering wird uebersprungen. Wenn Artefakte veraltet sind (aelter als die letzte signifikante Aenderung der Codebasis) oder der Benutzer ausdruecklich eine erneute Ausfuehrung anfordert, wird Reverse Engineering erneut ausgefuehrt, um sicherzustellen, dass Artefakte den aktuellen Code-Zustand widerspiegeln
 
-## Step 1: Multi-Package Discovery
+## Schritt 1: Multi-Paket-Erkennung
 
-### 1.1 Scan Workspace
-- All packages (not just mentioned ones)
-- Package relationships via config files
-- Package types: Application, CDK/Infrastructure, Models, Clients, Tests
+### 1.1 Workspace scannen
+- Alle Pakete (nicht nur erwaehnte)
+- Paketbeziehungen ueber Konfigurationsdateien
+- Pakettypen: Anwendung, CDK/Infrastruktur, Modelle, Clients, Tests
 
-### 1.2 Understand the Business Context
-- The core business that the system is implementing overall
-- The business overview of every package
-- List of Business Transactions that are implemented in the system
+### 1.2 Geschaeftskontext verstehen
+- Das Kerngeschaeft, das das System insgesamt implementiert
+- Die Geschaeftsuebersicht jedes Pakets
+- Liste der Geschaeftstransaktionen, die im System implementiert sind
 
-### 1.3 Infrastructure Discovery
-- CDK packages (package.json with CDK dependencies)
-- Terraform (.tf files)
-- CloudFormation (.yaml/.json templates)
-- Deployment scripts
+### 1.3 Infrastruktur-Erkennung
+- CDK-Pakete (package.json mit CDK-Abhaengigkeiten)
+- Terraform (.tf-Dateien)
+- CloudFormation (.yaml/.json-Templates)
+- Deployment-Skripte
 
-### 1.4 Build System Discovery
-- Build systems: Brazil, Maven, Gradle, npm
-- Config files for build-system declarations
-- Build dependencies between packages
+### 1.4 Build-System-Erkennung
+- Build-Systeme: Brazil, Maven, Gradle, npm
+- Konfigurationsdateien fuer Build-System-Deklarationen
+- Build-Abhaengigkeiten zwischen Paketen
 
-### 1.5 Service Architecture Discovery
-- Lambda functions (handlers, triggers)
-- Container services (Docker/ECS configs)
-- API definitions (Smithy models, OpenAPI specs)
-- Data stores (DynamoDB, S3, etc.)
+### 1.5 Service-Architektur-Erkennung
+- Lambda-Funktionen (Handler, Trigger)
+- Container-Services (Docker/ECS-Konfigurationen)
+- API-Definitionen (Smithy-Modelle, OpenAPI-Spezifikationen)
+- Datenspeicher (DynamoDB, S3 usw.)
 
-### 1.6 Code Quality Analysis
-- Programming languages and frameworks
-- Test coverage indicators
-- Linting configurations
-- CI/CD pipelines
+### 1.6 Codequalitaets-Analyse
+- Programmiersprachen und Frameworks
+- Testabdeckungs-Indikatoren
+- Linting-Konfigurationen
+- CI/CD-Pipelines
 
-## Step 2: Generate Business Overview Documentation
+## Schritt 2: Geschaeftsuebersicht-Dokumentation generieren
 
-Create `aidlc-docs/inception/reverse-engineering/business-overview.md`:
+`aidlc-docs/inception/reverse-engineering/business-overview.md` erstellen:
 
 ```markdown
-# Business Overview
+# Geschaeftsuebersicht
 
-## Business Context Diagram
-[Mermaid diagram showing the Business Context]
+## Geschaeftskontext-Diagramm
+[Mermaid-Diagramm, das den Geschaeftskontext zeigt]
 
-## Business Description
-- **Business Description**: [Overall Business description of what the system does]
-- **Business Transactions**: [List of Business Transactions that the system implements and their descriptions]
-- **Business Dictionary**: [Business dictionary terms that the system follows and their meaning]
+## Geschaeftsbeschreibung
+- **Geschaeftsbeschreibung**: [Gesamte Geschaeftsbeschreibung dessen, was das System tut]
+- **Geschaeftstransaktionen**: [Liste der Geschaeftstransaktionen, die das System implementiert, und deren Beschreibungen]
+- **Geschaeftswoerterbuch**: [Geschaeftsbegriffe, denen das System folgt, und deren Bedeutung]
 
-## Component Level Business Descriptions
-### [Package/Component Name]
-- **Purpose**: [What it does from the business perspective]
-- **Responsibilities**: [Key responsibilities]
+## Geschaeftsbeschreibungen auf Komponentenebene
+### [Paket-/Komponentenname]
+- **Zweck**: [Was es aus Geschaeftsperspektive tut]
+- **Verantwortlichkeiten**: [Hauptverantwortlichkeiten]
 ```
 
-## Step 3: Generate Architecture Documentation
+## Schritt 3: Architektur-Dokumentation generieren
 
-Create `aidlc-docs/inception/reverse-engineering/architecture.md`:
+`aidlc-docs/inception/reverse-engineering/architecture.md` erstellen:
 
 ```markdown
-# System Architecture
+# Systemarchitektur
 
-## System Overview
-[High-level description of the system]
+## Systemueberblick
+[High-Level-Beschreibung des Systems]
 
-## Architecture Diagram
-[Mermaid diagram showing all packages, services, data stores, relationships]
+## Architekturdiagramm
+[Mermaid-Diagramm, das alle Pakete, Services, Datenspeicher, Beziehungen zeigt]
 
-## Component Descriptions
-### [Package/Component Name]
-- **Purpose**: [What it does]
-- **Responsibilities**: [Key responsibilities]
-- **Dependencies**: [What it depends on]
-- **Type**: [Application/Infrastructure/Model/Client/Test]
+## Komponentenbeschreibungen
+### [Paket-/Komponentenname]
+- **Zweck**: [Was es tut]
+- **Verantwortlichkeiten**: [Hauptverantwortlichkeiten]
+- **Abhaengigkeiten**: [Wovon es abhaengt]
+- **Typ**: [Anwendung/Infrastruktur/Modell/Client/Test]
 
-## Data Flow
-[Mermaid sequence diagram of key workflows]
+## Datenfluss
+[Mermaid-Sequenzdiagramm der wichtigsten Workflows]
 
-## Integration Points
-- **External APIs**: [List with purposes]
-- **Databases**: [List with purposes]
-- **Third-party Services**: [List with purposes]
+## Integrationspunkte
+- **Externe APIs**: [Liste mit Zwecken]
+- **Datenbanken**: [Liste mit Zwecken]
+- **Drittanbieter-Services**: [Liste mit Zwecken]
 
-## Infrastructure Components
-- **CDK Stacks**: [List with purposes]
-- **Deployment Model**: [Description]
-- **Networking**: [VPC, subnets, security groups]
+## Infrastrukturkomponenten
+- **CDK-Stacks**: [Liste mit Zwecken]
+- **Deployment-Modell**: [Beschreibung]
+- **Netzwerk**: [VPC, Subnetze, Security Groups]
 ```
 
-## Step 4: Generate Code Structure Documentation
+## Schritt 4: Codestruktur-Dokumentation generieren
 
-Create `aidlc-docs/inception/reverse-engineering/code-structure.md`:
+`aidlc-docs/inception/reverse-engineering/code-structure.md` erstellen:
 
 ```markdown
-# Code Structure
+# Codestruktur
 
-## Build System
-- **Type**: [Maven/Gradle/npm/Brazil]
-- **Configuration**: [Key build files and settings]
+## Build-System
+- **Typ**: [Maven/Gradle/npm/Brazil]
+- **Konfiguration**: [Wichtige Build-Dateien und Einstellungen]
 
-## Key Classes/Modules
-[Mermaid class diagram or module hierarchy]
+## Wichtige Klassen/Module
+[Mermaid-Klassendiagramm oder Modulhierarchie]
 
-### Existing Files Inventory
-[List all source files with their purposes - these are candidates for modification in brownfield projects]
+### Bestandsaufnahme bestehender Dateien
+[Alle Quelldateien mit ihren Zwecken auflisten - diese sind Kandidaten fuer Modifikation in Brownfield-Projekten]
 
-**Example format**:
-- `[path/to/file]` - [Purpose/responsibility]
+**Beispielformat**:
+- `[pfad/zur/datei]` - [Zweck/Verantwortlichkeit]
 
-## Design Patterns
-### [Pattern Name]
-- **Location**: [Where used]
-- **Purpose**: [Why used]
-- **Implementation**: [How implemented]
+## Design-Patterns
+### [Pattern-Name]
+- **Speicherort**: [Wo verwendet]
+- **Zweck**: [Warum verwendet]
+- **Implementierung**: [Wie implementiert]
 
-## Critical Dependencies
-### [Dependency Name]
-- **Version**: [Version number]
-- **Usage**: [How and where used]
-- **Purpose**: [Why needed]
+## Kritische Abhaengigkeiten
+### [Abhaengigkeitsname]
+- **Version**: [Versionsnummer]
+- **Verwendung**: [Wie und wo verwendet]
+- **Zweck**: [Warum benoetigt]
 ```
 
-## Step 5: Generate API Documentation
+## Schritt 5: API-Dokumentation generieren
 
-Create `aidlc-docs/inception/reverse-engineering/api-documentation.md`:
+`aidlc-docs/inception/reverse-engineering/api-documentation.md` erstellen:
 
 ```markdown
-# API Documentation
+# API-Dokumentation
 
-## REST APIs
-### [Endpoint Name]
-- **Method**: [GET/POST/PUT/DELETE]
-- **Path**: [/api/path]
-- **Purpose**: [What it does]
-- **Request**: [Request format]
-- **Response**: [Response format]
+## REST-APIs
+### [Endpunktname]
+- **Methode**: [GET/POST/PUT/DELETE]
+- **Pfad**: [/api/pfad]
+- **Zweck**: [Was es tut]
+- **Anfrage**: [Anfrageformat]
+- **Antwort**: [Antwortformat]
 
-## Internal APIs
-### [Interface/Class Name]
-- **Methods**: [List with signatures]
-- **Parameters**: [Parameter descriptions]
-- **Return Types**: [Return type descriptions]
+## Interne APIs
+### [Schnittstellen-/Klassenname]
+- **Methoden**: [Liste mit Signaturen]
+- **Parameter**: [Parameterbeschreibungen]
+- **Rueckgabetypen**: [Rueckgabetyp-Beschreibungen]
 
-## Data Models
-### [Model Name]
-- **Fields**: [Field descriptions]
-- **Relationships**: [Related models]
-- **Validation**: [Validation rules]
+## Datenmodelle
+### [Modellname]
+- **Felder**: [Feldbeschreibungen]
+- **Beziehungen**: [Verwandte Modelle]
+- **Validierung**: [Validierungsregeln]
 ```
 
-## Step 6: Generate Component Inventory
+## Schritt 6: Komponenteninventar generieren
 
-Create `aidlc-docs/inception/reverse-engineering/component-inventory.md`:
+`aidlc-docs/inception/reverse-engineering/component-inventory.md` erstellen:
 
 ```markdown
-# Component Inventory
+# Komponenteninventar
 
-## Application Packages
-- [Package name] - [Purpose]
+## Anwendungspakete
+- [Paketname] - [Zweck]
 
-## Infrastructure Packages
-- [Package name] - [CDK/Terraform] - [Purpose]
+## Infrastrukturpakete
+- [Paketname] - [CDK/Terraform] - [Zweck]
 
-## Shared Packages
-- [Package name] - [Models/Utilities/Clients] - [Purpose]
+## Geteilte Pakete
+- [Paketname] - [Modelle/Utilities/Clients] - [Zweck]
 
-## Test Packages
-- [Package name] - [Integration/Load/Unit] - [Purpose]
+## Testpakete
+- [Paketname] - [Integration/Last/Unit] - [Zweck]
 
-## Total Count
-- **Total Packages**: [Number]
-- **Application**: [Number]
-- **Infrastructure**: [Number]
-- **Shared**: [Number]
-- **Test**: [Number]
+## Gesamtzahl
+- **Gesamtpakete**: [Anzahl]
+- **Anwendung**: [Anzahl]
+- **Infrastruktur**: [Anzahl]
+- **Geteilt**: [Anzahl]
+- **Test**: [Anzahl]
 ```
 
-## Step 7: Generate Technology Stack Documentation
+## Schritt 7: Technologie-Stack-Dokumentation generieren
 
-Create `aidlc-docs/inception/reverse-engineering/technology-stack.md`:
+`aidlc-docs/inception/reverse-engineering/technology-stack.md` erstellen:
 
 ```markdown
-# Technology Stack
+# Technologie-Stack
 
-## Programming Languages
-- [Language] - [Version] - [Usage]
+## Programmiersprachen
+- [Sprache] - [Version] - [Verwendung]
 
 ## Frameworks
-- [Framework] - [Version] - [Purpose]
+- [Framework] - [Version] - [Zweck]
 
-## Infrastructure
-- [Service] - [Purpose]
+## Infrastruktur
+- [Service] - [Zweck]
 
-## Build Tools
-- [Tool] - [Version] - [Purpose]
+## Build-Tools
+- [Tool] - [Version] - [Zweck]
 
-## Testing Tools
-- [Tool] - [Version] - [Purpose]
+## Test-Tools
+- [Tool] - [Version] - [Zweck]
 ```
 
-## Step 8: Generate Dependencies Documentation
+## Schritt 8: Abhaengigkeiten-Dokumentation generieren
 
-Create `aidlc-docs/inception/reverse-engineering/dependencies.md`:
+`aidlc-docs/inception/reverse-engineering/dependencies.md` erstellen:
 
 ```markdown
-# Dependencies
+# Abhaengigkeiten
 
-## Internal Dependencies
-[Mermaid diagram showing package dependencies]
+## Interne Abhaengigkeiten
+[Mermaid-Diagramm, das Paketabhaengigkeiten zeigt]
 
-### [Package A] depends on [Package B]
-- **Type**: [Compile/Runtime/Test]
-- **Reason**: [Why dependency exists]
+### [Paket A] haengt ab von [Paket B]
+- **Typ**: [Compile/Runtime/Test]
+- **Grund**: [Warum die Abhaengigkeit existiert]
 
-## External Dependencies
-### [Dependency Name]
+## Externe Abhaengigkeiten
+### [Abhaengigkeitsname]
 - **Version**: [Version]
-- **Purpose**: [Why used]
-- **License**: [License type]
+- **Zweck**: [Warum verwendet]
+- **Lizenz**: [Lizenztyp]
 ```
 
-## Step 9: Generate Code Quality Assessment
+## Schritt 9: Codequalitaets-Bewertung generieren
 
-Create `aidlc-docs/inception/reverse-engineering/code-quality-assessment.md`:
+`aidlc-docs/inception/reverse-engineering/code-quality-assessment.md` erstellen:
 
 ```markdown
-# Code Quality Assessment
+# Codequalitaets-Bewertung
 
-## Test Coverage
-- **Overall**: [Percentage or Good/Fair/Poor/None]
-- **Unit Tests**: [Status]
-- **Integration Tests**: [Status]
+## Testabdeckung
+- **Gesamt**: [Prozentsatz oder Gut/Maessig/Schlecht/Keine]
+- **Unit-Tests**: [Status]
+- **Integrationstests**: [Status]
 
-## Code Quality Indicators
-- **Linting**: [Configured/Not configured]
-- **Code Style**: [Consistent/Inconsistent]
-- **Documentation**: [Good/Fair/Poor]
+## Codequalitaets-Indikatoren
+- **Linting**: [Konfiguriert/Nicht konfiguriert]
+- **Code-Stil**: [Konsistent/Inkonsistent]
+- **Dokumentation**: [Gut/Maessig/Schlecht]
 
-## Technical Debt
-- [Issue description and location]
+## Technische Schulden
+- [Problembeschreibung und Speicherort]
 
-## Patterns and Anti-patterns
-- **Good Patterns**: [List]
-- **Anti-patterns**: [List with locations]
+## Muster und Anti-Muster
+- **Gute Muster**: [Liste]
+- **Anti-Muster**: [Liste mit Speicherorten]
 ```
 
-## Step 10: Create Timestamp File
+## Schritt 10: Zeitstempel-Datei erstellen
 
-Create `aidlc-docs/inception/reverse-engineering/reverse-engineering-timestamp.md`:
+`aidlc-docs/inception/reverse-engineering/reverse-engineering-timestamp.md` erstellen:
 
 ```markdown
-# Reverse Engineering Metadata
+# Reverse-Engineering-Metadaten
 
-**Analysis Date**: [ISO timestamp]
-**Analyzer**: AI-DLC
-**Workspace**: [Workspace path]
-**Total Files Analyzed**: [Number]
+**Analysedatum**: [ISO-Zeitstempel]
+**Analysator**: AI-DLC
+**Workspace**: [Workspace-Pfad]
+**Gesamtzahl analysierter Dateien**: [Anzahl]
 
-## Artifacts Generated
+## Generierte Artefakte
 - [x] architecture.md
 - [x] code-structure.md
 - [x] api-documentation.md
@@ -277,35 +277,35 @@ Create `aidlc-docs/inception/reverse-engineering/reverse-engineering-timestamp.m
 - [x] code-quality-assessment.md
 ```
 
-## Step 11: Update State Tracking
+## Schritt 11: Status-Tracking aktualisieren
 
-Update `aidlc-docs/aidlc-state.md`:
-
-```markdown
-## Reverse Engineering Status
-- [x] Reverse Engineering - Completed on [timestamp]
-- **Artifacts Location**: aidlc-docs/inception/reverse-engineering/
-```
-
-## Step 12: Present Completion Message to User
+`aidlc-docs/aidlc-state.md` aktualisieren:
 
 ```markdown
-# 🔍 Reverse Engineering Complete
-
-[AI-generated summary of key findings from analysis in the form of bullet points]
-
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the reverse engineering artifacts at: `aidlc-docs/inception/reverse-engineering/`
-
-> **🚀 <u>**WHAT'S NEXT?**</u>**
->
-> **You may:**
->
-> 🔧 **Request Changes** - Ask for modifications to the reverse engineering analysis if required
-> ✅ **Approve & Continue** - Approve analysis and proceed to **Requirements Analysis**
+## Reverse-Engineering-Status
+- [x] Reverse Engineering - Abgeschlossen am [Zeitstempel]
+- **Artefakt-Speicherort**: aidlc-docs/inception/reverse-engineering/
 ```
 
-## Step 13: Wait for User Approval
+## Schritt 12: Abschlussnachricht dem Benutzer praesentieren
 
-- **MANDATORY**: Do not proceed until user explicitly approves
-- **MANDATORY**: Log user's response in audit.md with complete raw input
+```markdown
+# 🔍 Reverse Engineering abgeschlossen
+
+[KI-generierte Zusammenfassung der wichtigsten Ergebnisse aus der Analyse in Aufzaehlungspunkten]
+
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie die Reverse-Engineering-Artefakte unter: `aidlc-docs/inception/reverse-engineering/`
+
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
+>
+> **Sie koennen:**
+>
+> 🔧 **Aenderungen anfordern** - Bei Bedarf Aenderungen an der Reverse-Engineering-Analyse anfordern
+> ✅ **Genehmigen & Fortfahren** - Analyse genehmigen und zu **Anforderungsanalyse** fortfahren
+```
+
+## Schritt 13: Auf Benutzergenehmigung warten
+
+- **VERPFLICHTEND**: Nicht fortfahren, bis der Benutzer ausdruecklich genehmigt
+- **VERPFLICHTEND**: Antwort des Benutzers in audit.md mit vollstaendiger Roheingabe protokollieren

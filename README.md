@@ -1,30 +1,30 @@
-# Plataforma de Estudo para Vestibular
+# Lernplattform fuer Vestibular
 
-Plataforma web para estudantes de vestibular com conteúdo curado, quizzes com feedback imediato, flashcards com repetição espaçada e painel de progresso.
+Webplattform fuer Vestibular-Studenten mit kuratierten Inhalten, Quizzes mit sofortigem Feedback, Karteikarten mit verteilter Wiederholung und Fortschritts-Dashboard.
 
-Projeto desenvolvido com auxílio do **AI-DLC** (AI-assisted Development Life Cycle).
+Projekt entwickelt mit Unterstuetzung des **AI-DLC** (AI-assisted Development Life Cycle).
 
 ## Tech Stack
 
 - **Backend**: Java 21 + Spring Boot 3.3 + Spring Data JPA + SQLite
 - **Frontend**: React 18 + CRA + React Router 6 + react-i18next
-- **Segurança**: Session-based auth, BCrypt, brute-force protection
-- **Testes**: JUnit 5 + jqwik (PBT) · Jest + fast-check (PBT)
+- **Sicherheit**: Session-basierte Authentifizierung, BCrypt, Brute-Force-Schutz
+- **Tests**: JUnit 5 + jqwik (PBT) · Jest + fast-check (PBT)
 
-## Funcionalidades
+## Funktionen
 
-- Cadastro e login com email/senha
-- Catálogo de conteúdo por disciplina (4 áreas ENEM)
-- Quizzes com feedback imediato (uma questão por vez)
-- Upload de texto com geração automática de questões
-- Flashcards com repetição espaçada (SM-2)
-- Painel de progresso semanal
-- Menu lateral responsivo
-- Internacionalização (pt-BR)
+- Registrierung und Anmeldung mit E-Mail/Passwort
+- Inhaltskatalog nach Fachbereich (4 ENEM-Bereiche)
+- Quizzes mit sofortigem Feedback (eine Frage auf einmal)
+- Text-Upload mit automatischer Fragengenerierung
+- Karteikarten mit verteilter Wiederholung (SM-2)
+- Woechentliches Fortschritts-Dashboard
+- Responsives Seitenmenue
+- Internationalisierung (pt-BR)
 
-## Como Rodar
+## Ausfuehrung
 
-O código-fonte está no ZIP anexo. Após extrair:
+Der Quellcode befindet sich in der beigefuegten ZIP-Datei. Nach dem Entpacken:
 
 ```bash
 # Backend
@@ -39,37 +39,37 @@ npm start
 # → http://localhost:3000
 ```
 
-**Pré-requisitos**: Java 21+, Maven 3.9+, Node.js 18+
+**Voraussetzungen**: Java 21+, Maven 3.9+, Node.js 18+
 
-**Usuário demo**: demo@vestibular.com / 12345678
+**Demo-Benutzer**: demo@vestibular.com / 12345678
 
-## Estrutura do Código (dentro do ZIP)
+## Codestruktur (innerhalb der ZIP-Datei)
 
 ```
 backend/
 ├── src/main/java/com/vestibular/app/
-│   ├── controller/   # 6 REST controllers
-│   ├── service/      # 6 services (auth, content, quiz, generator, flashcard, progress)
-│   ├── repository/   # 8 repositories
-│   ├── model/        # 9 entidades JPA
+│   ├── controller/   # 6 REST-Controller
+│   ├── service/      # 6 Services (Auth, Inhalt, Quiz, Generator, Karteikarten, Fortschritt)
+│   ├── repository/   # 8 Repositories
+│   ├── model/        # 9 JPA-Entitaeten
 │   ├── dto/          # DTOs
-│   └── config/       # Security, CORS, session, seed data
+│   └── config/       # Sicherheit, CORS, Session, Seed-Daten
 
 frontend/
 ├── src/
-│   ├── pages/        # 11 páginas
-│   ├── components/   # 8 componentes reutilizáveis
-│   ├── hooks/        # 4 custom hooks
-│   ├── services/     # 6 API services
+│   ├── pages/        # 11 Seiten
+│   ├── components/   # 8 wiederverwendbare Komponenten
+│   ├── hooks/        # 4 Custom Hooks
+│   ├── services/     # 6 API-Services
 │   └── i18n/         # pt-BR
 ```
 
-## Sobre o AI-DLC
+## Ueber AI-DLC
 
-O workflow AI-DLC guiou todo o desenvolvimento em 3 fases:
+Der AI-DLC-Workflow hat die gesamte Entwicklung in 3 Phasen geleitet:
 
-1. **Inception** — Requisitos, user stories, application design, decomposição em 3 unidades
-2. **Construction** — Functional design, NFR, code generation por unidade
-3. **Build & Test** — Instruções de build e testes
+1. **Inception** -- Anforderungen, User Stories, Application Design, Zerlegung in 3 Einheiten
+2. **Construction** -- Functional Design, NFR, Codegenerierung pro Einheit
+3. **Build & Test** -- Build- und Testanweisungen
 
-Documentação completa do processo disponível em `aidlc-docs/` dentro do ZIP.
+Vollstaendige Prozessdokumentation verfuegbar in `aidlc-docs/` innerhalb der ZIP-Datei.

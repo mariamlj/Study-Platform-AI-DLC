@@ -1,11 +1,11 @@
-# Component Dependencies — Plataforma de Estudo para Vestibular
+# Komponentenabhaengigkeiten -- Lernplattform fuer Vestibular
 
-## Backend Dependency Matrix
+## Backend-Abhaengigkeitsmatrix
 
-### Controller → Service Dependencies
+### Controller -> Service-Abhaengigkeiten
 
-| Controller | Depends On |
-|-----------|-----------|
+| Controller | Abhaengig von |
+|-----------|--------------|
 | AuthController | AuthService |
 | ContentController | ContentService |
 | QuizController | QuizService |
@@ -13,10 +13,10 @@
 | FlashcardController | FlashcardService |
 | ProgressController | ProgressService |
 
-### Service → Repository Dependencies
+### Service -> Repository-Abhaengigkeiten
 
-| Service | Depends On |
-|---------|-----------|
+| Service | Abhaengig von |
+|---------|--------------|
 | AuthService | UserRepository |
 | ContentService | ContentRepository, ContentAccessRepository |
 | QuizService | QuizRepository, QuizResultRepository |
@@ -24,18 +24,18 @@
 | FlashcardService | FlashcardRepository |
 | ProgressService | QuizResultRepository, ContentAccessRepository, FlashcardRepository |
 
-### Cross-Service Dependencies
-- Nenhuma dependência direta entre services (cada service é independente)
-- ProgressService consulta dados de múltiplos repositories mas não depende de outros services
+### Service-uebergreifende Abhaengigkeiten
+- Keine direkte Abhaengigkeit zwischen Services (jeder Service ist unabhaengig)
+- ProgressService fragt Daten aus mehreren Repositories ab, haengt aber nicht von anderen Services ab
 
 ---
 
-## Frontend Dependency Matrix
+## Frontend-Abhaengigkeitsmatrix
 
-### Page → Hook Dependencies
+### Seite -> Hook-Abhaengigkeiten
 
-| Page | Hooks Used |
-|------|-----------|
+| Seite | Verwendete Hooks |
+|-------|-----------------|
 | LoginPage | useAuth |
 | RegisterPage | useAuth |
 | HomePage | useApi |
@@ -48,10 +48,10 @@
 | UploadPage | useApi |
 | ProfilePage | useProgress, useAuth |
 
-### Page → Component Dependencies
+### Seite -> Komponenten-Abhaengigkeiten
 
-| Page | Components Used |
-|------|---------------|
+| Seite | Verwendete Komponenten |
+|-------|----------------------|
 | HomePage | Sidebar, ContentCard, DisciplineFilter |
 | ContentPage | Sidebar |
 | QuizListPage | Sidebar, DisciplineFilter |
@@ -61,11 +61,11 @@
 | FlashcardReviewPage | Sidebar, FlashcardCard |
 | UploadPage | Sidebar |
 | ProfilePage | Sidebar, ProgressCounter |
-| All authenticated pages | ProtectedRoute |
+| Alle authentifizierten Seiten | ProtectedRoute |
 
-### Hook → Service Dependencies
+### Hook -> Service-Abhaengigkeiten
 
-| Hook | API Service |
+| Hook | API-Service |
 |------|------------|
 | useAuth | authService |
 | useQuiz | quizService |
@@ -74,9 +74,9 @@
 
 ---
 
-## Frontend ↔ Backend Communication
+## Frontend <-> Backend-Kommunikation
 
-### API Contract Summary
+### API-Vertragszusammenfassung
 
 ```
 Frontend (React)          Backend (Spring Boot)
@@ -113,35 +113,35 @@ progressService    ──→    ProgressController
   GET  /api/progress/weekly
 ```
 
-### Authentication Flow
+### Authentifizierungsablauf
 ```
-1. Login: POST /api/users/login → recebe token (cookie HttpOnly)
-2. Requests autenticados: cookie enviado automaticamente
-3. Backend: interceptor valida sessão em cada request
-4. Logout: POST /api/users/logout → invalida sessão server-side
-```
-
-### Data Flow — Quiz Execution
-```
-1. QuizListPage: GET /api/quizzes?discipline=X → lista de quizzes
-2. QuizPage: GET /api/quizzes/:id → quiz com questões
-3. Usuário responde questões (estado local no useQuiz hook)
-4. QuizPage: POST /api/quiz-results → resultado calculado
-5. QuizResultPage: exibe resultado retornado
+1. Anmeldung: POST /api/users/login -> Token empfangen (HttpOnly-Cookie)
+2. Authentifizierte Requests: Cookie automatisch gesendet
+3. Backend: Interceptor validiert Session bei jedem Request
+4. Abmeldung: POST /api/users/logout -> Session serverseitig invalidieren
 ```
 
-### Data Flow — Flashcard Review (SM-2)
+### Datenfluss -- Quiz-Ausfuehrung
 ```
-1. FlashcardReviewPage: GET /api/flashcards/review → cards pendentes
-2. Usuário vê frente → flip → vê verso → avalia (0-5)
-3. POST /api/flashcards/:id/review → SM-2 aplicado, card atualizado
-4. Próximo card da fila (estado local no useFlashcardReview hook)
-5. Quando fila vazia → sessão completa
+1. QuizListPage: GET /api/quizzes?discipline=X -> Liste von Quizzes
+2. QuizPage: GET /api/quizzes/:id -> Quiz mit Fragen
+3. Benutzer beantwortet Fragen (lokaler Zustand im useQuiz-Hook)
+4. QuizPage: POST /api/quiz-results -> berechnetes Ergebnis
+5. QuizResultPage: zeigt zurueckgegebenes Ergebnis an
+```
+
+### Datenfluss -- Karteikarten-Wiederholung (SM-2)
+```
+1. FlashcardReviewPage: GET /api/flashcards/review -> ausstehende Karten
+2. Benutzer sieht Vorderseite -> umdrehen -> sieht Rueckseite -> bewertet (0-5)
+3. POST /api/flashcards/:id/review -> SM-2 angewandt, Karte aktualisiert
+4. Naechste Karte aus der Warteschlange (lokaler Zustand im useFlashcardReview-Hook)
+5. Wenn Warteschlange leer -> Sitzung abgeschlossen
 ```
 
 ---
 
-## Database Entity Relationships
+## Datenbank-Entitaetsbeziehungen
 
 ```
 User (1) ──── (N) Flashcard
@@ -155,5 +155,5 @@ Quiz (1) ──── (N) QuizResult
 
 UploadedMaterial (1) ──── (N) GeneratedQuestion
 
-Discipline: enum (LINGUAGENS, MATEMATICA, CIENCIAS_HUMANAS, CIENCIAS_NATUREZA)
+Discipline: Enum (LINGUAGENS, MATEMATICA, CIENCIAS_HUMANAS, CIENCIAS_NATUREZA)
 ```

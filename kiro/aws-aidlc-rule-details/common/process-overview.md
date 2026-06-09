@@ -1,60 +1,60 @@
-# AI-DLC Adaptive Workflow Overview
+# AI-DLC Adaptiver Workflow - Ueberblick
 
-**Purpose**: Technical reference for AI model and developers to understand complete workflow structure.
+**Zweck**: Technische Referenz fuer KI-Modell und Entwickler zum Verstaendnis der vollstaendigen Workflow-Struktur.
 
-**Note**: Similar content exists in welcome-message.md (user welcome message) and README.md (documentation). This duplication is INTENTIONAL - each file serves a different purpose:
-- **This file**: Detailed technical reference with Mermaid diagram for AI model context loading
-- **welcome-message.md**: User-facing welcome message with ASCII diagram
-- **README.md**: Human-readable documentation for repository
+**Hinweis**: Aehnlicher Inhalt existiert in welcome-message.md (Benutzer-Willkommensnachricht) und README.md (Dokumentation). Diese Duplizierung ist BEABSICHTIGT - jede Datei dient einem anderen Zweck:
+- **Diese Datei**: Detaillierte technische Referenz mit Mermaid-Diagramm fuer KI-Modell-Kontextladung
+- **welcome-message.md**: Benutzerorientierte Willkommensnachricht mit ASCII-Diagramm
+- **README.md**: Menschenlesbare Dokumentation fuer das Repository
 
-## The Three-Phase Lifecycle:
-• **INCEPTION PHASE**: Planning and architecture (Workspace Detection + conditional phases + Workflow Planning)
-• **CONSTRUCTION PHASE**: Design, implementation, build and test (per-unit design + Code Generation + Build & Test)
-• **OPERATIONS PHASE**: Placeholder for future deployment and monitoring workflows
+## Der Drei-Phasen-Lebenszyklus:
+* **INCEPTION-PHASE**: Planung und Architektur (Workspace-Erkennung + bedingte Phasen + Workflow-Planung)
+* **CONSTRUCTION-PHASE**: Design, Implementierung, Build und Test (pro Unit-Design + Code-Generierung + Build & Test)
+* **OPERATIONS-PHASE**: Platzhalter fuer zukuenftige Deployment- und Monitoring-Workflows
 
-## The Adaptive Workflow:
-• **Workspace Detection** (always) → **Reverse Engineering** (brownfield only) → **Requirements Analysis** (always, adaptive depth) → **Conditional Phases** (as needed) → **Workflow Planning** (always) → **Code Generation** (always, per-unit) → **Build and Test** (always)
+## Der adaptive Workflow:
+* **Workspace-Erkennung** (immer) -> **Reverse Engineering** (nur Brownfield) -> **Anforderungsanalyse** (immer, adaptive Tiefe) -> **Bedingte Phasen** (nach Bedarf) -> **Workflow-Planung** (immer) -> **Code-Generierung** (immer, pro Unit) -> **Build und Test** (immer)
 
-## How It Works:
-• **AI analyzes** your request, workspace, and complexity to determine which stages are needed
-• **These stages always execute**: Workspace Detection, Requirements Analysis (adaptive depth), Workflow Planning, Code Generation (per-unit), Build and Test
-• **All other stages are conditional**: Reverse Engineering, User Stories, Application Design, Units Generation, per-unit design stages (Functional Design, NFR Requirements, NFR Design, Infrastructure Design)
-• **No fixed sequences**: Stages execute in the order that makes sense for your specific task
+## So funktioniert es:
+* **KI analysiert** Ihre Anfrage, Ihren Workspace und die Komplexitaet, um zu bestimmen, welche Stufen benoetigt werden
+* **Diese Stufen werden immer ausgefuehrt**: Workspace-Erkennung, Anforderungsanalyse (adaptive Tiefe), Workflow-Planung, Code-Generierung (pro Unit), Build und Test
+* **Alle anderen Stufen sind bedingt**: Reverse Engineering, User Stories, Anwendungsdesign, Units-Generierung, Pro-Unit-Design-Stufen (Funktionales Design, NFR-Anforderungen, NFR-Design, Infrastruktur-Design)
+* **Keine festen Reihenfolgen**: Stufen werden in der Reihenfolge ausgefuehrt, die fuer Ihre spezifische Aufgabe sinnvoll ist
 
-## Your Team's Role:
-• **Answer questions** in dedicated question files using [Answer]: tags with letter choices (A, B, C, D, E)
-• **Option E available**: Choose "Other" and describe your custom response if provided options don't match
-• **Work as a team** to review and approve each phase before proceeding
-• **Collectively decide** on architectural approach when needed
-• **Important**: This is a team effort - involve relevant stakeholders for each phase
+## Die Rolle Ihres Teams:
+* **Fragen beantworten** in dedizierten Fragedateien mit [Answer]:-Tags und Buchstabenauswahl (A, B, C, D, E)
+* **Option E verfuegbar**: "Andere" waehlen und Ihre benutzerdefinierte Antwort beschreiben, wenn die angebotenen Optionen nicht passen
+* **Als Team arbeiten**, um jede Phase zu ueberpruefen und zu genehmigen, bevor fortgefahren wird
+* **Gemeinsam entscheiden** ueber den architektonischen Ansatz bei Bedarf
+* **Wichtig**: Dies ist eine Teamarbeit - relevante Stakeholder fuer jede Phase einbeziehen
 
-## AI-DLC Three-Phase Workflow:
+## AI-DLC Drei-Phasen-Workflow:
 
 ```mermaid
 flowchart TD
-    Start(["User Request"])
+    Start(["Benutzeranfrage"])
     
-    subgraph INCEPTION["🔵 INCEPTION PHASE"]
-        WD["Workspace Detection<br/><b>ALWAYS</b>"]
-        RE["Reverse Engineering<br/><b>CONDITIONAL</b>"]
-        RA["Requirements Analysis<br/><b>ALWAYS</b>"]
-        Stories["User Stories<br/><b>CONDITIONAL</b>"]
-        WP["Workflow Planning<br/><b>ALWAYS</b>"]
-        AppDesign["Application Design<br/><b>CONDITIONAL</b>"]
-        UnitsG["Units Generation<br/><b>CONDITIONAL</b>"]
+    subgraph INCEPTION["🔵 INCEPTION-PHASE"]
+        WD["Workspace-Erkennung<br/><b>IMMER</b>"]
+        RE["Reverse Engineering<br/><b>BEDINGT</b>"]
+        RA["Anforderungsanalyse<br/><b>IMMER</b>"]
+        Stories["User Stories<br/><b>BEDINGT</b>"]
+        WP["Workflow-Planung<br/><b>IMMER</b>"]
+        AppDesign["Anwendungsdesign<br/><b>BEDINGT</b>"]
+        UnitsG["Units-Generierung<br/><b>BEDINGT</b>"]
     end
     
-    subgraph CONSTRUCTION["🟢 CONSTRUCTION PHASE"]
-        FD["Functional Design<br/><b>CONDITIONAL</b>"]
-        NFRA["NFR Requirements<br/><b>CONDITIONAL</b>"]
-        NFRD["NFR Design<br/><b>CONDITIONAL</b>"]
-        ID["Infrastructure Design<br/><b>CONDITIONAL</b>"]
-        CG["Code Generation<br/><b>ALWAYS</b>"]
-        BT["Build and Test<br/><b>ALWAYS</b>"]
+    subgraph CONSTRUCTION["🟢 CONSTRUCTION-PHASE"]
+        FD["Funktionales Design<br/><b>BEDINGT</b>"]
+        NFRA["NFR-Anforderungen<br/><b>BEDINGT</b>"]
+        NFRD["NFR-Design<br/><b>BEDINGT</b>"]
+        ID["Infrastruktur-Design<br/><b>BEDINGT</b>"]
+        CG["Code-Generierung<br/><b>IMMER</b>"]
+        BT["Build und Test<br/><b>IMMER</b>"]
     end
     
-    subgraph OPERATIONS["🟡 OPERATIONS PHASE"]
-        OPS["Operations<br/><b>PLACEHOLDER</b>"]
+    subgraph OPERATIONS["🟡 OPERATIONS-PHASE"]
+        OPS["Operations<br/><b>PLATZHALTER</b>"]
     end
     
     Start --> WD
@@ -79,10 +79,10 @@ flowchart TD
     NFRA --> CG
     NFRD --> CG
     ID --> CG
-    CG -.->|Next Unit| FD
+    CG -.->|Naechste Unit| FD
     CG --> BT
     BT -.-> OPS
-    BT --> End(["Complete"])
+    BT --> End(["Abgeschlossen"])
     
     style WD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
     style RA fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
@@ -109,33 +109,33 @@ flowchart TD
     linkStyle default stroke:#333,stroke-width:2px
 ```
 
-**Stage Descriptions:**
+**Stufenbeschreibungen:**
 
-**🔵 INCEPTION PHASE** - Planning and Architecture
-- Workspace Detection: Analyze workspace state and project type (ALWAYS)
-- Reverse Engineering: Analyze existing codebase (CONDITIONAL - Brownfield only)
-- Requirements Analysis: Gather and validate requirements (ALWAYS - Adaptive depth)
-- User Stories: Create user stories and personas (CONDITIONAL)
-- Workflow Planning: Create execution plan (ALWAYS)
-- Application Design: High-level component identification and service layer design (CONDITIONAL)
-- Units Generation: Decompose into units of work (CONDITIONAL)
+**🔵 INCEPTION-PHASE** - Planung und Architektur
+- Workspace-Erkennung: Workspace-Zustand und Projekttyp analysieren (IMMER)
+- Reverse Engineering: Bestehende Codebasis analysieren (BEDINGT - nur Brownfield)
+- Anforderungsanalyse: Anforderungen sammeln und validieren (IMMER - Adaptive Tiefe)
+- User Stories: User Stories und Personas erstellen (BEDINGT)
+- Workflow-Planung: Ausfuehrungsplan erstellen (IMMER)
+- Anwendungsdesign: High-Level-Komponentenidentifikation und Service-Layer-Design (BEDINGT)
+- Units-Generierung: In Arbeitseinheiten zerlegen (BEDINGT)
 
-**🟢 CONSTRUCTION PHASE** - Design, Implementation, Build and Test
-- Functional Design: Detailed business logic design per unit (CONDITIONAL, per-unit)
-- NFR Requirements: Determine NFRs and select tech stack (CONDITIONAL, per-unit)
-- NFR Design: Incorporate NFR patterns and logical components (CONDITIONAL, per-unit)
-- Infrastructure Design: Map to actual infrastructure services (CONDITIONAL, per-unit)
-- Code Generation: Generate code with Part 1 - Planning, Part 2 - Generation (ALWAYS, per-unit)
-- Build and Test: Build all units and execute comprehensive testing (ALWAYS)
+**🟢 CONSTRUCTION-PHASE** - Design, Implementierung, Build und Test
+- Funktionales Design: Detailliertes Geschaeftslogik-Design pro Unit (BEDINGT, pro Unit)
+- NFR-Anforderungen: NFRs bestimmen und Tech-Stack auswaehlen (BEDINGT, pro Unit)
+- NFR-Design: NFR-Muster und logische Komponenten einarbeiten (BEDINGT, pro Unit)
+- Infrastruktur-Design: Auf tatsaechliche Infrastruktur-Services abbilden (BEDINGT, pro Unit)
+- Code-Generierung: Code generieren mit Teil 1 - Planung, Teil 2 - Generierung (IMMER, pro Unit)
+- Build und Test: Alle Units bauen und umfassende Tests ausfuehren (IMMER)
 
-**🟡 OPERATIONS PHASE** - Placeholder
-- Operations: Placeholder for future deployment and monitoring workflows (PLACEHOLDER)
+**🟡 OPERATIONS-PHASE** - Platzhalter
+- Operations: Platzhalter fuer zukuenftige Deployment- und Monitoring-Workflows (PLATZHALTER)
 
-**Key Principles:**
-- Phases execute only when they add value
-- Each phase independently evaluated
-- INCEPTION focuses on "what" and "why"
-- CONSTRUCTION focuses on "how" plus "build and test"
-- OPERATIONS is placeholder for future expansion
-- Simple changes may skip conditional INCEPTION stages
-- Complex changes get full INCEPTION and CONSTRUCTION treatment
+**Schluesselprinzipien:**
+- Phasen werden nur ausgefuehrt, wenn sie Mehrwert bieten
+- Jede Phase wird unabhaengig bewertet
+- INCEPTION konzentriert sich auf "Was" und "Warum"
+- CONSTRUCTION konzentriert sich auf "Wie" plus "Build und Test"
+- OPERATIONS ist Platzhalter fuer zukuenftige Erweiterung
+- Einfache Aenderungen koennen bedingte INCEPTION-Stufen ueberspringen
+- Komplexe Aenderungen erhalten vollstaendige INCEPTION- und CONSTRUCTION-Behandlung

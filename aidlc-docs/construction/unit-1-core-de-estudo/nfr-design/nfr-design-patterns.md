@@ -1,229 +1,229 @@
-# NFR Design Patterns — Unit 1: Core de Estudo
+# NFR-Designmuster -- Einheit 1: Lernkern
 
-## Security Patterns
+## Sicherheitsmuster
 
-### Pattern 1: Authentication Filter Chain (SECURITY-08, SECURITY-12)
+### Muster 1: Authentifizierungs-Filterkette (SECURITY-08, SECURITY-12)
 
 ```
 HTTP Request
     |
     v
-[CorsFilter] ──→ Validate origin (localhost:3000 only)
+[CorsFilter] ──→ Origin validieren (nur localhost:3000)
     |
     v
-[SecurityHeadersFilter] ──→ Add CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy
+[SecurityHeadersFilter] ──→ CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy hinzufuegen
     |
     v
-[CorrelationIdFilter] ──→ Generate UUID, set MDC, add to response header
+[CorrelationIdFilter] ──→ UUID generieren, MDC setzen, zum Response-Header hinzufuegen
     |
     v
-[AuthenticationFilter] ──→ Extract SESSION_ID cookie
-    |                       ├── No cookie → 401 (if protected route)
-    |                       ├── Invalid/expired session → 401
-    |                       └── Valid session → set userId in request attribute
+[AuthenticationFilter] ──→ SESSION_ID-Cookie extrahieren
+    |                       ├── Kein Cookie -> 401 (falls geschuetzte Route)
+    |                       ├── Ungueltige/abgelaufene Session -> 401
+    |                       └── Gueltige Session -> userId im Request-Attribut setzen
     v
-[RateLimitFilter] ──→ Check brute-force lock (login endpoint only)
-    |                  ├── Locked → 429 Too Many Requests
-    |                  └── Not locked → proceed
+[RateLimitFilter] ──→ Brute-Force-Sperre pruefen (nur Login-Endpunkt)
+    |                  ├── Gesperrt -> 429 Too Many Requests
+    |                  └── Nicht gesperrt -> fortfahren
     v
-[Controller] ──→ Process request
+[Controller] ──→ Request verarbeiten
 ```
 
-**Implementation**: Spring Security filter chain com custom filters.
-- Rotas públicas: `/api/users/register`, `/api/users/login`
-- Todas as demais rotas: requerem sessão válida
+**Implementierung**: Spring Security Filterkette mit benutzerdefinierten Filtern.
+- Oeffentliche Routen: `/api/users/register`, `/api/users/login`
+- Alle anderen Routen: erfordern gueltige Session
 
-### Pattern 2: Input Validation Layer (SECURITY-05)
+### Muster 2: Eingabevalidierungsschicht (SECURITY-05)
 
 ```
-Controller Method
+Controller-Methode
     |
     v
-[@Valid annotation] ──→ Bean Validation (Jakarta)
+[@Valid Annotation] ──→ Bean Validation (Jakarta)
     |                    ├── @NotBlank, @Email, @Size, @Min, @Max
-    |                    └── Validation failure → 400 Bad Request
+    |                    └── Validierungsfehler -> 400 Bad Request
     |
     v
-[Custom Validators] ──→ Business rule validation
-    |                    ├── Email uniqueness (register)
-    |                    ├── Discipline enum validity
-    |                    └── Ownership check (userId match)
+[Benutzerdefinierte Validatoren] ──→ Geschaeftsregel-Validierung
+    |                    ├── E-Mail-Eindeutigkeit (Registrierung)
+    |                    ├── Discipline-Enum-Gueltigkeit
+    |                    └── Eigentuemerpruefung (userId-Abgleich)
     |
     v
-[Service Layer] ──→ Business logic execution
+[Service-Schicht] ──→ Geschaeftslogik-Ausfuehrung
 ```
 
-**Implementation**: 
-- DTOs com annotations Jakarta Validation
-- `@ControllerAdvice` para capturar `MethodArgumentNotValidException`
-- Custom validators como Spring `@Component`
+**Implementierung**: 
+- DTOs mit Jakarta-Validation-Annotationen
+- `@ControllerAdvice` zum Abfangen von `MethodArgumentNotValidException`
+- Benutzerdefinierte Validatoren als Spring `@Component`
 
-### Pattern 3: Global Exception Handling (SECURITY-09, SECURITY-15)
+### Muster 3: Globale Ausnahmebehandlung (SECURITY-09, SECURITY-15)
 
 ```
-Exception thrown anywhere
+Ausnahme irgendwo geworfen
     |
     v
 [GlobalExceptionHandler (@ControllerAdvice)]
     |
-    ├── ValidationException → 400 {error: "Dados inválidos", details: [...]}
-    ├── AuthenticationException → 401 {error: "Não autenticado"}
-    ├── ForbiddenException → 403 {error: "Acesso negado"}
-    ├── NotFoundException → 404 {error: "Recurso não encontrado"}
-    ├── RateLimitException → 429 {error: "Muitas tentativas. Tente em X minutos"}
-    └── Exception (generic) → 500 {error: "Erro interno do servidor"}
-         └── Log full stack trace (NEVER expose to client)
+    ├── ValidationException -> 400 {error: "Ungueltige Daten", details: [...]}
+    ├── AuthenticationException -> 401 {error: "Nicht authentifiziert"}
+    ├── ForbiddenException -> 403 {error: "Zugriff verweigert"}
+    ├── NotFoundException -> 404 {error: "Ressource nicht gefunden"}
+    ├── RateLimitException -> 429 {error: "Zu viele Versuche. Versuchen Sie es in X Minuten"}
+    └── Exception (generisch) -> 500 {error: "Interner Serverfehler"}
+         └── Vollstaendigen Stack-Trace protokollieren (NIEMALS dem Client offenlegen)
 ```
 
-**Implementation**: `@RestControllerAdvice` com `@ExceptionHandler` methods.
+**Implementierung**: `@RestControllerAdvice` mit `@ExceptionHandler`-Methoden.
 
-### Pattern 4: Password Security (SECURITY-12)
+### Muster 4: Passwortsicherheit (SECURITY-12)
 
 ```
-Registration:
-  password → BCryptPasswordEncoder.encode(password, strength=10) → passwordHash → DB
+Registrierung:
+  password -> BCryptPasswordEncoder.encode(password, strength=10) -> passwordHash -> DB
 
-Login:
-  password + storedHash → BCryptPasswordEncoder.matches(password, storedHash) → boolean
+Anmeldung:
+  password + storedHash -> BCryptPasswordEncoder.matches(password, storedHash) -> boolean
 ```
 
-**Implementation**: Spring Security `BCryptPasswordEncoder` bean.
+**Implementierung**: Spring Security `BCryptPasswordEncoder` Bean.
 
 ---
 
-## Performance Patterns
+## Performance-Muster
 
-### Pattern 5: Lazy Loading with Fetch Strategy
-
-```
-Quiz listing: SELECT quiz + COUNT(questions) ──→ QuizSummaryDTO (no questions loaded)
-Quiz execution: SELECT quiz JOIN questions ──→ QuizDTO (questions eager-loaded)
-Content listing: SELECT content (body excluded) ──→ ContentSummaryDTO
-Content view: SELECT content (full) ──→ ContentDTO
-```
-
-**Implementation**: 
-- JPA `@EntityGraph` para controlar fetch strategy
-- DTOs separados para summary vs full (evita N+1)
-- `@Query` customizadas com projections
-
-### Pattern 6: Connection Pooling
+### Muster 5: Lazy Loading mit Fetch-Strategie
 
 ```
-Application → HikariCP (default Spring Boot) → SQLite
-  - Maximum pool size: 10 (SQLite é single-writer)
-  - Connection timeout: 30s
-  - Idle timeout: 600s
+Quiz-Auflistung: SELECT quiz + COUNT(questions) ──→ QuizSummaryDTO (keine Fragen geladen)
+Quiz-Ausfuehrung: SELECT quiz JOIN questions ──→ QuizDTO (Fragen eager-loaded)
+Inhaltsauflistung: SELECT content (body ausgeschlossen) ──→ ContentSummaryDTO
+Inhaltsansicht: SELECT content (vollstaendig) ──→ ContentDTO
 ```
 
-**Implementation**: Configuração em `application.properties`. SQLite suporta múltiplos readers mas single writer — pool size limitado.
+**Implementierung**: 
+- JPA `@EntityGraph` zur Steuerung der Fetch-Strategie
+- Getrennte DTOs fuer Summary vs. Full (vermeidet N+1)
+- Benutzerdefinierte `@Query` mit Projektionen
+
+### Muster 6: Connection Pooling
+
+```
+Anwendung -> HikariCP (Spring Boot Standard) -> SQLite
+  - Maximale Pool-Groesse: 10 (SQLite ist Single-Writer)
+  - Verbindungs-Timeout: 30s
+  - Leerlauf-Timeout: 600s
+```
+
+**Implementierung**: Konfiguration in `application.properties`. SQLite unterstuetzt mehrere Reader aber nur einen Writer -- Pool-Groesse begrenzt.
 
 ---
 
-## Reliability Patterns
+## Zuverlaessigkeitsmuster
 
-### Pattern 7: Fail-Closed Authentication (SECURITY-15)
-
-```
-Session validation:
-  - Any exception during validation → DENY access (401)
-  - Never fail-open (never allow access on error)
-  - Log the failure for debugging
-```
-
-### Pattern 8: Transactional Boundaries
+### Muster 7: Fail-Closed-Authentifizierung (SECURITY-15)
 
 ```
-Read operations: @Transactional(readOnly = true)
-Write operations: @Transactional
-  - Quiz result submission: atomic (calculate + persist)
-  - User registration: atomic (check uniqueness + create)
-  - Content access: atomic (check dedup + create if needed)
+Session-Validierung:
+  - Jede Ausnahme waehrend der Validierung -> Zugriff VERWEIGERN (401)
+  - Niemals fail-open (niemals Zugriff bei Fehler erlauben)
+  - Fehler fuer Debugging protokollieren
 ```
 
-**Implementation**: Spring `@Transactional` em service methods.
+### Muster 8: Transaktionsgrenzen
+
+```
+Leseoperationen: @Transactional(readOnly = true)
+Schreiboperationen: @Transactional
+  - Quiz-Ergebnis-Einreichung: atomar (berechnen + speichern)
+  - Benutzerregistrierung: atomar (Eindeutigkeit pruefen + erstellen)
+  - Inhaltszugriff: atomar (Dedup pruefen + bei Bedarf erstellen)
+```
+
+**Implementierung**: Spring `@Transactional` an Service-Methoden.
 
 ---
 
-## Observability Patterns
+## Beobachtbarkeitsmuster
 
-### Pattern 9: Structured Logging with Correlation (SECURITY-03)
+### Muster 9: Strukturiertes Logging mit Korrelation (SECURITY-03)
 
 ```
-Request arrives
+Request trifft ein
     |
     v
 [CorrelationIdFilter]
-    - Generate: correlationId = UUID.randomUUID()
+    - Generieren: correlationId = UUID.randomUUID()
     - MDC.put("correlationId", correlationId)
-    - Response header: X-Correlation-Id = correlationId
+    - Response-Header: X-Correlation-Id = correlationId
     |
     v
-[All subsequent log statements include correlationId automatically]
+[Alle nachfolgenden Log-Eintraege enthalten correlationId automatisch]
     - Format: timestamp [thread] [correlationId] level logger - message
     |
     v
-[Request completes]
+[Request abgeschlossen]
     - MDC.remove("correlationId")
 ```
 
-### Pattern 10: Security Event Logging (SECURITY-14)
+### Muster 10: Sicherheitsereignis-Logging (SECURITY-14)
 
 ```
-Events logged at WARN level:
-  - Login failure (email, IP, timestamp)
-  - Account locked (email, failCount, lockUntil)
-  - Session expired (sessionId, userId)
-  - Unauthorized access attempt (path, sessionId)
-  - Ownership violation (userId attempted to access resourceId owned by otherUserId)
+Ereignisse auf WARN-Level protokolliert:
+  - Anmeldefehler (E-Mail, IP, Zeitstempel)
+  - Konto gesperrt (E-Mail, failCount, lockUntil)
+  - Session abgelaufen (sessionId, userId)
+  - Unautorisierter Zugriffsversuch (Pfad, sessionId)
+  - Eigentumsverletzung (userId versuchte auf resourceId zuzugreifen, die otherUserId gehoert)
 
-Events logged at INFO level:
-  - Successful login (userId, email)
-  - Successful registration (userId, email)
-  - Logout (userId)
+Ereignisse auf INFO-Level protokolliert:
+  - Erfolgreiche Anmeldung (userId, E-Mail)
+  - Erfolgreiche Registrierung (userId, E-Mail)
+  - Abmeldung (userId)
 ```
 
 ---
 
-## Frontend Patterns
+## Frontend-Muster
 
-### Pattern 11: Protected Route Pattern
+### Muster 11: Protected-Route-Muster
 
 ```jsx
 <ProtectedRoute>
-  - Check: useAuth().isAuthenticated
-  - If false: <Navigate to="/login" />
-  - If true: render children
-  - On 401 response from API: clear auth state, redirect to login
+  - Pruefen: useAuth().isAuthenticated
+  - Falls false: <Navigate to="/login" />
+  - Falls true: children rendern
+  - Bei 401-Antwort von API: Auth-State loeschen, zu Login weiterleiten
 </ProtectedRoute>
 ```
 
-### Pattern 12: API Error Handling (Frontend)
+### Muster 12: API-Fehlerbehandlung (Frontend)
 
 ```
-useApi hook:
+useApi-Hook:
   try {
     response = await fetch(url, options)
-    if (response.status === 401) → logout + redirect to /login
-    if (response.status === 429) → show rate limit message
-    if (!response.ok) → extract error message from body
+    if (response.status === 401) -> abmelden + zu /login weiterleiten
+    if (response.status === 429) -> Rate-Limit-Nachricht anzeigen
+    if (!response.ok) -> Fehlermeldung aus Body extrahieren
     return response.json()
   } catch (networkError) {
-    → show "Erro de conexão. Verifique sua internet."
+    -> "Verbindungsfehler. Pruefen Sie Ihre Internetverbindung." anzeigen
   }
 ```
 
-### Pattern 13: Form Validation (Client + Server)
+### Muster 13: Formularvalidierung (Client + Server)
 
 ```
-Client-side (immediate feedback):
-  - Required fields: visual indicator + disable submit
-  - Email format: regex check on blur
-  - Password length: min 8 chars check on input
-  - Confirm password: match check on input
+Client-seitig (sofortiges Feedback):
+  - Pflichtfelder: visueller Indikator + Submit deaktivieren
+  - E-Mail-Format: Regex-Pruefung bei Blur
+  - Passwortlaenge: min 8 Zeichen Pruefung bei Eingabe
+  - Passwortbestaetigung: Uebereinstimmungspruefung bei Eingabe
 
-Server-side (authoritative):
-  - All validations repeated server-side
-  - Server errors displayed in form (e.g., "Email já cadastrado")
-  - Client validation is UX only — never trusted
+Server-seitig (massgeblich):
+  - Alle Validierungen serverseitig wiederholt
+  - Serverfehler im Formular angezeigt (z.B. "E-Mail bereits registriert")
+  - Client-Validierung ist nur UX -- nie vertrauenswuerdig
 ```

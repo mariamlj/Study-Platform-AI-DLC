@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-002",
+  "type": "docs",
+  "description": "Translate all kiro/ directory markdown files from English to German. This covers the aws-aidlc-rule-details (common, construction, extensions, inception, operations) and steering files. Total: ~27 files.",
+  "status": "completed",
+  "steps": [
+    "Translate all files in kiro/aws-aidlc-rule-details/common/ to German (11 files: ascii-diagram-standards.md, content-validation.md, depth-levels.md, error-handling.md, overconfidence-prevention.md, process-overview.md, question-format-guide.md, session-continuity.md, terminology.md, welcome-message.md, workflow-changes.md)",
+    "Translate all files in kiro/aws-aidlc-rule-details/construction/ to German (6 files: build-and-test.md, code-generation.md, functional-design.md, infrastructure-design.md, nfr-design.md, nfr-requirements.md)",
+    "Translate all files in kiro/aws-aidlc-rule-details/extensions/security/baseline/ to German (2 files: security-baseline.md, security-baseline.opt-in.md)",
+    "Translate all files in kiro/aws-aidlc-rule-details/extensions/testing/property-based/ to German (2 files: property-based-testing.md, property-based-testing.opt-in.md)",
+    "Translate all files in kiro/aws-aidlc-rule-details/inception/ to German (7 files: application-design.md, requirements-analysis.md, reverse-engineering.md, units-generation.md, user-stories.md, workflow-planning.md, workspace-detection.md)",
+    "Translate kiro/aws-aidlc-rule-details/operations/operations.md to German",
+    "Translate kiro/steering/aws-aidlc-rules/core-workflow.md to German"
+  ],
+  "acceptance_criteria": [
+    "All ~27 files in kiro/ directory are fully translated to German",
+    "Markdown formatting (headers, lists, tables, code blocks, links) is preserved",
+    "Code blocks, file paths, commands, variable names, and technical identifiers remain unchanged",
+    "Mermaid diagrams and ASCII diagrams preserve their syntax with only human-readable labels translated"
+  ],
+  "verification": [
+    "Check that kiro/aws-aidlc-rule-details/common/process-overview.md contains German text",
+    "Check that kiro/steering/aws-aidlc-rules/core-workflow.md contains German text",
+    "Spot-check several files across different subdirectories for German content"
+  ],
+  "blocked_reason": null,
+  "findings": "All 30 files in kiro/ directory successfully translated to German. Markdown formatting, code blocks, Mermaid diagrams, file paths, and technical identifiers preserved. Common IT terms like Backend, Frontend, Framework kept in original form."
+}

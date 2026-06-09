@@ -1,115 +1,115 @@
-# Business Rules — Unit 2: Prática Personalizada
+# Geschaeftsregeln -- Einheit 2: Personalisierte Uebung
 
-## BR-UPLOAD: Regras de Upload e Geração de Quiz
+## BR-UPLOAD: Regeln fuer Upload und Quiz-Generierung
 
-### BR-UPLOAD-01: Upload de Material
-- Aceita arquivos .txt (text/plain)
-- Tamanho máximo: 1MB
-- Texto extraído deve ter no mínimo 50 palavras
-- Se < 50 palavras: retorna 400 "Texto insuficiente para gerar questões (mínimo 50 palavras)"
-- Material associado ao userId autenticado
+### BR-UPLOAD-01: Material-Upload
+- Akzeptiert .txt-Dateien (text/plain)
+- Maximale Groesse: 1MB
+- Extrahierter Text muss mindestens 50 Woerter enthalten
+- Falls < 50 Woerter: 400 zurueckgeben "Text nicht ausreichend fuer Fragengenerierung (Minimum 50 Woerter)"
+- Material dem authentifizierten userId zugeordnet
 
-### BR-UPLOAD-02: Geração de Questões Cloze
-- Extrai sentenças do texto (split por . ! ?)
-- Filtra sentenças com pelo menos 5 palavras
-- Para cada sentença elegível:
-  - Seleciona a palavra mais longa (> 4 caracteres) como palavra-chave
-  - Substitui por "______" no enunciado
-  - Resposta correta = palavra removida
-- Gera no máximo 5 questões cloze por material
+### BR-UPLOAD-02: Lueckentext-Fragengenerierung
+- Saetze aus dem Text extrahieren (Trennung bei . ! ?)
+- Saetze mit mindestens 5 Woertern filtern
+- Fuer jeden geeigneten Satz:
+  - Das laengste Wort (> 4 Zeichen) als Schluesselwort auswaehlen
+  - Durch "______" in der Aufgabenstellung ersetzen
+  - Korrekte Antwort = entferntes Wort
+- Maximal 5 Lueckentext-Fragen pro Material generieren
 
-### BR-UPLOAD-03: Geração de Questões Verdadeiro/Falso
-- Usa sentenças do texto como afirmações verdadeiras
-- Para gerar falso: inverte um fato (adiciona "não" ou troca sujeito/objeto)
-- Resposta: "Verdadeiro" ou "Falso"
-- Gera no máximo 3 questões V/F por material
+### BR-UPLOAD-03: Wahr/Falsch-Fragengenerierung
+- Saetze aus dem Text als wahre Aussagen verwenden
+- Zur Generierung von Falsch: einen Fakt umkehren ("nicht" hinzufuegen oder Subjekt/Objekt tauschen)
+- Antwort: "Wahr" oder "Falsch"
+- Maximal 3 Wahr/Falsch-Fragen pro Material generieren
 
-### BR-UPLOAD-04: Listagem de Materiais
-- Retorna apenas materiais do userId autenticado
-- Ordenados por uploadedAt DESC
+### BR-UPLOAD-04: Material-Auflistung
+- Nur Materialien des authentifizierten userId zurueckgeben
+- Sortiert nach uploadedAt DESC
 
-### BR-UPLOAD-05: Quiz Gerado
-- Retorna questões geradas para um material específico
-- Validação de ownership: material deve pertencer ao userId
+### BR-UPLOAD-05: Generiertes Quiz
+- Generierte Fragen fuer ein bestimmtes Material zurueckgeben
+- Eigentuemer-Validierung: Material muss dem userId gehoeren
 
 ---
 
-## BR-FLASH: Regras de Flashcards
+## BR-FLASH: Karteikarten-Regeln
 
-### BR-FLASH-01: Criação de Flashcard
-- front: não vazio, max 1000 chars
-- back: não vazio, max 1000 chars
-- discipline: enum Discipline válido
-- Valores iniciais SM-2: interval=1, easeFactor=2.5, repetitions=0, nextReviewDate=hoje
+### BR-FLASH-01: Karteikarte erstellen
+- front: nicht leer, max 1000 Zeichen
+- back: nicht leer, max 1000 Zeichen
+- discipline: gueltiger Discipline-Enum-Wert
+- SM-2-Anfangswerte: interval=1, easeFactor=2.5, repetitions=0, nextReviewDate=heute
 
-### BR-FLASH-02: Listagem de Flashcards
-- Retorna apenas flashcards do userId autenticado
-- Ordenados por createdAt DESC
+### BR-FLASH-02: Karteikarten-Auflistung
+- Nur Karteikarten des authentifizierten userId zurueckgeben
+- Sortiert nach createdAt DESC
 
-### BR-FLASH-03: Atualização de Flashcard
-- Validação de ownership (userId)
-- Permite alterar: front, back, discipline
-- NÃO altera dados SM-2 via update (apenas via review)
+### BR-FLASH-03: Karteikarte aktualisieren
+- Eigentuemer-Validierung (userId)
+- Erlaubt Aenderung von: front, back, discipline
+- Aendert SM-2-Daten NICHT via Update (nur via Review)
 
-### BR-FLASH-04: Deleção de Flashcard
-- Validação de ownership (userId)
-- Hard delete
+### BR-FLASH-04: Karteikarte loeschen
+- Eigentuemer-Validierung (userId)
+- Hard Delete
 
-### BR-FLASH-05: Fila de Revisão
-- Retorna flashcards onde nextReviewDate <= hoje
-- Filtro: userId autenticado
-- Ordenados por nextReviewDate ASC (mais atrasados primeiro)
+### BR-FLASH-05: Wiederholungswarteschlange
+- Karteikarten zurueckgeben wo nextReviewDate <= heute
+- Filter: authentifizierter userId
+- Sortiert nach nextReviewDate ASC (am meisten ueberfaellige zuerst)
 
-### BR-FLASH-06: Submissão de Revisão (SM-2)
-- Input: quality (0-5)
-  - 0: Esqueceu completamente
-  - 1: Errou, mas reconheceu ao ver resposta
-  - 2: Errou, mas lembrou com esforço
-  - 3: Acertou com dificuldade
-  - 4: Acertou com hesitação
-  - 5: Acertou facilmente
-- Algoritmo SM-2:
+### BR-FLASH-06: Wiederholungseinreichung (SM-2)
+- Eingabe: quality (0-5)
+  - 0: Vollstaendig vergessen
+  - 1: Falsch, aber beim Sehen der Antwort erkannt
+  - 2: Falsch, aber mit Muehe erinnert
+  - 3: Richtig mit Schwierigkeit
+  - 4: Richtig mit Zoegern
+  - 5: Muehelos richtig
+- SM-2-Algorithmus:
   ```
-  Se quality >= 3:
-    Se repetitions == 0: interval = 1
-    Se repetitions == 1: interval = 6
-    Senão: interval = round(interval * easeFactor)
+  Falls quality >= 3:
+    Falls repetitions == 0: interval = 1
+    Falls repetitions == 1: interval = 6
+    Sonst: interval = round(interval * easeFactor)
     repetitions++
-  Se quality < 3:
+  Falls quality < 3:
     repetitions = 0
     interval = 1
   
   easeFactor = easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
   easeFactor = max(1.3, easeFactor)
-  nextReviewDate = hoje + interval dias
+  nextReviewDate = heute + interval Tage
   ```
-- Validação de ownership (userId)
-- Retorna flashcard atualizado
+- Eigentuemer-Validierung (userId)
+- Aktualisierte Karteikarte zurueckgeben
 
 ---
 
-## Testable Properties (PBT-01)
+## Testbare Eigenschaften (PBT-01)
 
-### Round-trip (PBT-02)
-| Component | Property |
-|-----------|----------|
-| Cloze generation | Inserir palavra de volta na lacuna = sentença original |
+### Round-Trip (PBT-02)
+| Komponente | Eigenschaft |
+|-----------|-------------|
+| Lueckentext-Generierung | Wort zurueck in die Luecke einsetzen = Originalsatz |
 
-### Invariant (PBT-03)
-| Component | Property |
-|-----------|----------|
-| SM-2 easeFactor | Sempre >= 1.3 após qualquer sequência de reviews |
-| SM-2 interval | Sempre >= 1 após qualquer review |
-| SM-2 repetitions | Sempre >= 0 |
-| Quiz generation | Número de questões geradas <= 8 (5 cloze + 3 V/F) |
-| Flashcard CRUD | Após create, list contém o card. Após delete, list não contém. |
+### Invariante (PBT-03)
+| Komponente | Eigenschaft |
+|-----------|-------------|
+| SM-2 easeFactor | Immer >= 1.3 nach jeder beliebigen Folge von Reviews |
+| SM-2 interval | Immer >= 1 nach jedem Review |
+| SM-2 repetitions | Immer >= 0 |
+| Quiz-Generierung | Anzahl generierter Fragen <= 8 (5 Lueckentext + 3 Wahr/Falsch) |
+| Karteikarten-CRUD | Nach Erstellen enthaelt Liste die Karte. Nach Loeschen nicht mehr. |
 
-### Idempotence (PBT-04)
-| Component | Property |
-|-----------|----------|
-| SM-2 com quality fixo | Aplicar SM-2 com quality=5 repetidamente → interval cresce monotonicamente |
+### Idempotenz (PBT-04)
+| Komponente | Eigenschaft |
+|-----------|-------------|
+| SM-2 mit fixem quality | SM-2 wiederholt mit quality=5 anwenden -> interval waechst monoton |
 
 ### Stateful (PBT-06)
-| Component | Property |
-|-----------|----------|
-| Flashcard lifecycle | Sequência aleatória de create/delete/review mantém invariantes SM-2 |
+| Komponente | Eigenschaft |
+|-----------|-------------|
+| Karteikarten-Lebenszyklus | Zufaellige Folge von Erstellen/Loeschen/Review haelt SM-2-Invarianten ein |

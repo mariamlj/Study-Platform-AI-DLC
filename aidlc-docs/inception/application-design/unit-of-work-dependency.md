@@ -1,66 +1,66 @@
-# Unit of Work Dependencies — Plataforma de Estudo para Vestibular
+# Abhaengigkeiten der Arbeitseinheiten -- Lernplattform fuer Vestibular
 
-## Dependency Matrix
+## Abhaengigkeitsmatrix
 
-| Unit | Depends On | Reason |
-|------|-----------|--------|
-| Unit 1: Core de Estudo | — (nenhuma) | Base do sistema, implementada primeiro |
-| Unit 2: Prática Personalizada | Unit 1 | Usa AuthService, SecurityConfig, Sidebar, ProtectedRoute, useAuth, useApi. Quiz gerado reutiliza padrão de QuizPage. |
-| Unit 3: Progresso e Polimento | Unit 1, Unit 2 | Consulta dados de QuizResult, ContentAccess e Flashcard gerados pelas units anteriores |
+| Einheit | Abhaengig von | Grund |
+|---------|--------------|-------|
+| Einheit 1: Lernkern | -- (keine) | Basis des Systems, wird zuerst implementiert |
+| Einheit 2: Personalisierte Uebung | Einheit 1 | Verwendet AuthService, SecurityConfig, Sidebar, ProtectedRoute, useAuth, useApi. Generiertes Quiz nutzt QuizPage-Muster wieder. |
+| Einheit 3: Fortschritt und Feinschliff | Einheit 1, Einheit 2 | Fragt Daten von QuizResult, ContentAccess und Flashcard ab, die von vorherigen Einheiten generiert wurden |
 
-## Implementation Sequence
+## Implementierungsreihenfolge
 
 ```
-Unit 1: Core de Estudo
+Einheit 1: Lernkern
     |
-    | (depende de auth, navegação, infra base)
+    | (abhaengig von Auth, Navigation, Basisinfrastruktur)
     v
-Unit 2: Prática Personalizada
+Einheit 2: Personalisierte Uebung
     |
-    | (depende de dados gerados por Unit 1 e Unit 2)
+    | (abhaengig von Daten generiert durch Einheit 1 und Einheit 2)
     v
-Unit 3: Progresso e Polimento
+Einheit 3: Fortschritt und Feinschliff
 ```
 
-**Sequência obrigatória**: Unit 1 → Unit 2 → Unit 3 (sem paralelização possível)
+**Obligatorische Reihenfolge**: Einheit 1 -> Einheit 2 -> Einheit 3 (keine Parallelisierung moeglich)
 
-## Shared Components (criados na Unit 1, reutilizados nas demais)
+## Gemeinsame Komponenten (erstellt in Einheit 1, wiederverwendet in den uebrigen)
 
-### Backend Shared
-| Componente | Criado em | Usado por |
-|-----------|-----------|-----------|
-| SecurityConfig | Unit 1 | Unit 2, Unit 3 |
-| GlobalExceptionHandler | Unit 1 | Unit 2, Unit 3 |
-| User model + UserRepository | Unit 1 | Unit 2, Unit 3 |
-| CorsConfig | Unit 1 | Unit 2, Unit 3 |
-| Discipline enum | Unit 1 | Unit 2 |
-| Base DTOs (error responses) | Unit 1 | Unit 2, Unit 3 |
+### Backend - Gemeinsam
+| Komponente | Erstellt in | Verwendet von |
+|-----------|-------------|---------------|
+| SecurityConfig | Einheit 1 | Einheit 2, Einheit 3 |
+| GlobalExceptionHandler | Einheit 1 | Einheit 2, Einheit 3 |
+| User-Model + UserRepository | Einheit 1 | Einheit 2, Einheit 3 |
+| CorsConfig | Einheit 1 | Einheit 2, Einheit 3 |
+| Discipline-Enum | Einheit 1 | Einheit 2 |
+| Basis-DTOs (Fehlerantworten) | Einheit 1 | Einheit 2, Einheit 3 |
 
-### Frontend Shared
-| Componente | Criado em | Usado por |
-|-----------|-----------|-----------|
-| Sidebar | Unit 1 | Unit 2, Unit 3 |
-| ProtectedRoute | Unit 1 | Unit 2, Unit 3 |
-| useAuth hook | Unit 1 | Unit 2, Unit 3 |
-| useApi hook | Unit 1 | Unit 2, Unit 3 |
-| LoadingSpinner | Unit 1 | Unit 2, Unit 3 |
-| ErrorMessage | Unit 1 | Unit 2, Unit 3 |
-| App.js (routing) | Unit 1 | Unit 2 (add routes), Unit 3 (add routes) |
-| DisciplineFilter | Unit 1 | Unit 2 |
+### Frontend - Gemeinsam
+| Komponente | Erstellt in | Verwendet von |
+|-----------|-------------|---------------|
+| Sidebar | Einheit 1 | Einheit 2, Einheit 3 |
+| ProtectedRoute | Einheit 1 | Einheit 2, Einheit 3 |
+| useAuth-Hook | Einheit 1 | Einheit 2, Einheit 3 |
+| useApi-Hook | Einheit 1 | Einheit 2, Einheit 3 |
+| LoadingSpinner | Einheit 1 | Einheit 2, Einheit 3 |
+| ErrorMessage | Einheit 1 | Einheit 2, Einheit 3 |
+| App.js (Routing) | Einheit 1 | Einheit 2 (Routen hinzufuegen), Einheit 3 (Routen hinzufuegen) |
+| DisciplineFilter | Einheit 1 | Einheit 2 |
 
-## Integration Points
+## Integrationspunkte
 
-### Unit 1 → Unit 2
-- FlashcardController e UploadController usam o mesmo padrão de autenticação (SecurityConfig)
-- UploadPage e FlashcardListPage usam Sidebar e ProtectedRoute
-- Quiz gerado reutiliza QuestionCard component e padrão de feedback
+### Einheit 1 -> Einheit 2
+- FlashcardController und UploadController verwenden dasselbe Authentifizierungsmuster (SecurityConfig)
+- UploadPage und FlashcardListPage verwenden Sidebar und ProtectedRoute
+- Generiertes Quiz nutzt QuestionCard-Komponente und Feedback-Muster wieder
 
-### Unit 2 → Unit 3
-- ProgressService consulta FlashcardRepository (criado na Unit 2)
-- ProgressService consulta QuizResultRepository e ContentAccessRepository (criados na Unit 1)
-- ProfilePage usa Sidebar e ProtectedRoute (criados na Unit 1)
+### Einheit 2 -> Einheit 3
+- ProgressService fragt FlashcardRepository ab (erstellt in Einheit 2)
+- ProgressService fragt QuizResultRepository und ContentAccessRepository ab (erstellt in Einheit 1)
+- ProfilePage verwendet Sidebar und ProtectedRoute (erstellt in Einheit 1)
 
-## Risk Mitigation
-- **Unit 1 é a maior e mais crítica** — se atrasar, impacta tudo. Mitigação: foco em MVP mínimo funcional.
-- **Unit 2 tem algoritmo complexo (SM-2)** — risco de bugs. Mitigação: PBT com propriedades bem definidas.
-- **Unit 3 é a menor e mais simples** — baixo risco. Apenas consultas agregadas e UI.
+## Risikominderung
+- **Einheit 1 ist die groesste und kritischste** -- bei Verzoegerung wird alles beeinflusst. Minderung: Fokus auf minimales funktionales MVP.
+- **Einheit 2 hat einen komplexen Algorithmus (SM-2)** -- Fehlerrisiko. Minderung: PBT mit gut definierten Eigenschaften.
+- **Einheit 3 ist die kleinste und einfachste** -- geringes Risiko. Nur aggregierte Abfragen und UI.

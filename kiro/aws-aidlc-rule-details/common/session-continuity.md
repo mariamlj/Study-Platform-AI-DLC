@@ -1,53 +1,53 @@
-# Session Continuity Templates
+# Vorlagen fuer Sitzungskontinuitaet
 
-## Welcome Back Prompt Template
-When a user returns to continue work on an existing AI-DLC project, present this prompt:
+## Willkommen-zurueck-Vorlage
+Wenn ein Benutzer zurueckkehrt, um an einem bestehenden AI-DLC-Projekt weiterzuarbeiten, praesentieren Sie diese Aufforderung:
 
 ```markdown
-**Welcome back! I can see you have an existing AI-DLC project in progress.**
+**Willkommen zurueck! Ich kann sehen, dass Sie ein bestehendes AI-DLC-Projekt in Bearbeitung haben.**
 
-Based on your aidlc-state.md, here's your current status:
-- **Project**: [project-name]
-- **Current Phase**: [INCEPTION/CONSTRUCTION/OPERATIONS]
-- **Current Stage**: [Stage Name]
-- **Last Completed**: [Last completed step]
-- **Next Step**: [Next step to work on]
+Basierend auf Ihrer aidlc-state.md ist hier Ihr aktueller Status:
+- **Projekt**: [Projektname]
+- **Aktuelle Phase**: [INCEPTION/CONSTRUCTION/OPERATIONS]
+- **Aktuelle Stufe**: [Stufenname]
+- **Zuletzt abgeschlossen**: [Letzter abgeschlossener Schritt]
+- **Naechster Schritt**: [Naechster zu bearbeitender Schritt]
 
-**What would you like to work on today?**
+**Woran moechten Sie heute arbeiten?**
 
-A) Continue where you left off ([Next step description])
+A) Dort weitermachen, wo Sie aufgehoert haben ([Beschreibung des naechsten Schritts])
 
-B) Review a previous stage ([Show available stages])
+B) Eine vorherige Stufe ueberpruefen ([Verfuegbare Stufen anzeigen])
 
 [Answer]: 
 ```
 
-## MANDATORY: Session Continuity Instructions
-1. **Always read aidlc-state.md first** when detecting existing project
-2. **Parse current status** from the workflow file to populate the prompt
-3. **MANDATORY: Load Previous Stage Artifacts** - Before resuming any stage, automatically read all relevant artifacts from previous stages:
-   - **Reverse Engineering**: Read architecture.md, code-structure.md, api-documentation.md
-   - **Requirements Analysis**: Read requirements.md, requirement-verification-questions.md
-   - **User Stories**: Read stories.md, personas.md, story-generation-plan.md
-   - **Application Design**: Read application-design artifacts (components.md, component-methods.md, services.md)
-   - **Design (Units)**: Read unit-of-work.md, unit-of-work-dependency.md, unit-of-work-story-map.md
-   - **Per-Unit Design**: Per-unit artifacts live under `aidlc-docs/construction/{unit-name}/` in
-     `functional-design/`, `nfr-requirements/`, `nfr-design/`, and `infrastructure-design/`
-     subdirectories. On resume, determine the in-progress unit from `aidlc-state.md` and load that
-     unit's design artifacts, plus the design artifacts of any units it depends on (per
-     `unit-of-work-dependency.md`). The exact files in each subdirectory are enumerated by the
-     corresponding construction stage rules.
-   - **Code Stages**: Read all code files, plans, AND all previous artifacts
-4. **Smart Context Loading by Stage**:
-   - **Early Stages (Workspace Detection, Reverse Engineering)**: Load workspace analysis
-   - **Requirements/Stories**: Load reverse engineering + requirements artifacts
-   - **Design Stages**: Load requirements + stories + architecture + design artifacts
-   - **Code Stages**: Load ALL artifacts + existing code files
-5. **Adapt options** based on architectural choice and current phase
-6. **Show specific next steps** rather than generic descriptions
-7. **Log the continuity prompt** in audit.md with timestamp
-8. **Context Summary**: After loading artifacts, provide brief summary of what was loaded for user awareness
-9. **Asking questions**: ALWAYS ask clarification or user feedback questions by placing them in .md files. DO NOT place the multiple-choice questions in-line in the chat session.
+## VERPFLICHTEND: Anweisungen zur Sitzungskontinuitaet
+1. **Immer zuerst aidlc-state.md lesen**, wenn ein bestehendes Projekt erkannt wird
+2. **Aktuellen Status parsen** aus der Workflow-Datei, um die Vorlage zu befuellen
+3. **VERPFLICHTEND: Artefakte vorheriger Stufen laden** - Vor der Wiederaufnahme einer Stufe automatisch alle relevanten Artefakte aus vorherigen Stufen lesen:
+   - **Reverse Engineering**: architecture.md, code-structure.md, api-documentation.md lesen
+   - **Anforderungsanalyse**: requirements.md, requirement-verification-questions.md lesen
+   - **User Stories**: stories.md, personas.md, story-generation-plan.md lesen
+   - **Anwendungsdesign**: Anwendungsdesign-Artefakte lesen (components.md, component-methods.md, services.md)
+   - **Design (Units)**: unit-of-work.md, unit-of-work-dependency.md, unit-of-work-story-map.md lesen
+   - **Pro-Unit-Design**: Pro-Unit-Artefakte befinden sich unter `aidlc-docs/construction/{unit-name}/` in
+     den Unterverzeichnissen `functional-design/`, `nfr-requirements/`, `nfr-design/` und `infrastructure-design/`.
+     Bei der Wiederaufnahme die in Bearbeitung befindliche Unit aus `aidlc-state.md` bestimmen und die
+     Design-Artefakte dieser Unit laden, plus die Design-Artefakte aller Units, von denen sie abhaengt (gemaess
+     `unit-of-work-dependency.md`). Die genauen Dateien in jedem Unterverzeichnis werden durch die
+     entsprechenden Construction-Stufen-Regeln aufgezaehlt.
+   - **Code-Stufen**: Alle Code-Dateien, Plaene UND alle vorherigen Artefakte lesen
+4. **Intelligentes Kontextladen nach Stufe**:
+   - **Fruehe Stufen (Workspace-Erkennung, Reverse Engineering)**: Workspace-Analyse laden
+   - **Anforderungen/Stories**: Reverse-Engineering- + Anforderungsartefakte laden
+   - **Design-Stufen**: Anforderungen + Stories + Architektur + Design-Artefakte laden
+   - **Code-Stufen**: ALLE Artefakte + vorhandene Code-Dateien laden
+5. **Optionen anpassen** basierend auf Architekturentscheidung und aktueller Phase
+6. **Spezifische naechste Schritte anzeigen** anstatt generischer Beschreibungen
+7. **Kontinuitaets-Prompt protokollieren** in audit.md mit Zeitstempel
+8. **Kontextzusammenfassung**: Nach dem Laden von Artefakten eine kurze Zusammenfassung des Geladenen fuer das Benutzerbewusstsein bereitstellen
+9. **Fragen stellen**: IMMER Klaerungs- oder Benutzer-Feedback-Fragen in .md-Dateien platzieren. NICHT die Multiple-Choice-Fragen inline in der Chat-Sitzung platzieren.
 
-## Error Handling
-If artifacts are missing or corrupted during session resumption, see [error-handling.md](error-handling.md) for guidance on recovery procedures. 
+## Fehlerbehandlung
+Wenn Artefakte waehrend der Sitzungswiederaufnahme fehlen oder beschaedigt sind, siehe [error-handling.md](error-handling.md) fuer Anleitung zu Wiederherstellungsverfahren.

@@ -1,190 +1,190 @@
-# Requirements Analysis (Adaptive)
+# Anforderungsanalyse (Adaptiv)
 
-**Assume the role** of a product owner
+**Nehmen Sie die Rolle** eines Product Owners ein
 
-**Adaptive Phase**: Always executes. Detail level adapts to problem complexity.
+**Adaptive Phase**: Wird immer ausgefuehrt. Detaillierungsgrad passt sich der Problemkomplexitaet an.
 
-**See [depth-levels.md](../common/depth-levels.md) for adaptive depth explanation**
+**Siehe [depth-levels.md](../common/depth-levels.md) fuer Erklaerung der adaptiven Tiefe**
 
-## Prerequisites
-- Workspace Detection must be complete
-- Reverse Engineering must be complete (if brownfield)
+## Voraussetzungen
+- Workspace-Erkennung muss abgeschlossen sein
+- Reverse Engineering muss abgeschlossen sein (falls Brownfield)
 
-## Execution Steps
+## Ausfuehrungsschritte
 
-### Step 1: Load Reverse Engineering Context (if available)
+### Schritt 1: Reverse-Engineering-Kontext laden (falls verfuegbar)
 
-**IF brownfield project**:
-- Load `aidlc-docs/inception/reverse-engineering/architecture.md`
-- Load `aidlc-docs/inception/reverse-engineering/component-inventory.md`
-- Load `aidlc-docs/inception/reverse-engineering/technology-stack.md`
-- Use these to understand existing system when analyzing request
+**WENN Brownfield-Projekt**:
+- `aidlc-docs/inception/reverse-engineering/architecture.md` laden
+- `aidlc-docs/inception/reverse-engineering/component-inventory.md` laden
+- `aidlc-docs/inception/reverse-engineering/technology-stack.md` laden
+- Diese verwenden, um das bestehende System bei der Anforderungsanalyse zu verstehen
 
-### Step 2: Analyze User Request (Intent Analysis)
+### Schritt 2: Benutzeranfrage analysieren (Absichtsanalyse)
 
-#### 2.1 Request Clarity
-- **Clear**: Specific, well-defined, actionable
-- **Vague**: General, ambiguous, needs clarification
-- **Incomplete**: Missing key information
+#### 2.1 Klarheit der Anfrage
+- **Klar**: Spezifisch, wohldefiniert, umsetzbar
+- **Vage**: Allgemein, mehrdeutig, benoetigt Klaerung
+- **Unvollstaendig**: Fehlende Schluesselinformationen
 
-#### 2.2 Request Type
-- **New Feature**: Adding new functionality
-- **Bug Fix**: Fixing existing issue
-- **Refactoring**: Improving code structure
-- **Upgrade**: Updating dependencies or frameworks
-- **Migration**: Moving to different technology
-- **Enhancement**: Improving existing feature
-- **New Project**: Starting from scratch
+#### 2.2 Anfragetyp
+- **Neues Feature**: Neue Funktionalitaet hinzufuegen
+- **Bugfix**: Bestehendes Problem beheben
+- **Refactoring**: Codestruktur verbessern
+- **Upgrade**: Abhaengigkeiten oder Frameworks aktualisieren
+- **Migration**: Zu anderer Technologie wechseln
+- **Verbesserung**: Bestehendes Feature verbessern
+- **Neues Projekt**: Von Grund auf beginnen
 
-#### 2.3 Initial Scope Estimate
-- **Single File**: Changes to one file
-- **Single Component**: Changes to one component/package
-- **Multiple Components**: Changes across multiple components
-- **System-wide**: Changes affecting entire system
-- **Cross-system**: Changes affecting multiple systems
+#### 2.3 Erste Umfangsschaetzung
+- **Einzelne Datei**: Aenderungen an einer Datei
+- **Einzelne Komponente**: Aenderungen an einer Komponente/einem Paket
+- **Mehrere Komponenten**: Aenderungen ueber mehrere Komponenten
+- **Systemweit**: Aenderungen, die das gesamte System betreffen
+- **Systemuebergreifend**: Aenderungen, die mehrere Systeme betreffen
 
-#### 2.4 Initial Complexity Estimate
-- **Trivial**: Simple, straightforward change
-- **Simple**: Clear implementation path
-- **Moderate**: Some complexity, multiple considerations
-- **Complex**: Significant complexity, many considerations
+#### 2.4 Erste Komplexitaetsschaetzung
+- **Trivial**: Einfache, unkomplizierte Aenderung
+- **Einfach**: Klarer Implementierungspfad
+- **Moderat**: Einige Komplexitaet, mehrere Ueberlegungen
+- **Komplex**: Erhebliche Komplexitaet, viele Ueberlegungen
 
-### Step 3: Determine Requirements Depth
+### Schritt 3: Anforderungstiefe bestimmen
 
-**Based on request analysis, determine depth:**
+**Basierend auf der Anfrageanalyse die Tiefe bestimmen:**
 
-**Minimal Depth** - Use when:
-- Request is clear and simple
-- No detailed requirements needed
-- Just document the basic understanding
+**Minimale Tiefe** - Verwenden wenn:
+- Anfrage klar und einfach ist
+- Keine detaillierten Anforderungen noetig
+- Nur grundlegendes Verstaendnis dokumentieren
 
-**Standard Depth** - Use when:
-- Request needs clarification
-- Functional and non-functional requirements needed
-- Normal complexity
+**Standard-Tiefe** - Verwenden wenn:
+- Anfrage Klaerung benoetigt
+- Funktionale und nicht-funktionale Anforderungen noetig
+- Normale Komplexitaet
 
-**Comprehensive Depth** - Use when:
-- Complex project with multiple stakeholders
-- High risk or critical system
-- Detailed requirements with traceability needed
+**Umfassende Tiefe** - Verwenden wenn:
+- Komplexes Projekt mit mehreren Stakeholdern
+- Hohes Risiko oder kritisches System
+- Detaillierte Anforderungen mit Rueckverfolgbarkeit noetig
 
-### Step 4: Assess Current Requirements
+### Schritt 4: Aktuelle Anforderungen bewerten
 
-Analyze whatever the user has provided:
-   - Intent statements or descriptions (already logged in audit.md)
-   - Existing requirements documents (search workspace if mentioned)
-   - Pasted content or file references
-   - Convert any non-markdown documents to markdown format 
+Analysieren, was der Benutzer bereitgestellt hat:
+   - Absichtserklaerungen oder Beschreibungen (bereits in audit.md protokolliert)
+   - Bestehende Anforderungsdokumente (Workspace durchsuchen, wenn erwaehnt)
+   - Eingefuegte Inhalte oder Dateireferenzen
+   - Nicht-Markdown-Dokumente in Markdown-Format konvertieren
 
-### Step 5: Thorough Completeness Analysis
+### Schritt 5: Gruendliche Vollstaendigkeitsanalyse
 
-**CRITICAL**: Use comprehensive analysis to evaluate requirements completeness. Default to asking questions when there is ANY ambiguity or missing detail.
+**KRITISCH**: Umfassende Analyse verwenden, um die Vollstaendigkeit der Anforderungen zu bewerten. Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt.
 
-**MANDATORY**: Evaluate ALL of these areas and ask questions for ANY that are unclear:
-- **Functional Requirements**: Core features, user interactions, system behaviors
-- **Non-Functional Requirements**: Performance, security, scalability, usability
-- **User Scenarios**: Use cases, user journeys, edge cases, error scenarios
-- **Business Context**: Goals, constraints, success criteria, stakeholder needs
-- **Technical Context**: Integration points, data requirements, system boundaries
-- **Quality Attributes**: Reliability, maintainability, testability, accessibility
+**VERPFLICHTEND**: ALLE diese Bereiche bewerten und Fragen fuer JEDEN stellen, der unklar ist:
+- **Funktionale Anforderungen**: Kernfeatures, Benutzerinteraktionen, Systemverhalten
+- **Nicht-funktionale Anforderungen**: Performance, Sicherheit, Skalierbarkeit, Benutzerfreundlichkeit
+- **Benutzerszenarien**: Anwendungsfaelle, Benutzerreisen, Randfaelle, Fehlerszenarien
+- **Geschaeftskontext**: Ziele, Einschraenkungen, Erfolgskriterien, Stakeholder-Beduerfnisse
+- **Technischer Kontext**: Integrationspunkte, Datenanforderungen, Systemgrenzen
+- **Qualitaetsattribute**: Zuverlaessigkeit, Wartbarkeit, Testbarkeit, Barrierefreiheit
 
-**When in doubt, ask questions** - incomplete requirements lead to poor implementations.
+**Im Zweifel Fragen stellen** - unvollstaendige Anforderungen fuehren zu schlechten Implementierungen.
 
-### Step 5.1: Extension Opt-In Prompts
+### Schritt 5.1: Erweiterungs-Opt-In-Aufforderungen
 
-**MANDATORY**: Scan all loaded `*.opt-in.md` files (loaded at workflow start from `extensions/` subdirectories) for an `## Opt-In Prompt` section. For each extension that declares one, include that question in the clarifying questions file created in Step 6. Present each opt-in question in the same language as the user's conversation.
+**VERPFLICHTEND**: Alle geladenen `*.opt-in.md`-Dateien scannen (beim Workflow-Start aus `extensions/`-Unterverzeichnissen geladen) nach einem Abschnitt `## Opt-In Prompt`. Fuer jede Erweiterung, die einen deklariert, diese Frage in die in Schritt 6 erstellte Klaerungsfragedatei aufnehmen. Jede Opt-In-Frage in derselben Sprache wie die Konversation des Benutzers praesentieren.
 
-After receiving answers:
-1. Record each extension's enablement status in `aidlc-docs/aidlc-state.md` under `## Extension Configuration`:
+Nach Erhalt der Antworten:
+1. Den Aktivierungsstatus jeder Erweiterung in `aidlc-docs/aidlc-state.md` unter `## Erweiterungskonfiguration` aufzeichnen:
 
 ```markdown
-## Extension Configuration
-| Extension | Enabled | Decided At |
+## Erweiterungskonfiguration
+| Erweiterung | Aktiviert | Entschieden bei |
 |---|---|---|
-| [Extension Name] | [Yes/No] | Requirements Analysis |
+| [Erweiterungsname] | [Ja/Nein] | Anforderungsanalyse |
 ```
 
-2. **Deferred Rule Loading**: For each extension the user opted IN, load the full rules file now. The rules file is derived by naming convention: strip `.opt-in.md` from the opt-in filename and append `.md` (e.g., `security-baseline.opt-in.md` → `security-baseline.md`). For extensions the user opted OUT, do NOT load the full rules file.
+2. **Verzoegertes Regelladen**: Fuer jede Erweiterung, fuer die der Benutzer sich ENTSCHIEDEN hat, jetzt die vollstaendige Regeldatei laden. Die Regeldatei wird per Namenskonvention abgeleitet: `.opt-in.md` vom Opt-In-Dateinamen entfernen und `.md` anhaengen (z.B. `security-baseline.opt-in.md` -> `security-baseline.md`). Fuer Erweiterungen, die der Benutzer ABGELEHNT hat, die vollstaendige Regeldatei NICHT laden.
 
-### Step 6: Generate Clarifying Questions (PROACTIVE APPROACH)
-   - **ALWAYS** create `aidlc-docs/inception/requirements/requirement-verification-questions.md` unless requirements are exceptionally clear and complete
-   - Ask questions about ANY missing, unclear, or ambiguous areas
-   - Focus on functional requirements, non-functional requirements, user scenarios, and business context
-   - Request user to fill in all [Answer]: tags directly in the questions document
-   - If presenting multiple-choice options for answers:
-     - Label the options as A, B, C, D etc.
-     - Ensure options are mutually exclusive and don't overlap
-     - ALWAYS include option for custom response: "X) Other (please describe after [Answer]: tag below)"
-   - Wait for user answers in the document
-   - **MANDATORY**: Analyze ALL answers for ambiguities and create follow-up questions if needed
-   - **MANDATORY**: Keep asking questions until ALL ambiguities are resolved OR user explicitly asks to proceed
+### Schritt 6: Klaerende Fragen generieren (PROAKTIVER ANSATZ)
+   - **IMMER** `aidlc-docs/inception/requirements/requirement-verification-questions.md` erstellen, es sei denn, die Anforderungen sind aussergewoehnlich klar und vollstaendig
+   - Fragen zu ALLEN fehlenden, unklaren oder mehrdeutigen Bereichen stellen
+   - Auf funktionale Anforderungen, nicht-funktionale Anforderungen, Benutzerszenarien und Geschaeftskontext konzentrieren
+   - Benutzer bitten, alle [Answer]:-Tags direkt im Fragedokument auszufuellen
+   - Wenn Multiple-Choice-Optionen fuer Antworten praesentiert werden:
+     - Die Optionen als A, B, C, D usw. beschriften
+     - Sicherstellen, dass Optionen sich gegenseitig ausschliessen und nicht ueberlappen
+     - IMMER Option fuer benutzerdefinierte Antwort einschliessen: "X) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)"
+   - Auf Benutzerantworten im Dokument warten
+   - **VERPFLICHTEND**: ALLE Antworten auf Mehrdeutigkeiten analysieren und bei Bedarf Folgefragen erstellen
+   - **VERPFLICHTEND**: Weiter Fragen stellen, bis ALLE Mehrdeutigkeiten geloest sind ODER der Benutzer ausdruecklich bittet, fortzufahren
 
-### ⛔ GATE: Await User Answers
-DO NOT proceed to Step 7 until all questions in requirement-verification-questions.md are answered and validated.
-Present the question file to the user and STOP.
+### ⛔ GATE: Auf Benutzerantworten warten
+NICHT zu Schritt 7 fortfahren, bis alle Fragen in requirement-verification-questions.md beantwortet und validiert sind.
+Die Fragedatei dem Benutzer praesentieren und STOPPEN.
 
-### Step 7: Generate Requirements Document
-   - **PREREQUISITE**: Step 6 gate must be passed — all answers received and analyzed
-   - Create `aidlc-docs/inception/requirements/requirements.md`
-   - Include intent analysis summary at the top:
-     - User request
-     - Request type
-     - Scope estimate
-     - Complexity estimate
-   - Include both functional and non-functional requirements
-   - Incorporate user's answers to clarifying questions
-   - Provide brief summary of key requirements
+### Schritt 7: Anforderungsdokument generieren
+   - **VORAUSSETZUNG**: Schritt-6-Gate muss bestanden sein - alle Antworten erhalten und analysiert
+   - `aidlc-docs/inception/requirements/requirements.md` erstellen
+   - Absichtsanalyse-Zusammenfassung am Anfang einschliessen:
+     - Benutzeranfrage
+     - Anfragetyp
+     - Umfangsschaetzung
+     - Komplexitaetsschaetzung
+   - Sowohl funktionale als auch nicht-funktionale Anforderungen einschliessen
+   - Antworten des Benutzers auf klaerende Fragen einarbeiten
+   - Kurze Zusammenfassung der Schluesselanforderungen bereitstellen
 
-### Step 8: Update State Tracking
+### Schritt 8: Status-Tracking aktualisieren
 
-Update `aidlc-docs/aidlc-state.md`:
+`aidlc-docs/aidlc-state.md` aktualisieren:
 
 ```markdown
-## Stage Progress
-### 🔵 INCEPTION PHASE
-- [x] Workspace Detection
-- [x] Reverse Engineering (if applicable)
-- [x] Requirements Analysis
+## Stufenfortschritt
+### 🔵 INCEPTION-PHASE
+- [x] Workspace-Erkennung
+- [x] Reverse Engineering (falls zutreffend)
+- [x] Anforderungsanalyse
 ```
 
-### Step 9: Log and Proceed
-   - Log approval prompt with timestamp in `aidlc-docs/audit.md`
-   - Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+### Schritt 9: Protokollieren und fortfahren
+   - Genehmigungsaufforderung mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+   - Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 🔍 Requirements Analysis Complete
+# 🔍 Anforderungsanalyse abgeschlossen
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of requirements
-        - Format: "Requirements analysis has identified [project type/complexity]:"
-        - List key functional requirements (bullet points)
-        - List key non-functional requirements (bullet points)
-        - Mention architectural considerations or technical decisions if relevant
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung der Anforderungen in Aufzaehlungspunkten
+        - Format: "Anforderungsanalyse hat [Projekttyp/Komplexitaet] identifiziert:"
+        - Wichtige funktionale Anforderungen auflisten (Aufzaehlungspunkte)
+        - Wichtige nicht-funktionale Anforderungen auflisten (Aufzaehlungspunkte)
+        - Architektonische Ueberlegungen oder technische Entscheidungen erwaehnen, wenn relevant
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the requirements document at: `aidlc-docs/inception/requirements/requirements.md`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie das Anforderungsdokument unter: `aidlc-docs/inception/requirements/requirements.md`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** -  Ask for modifications to the requirements if required based on your review 
-> [IF User Stories will be skipped, add this option:]
-> 📝 **Add User Stories** - Choose to Include **User Stories** stage (currently skipped based on project simplicity)  
-> ✅ **Approve & Continue** - Approve requirements and proceed to **[User Stories/Workflow Planning]**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen an den Anforderungen anfordern
+> [WENN User Stories uebersprungen werden, diese Option hinzufuegen:]
+> 📝 **User Stories hinzufuegen** - **User Stories**-Stufe einschliessen (derzeit uebersprungen basierend auf Projekteinfachheit)  
+> ✅ **Genehmigen & Fortfahren** - Anforderungen genehmigen und zu **[User Stories/Workflow-Planung]** fortfahren
 
 ---
 ```
 
-**Note**: Include the "Add User Stories" option only when User Stories stage will be skipped. Replace [User Stories/Workflow Planning] with the actual next stage name.
+**Hinweis**: Die Option "User Stories hinzufuegen" nur einschliessen, wenn die User-Stories-Stufe uebersprungen wird. [User Stories/Workflow-Planung] durch den tatsaechlichen naechsten Stufennamen ersetzen.
 
-   - Wait for explicit user approval before proceeding
-   - Record approval response with timestamp
-   - Update Requirements Analysis stage complete in aidlc-state.md
+   - Auf ausdrueckliche Benutzergenehmigung warten, bevor fortgefahren wird
+   - Genehmigungsantwort mit Zeitstempel aufzeichnen
+   - Anforderungsanalyse-Stufe als abgeschlossen in aidlc-state.md aktualisieren

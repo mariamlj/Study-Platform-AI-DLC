@@ -1,81 +1,81 @@
-# Functional Design Plan — Unit 1: Core de Estudo
+# Functional Design Plan -- Einheit 1: Lernkern
 
-## Unit Context
-- **Stories**: US-01 (Cadastro), US-02 (Login/Logout), US-03 (Conteúdo), US-04 (Quizzes), US-08 (Navegação)
-- **Componentes**: AuthController/Service, ContentController/Service, QuizController/Service
-- **Escopo**: Autenticação, catálogo de conteúdo, quizzes com feedback, navegação
+## Einheiten-Kontext
+- **Stories**: US-01 (Registrierung), US-02 (Login/Logout), US-03 (Inhalte), US-04 (Quizzes), US-08 (Navigation)
+- **Komponenten**: AuthController/Service, ContentController/Service, QuizController/Service
+- **Umfang**: Authentifizierung, Inhaltskatalog, Quizzes mit Feedback, Navigation
 
 ---
 
-## Clarifying Questions
+## Klaerungsfragen
 
-Por favor, responda as perguntas abaixo preenchendo a letra da opção escolhida após a tag [Answer]:
+Bitte beantworten Sie die folgenden Fragen, indem Sie den Buchstaben der gewaehlten Option nach dem Tag [Answer] eintragen:
 
-### Question 1
-Sobre a sessão de autenticação, qual mecanismo de token?
+### Frage 1
+Bezueglich der Authentifizierungssitzung, welcher Token-Mechanismus?
 
-A) Session-based (cookie HttpOnly com session ID, estado no servidor em memória)
+A) Session-basiert (HttpOnly-Cookie mit Session-ID, Zustand auf dem Server im Arbeitsspeicher)
 
-B) JWT stateless (token no cookie HttpOnly, sem estado no servidor)
+B) JWT stateless (Token im HttpOnly-Cookie, kein Zustand auf dem Server)
 
-C) JWT com refresh token (access token curto + refresh token longo)
+C) JWT mit Refresh-Token (kurzer Access-Token + langer Refresh-Token)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: A
 
-### Question 2
-Sobre o formato dos quizzes, como as questões são apresentadas ao estudante?
+### Frage 2
+Bezueglich des Quiz-Formats, wie werden die Fragen dem Studenten praesentiert?
 
-A) Todas as questões de uma vez (scroll page) — estudante responde todas e submete no final
+A) Alle Fragen auf einmal (Scroll-Seite) -- Student beantwortet alle und sendet am Ende ab
 
-B) Uma questão por vez (wizard/stepper) — feedback imediato após cada questão
+B) Eine Frage auf einmal (Wizard/Stepper) -- sofortiges Feedback nach jeder Frage
 
-C) Uma questão por vez — feedback apenas no final (após responder todas)
+C) Eine Frage auf einmal -- Feedback erst am Ende (nachdem alle beantwortet sind)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
-### Question 3
-Sobre o seed data inicial, qual volume aproximado para o MVP?
+### Frage 3
+Bezueglich der initialen Seed-Daten, welches ungefaehre Volumen fuer das MVP?
 
-A) Mínimo viável — 2-3 materiais e 1 quiz (5 questões) por disciplina (total: ~8-12 materiais, 4 quizzes)
+A) Minimal -- 2-3 Materialien und 1 Quiz (5 Fragen) pro Fachbereich (Gesamt: ~8-12 Materialien, 4 Quizzes)
 
-B) Moderado — 5-8 materiais e 2-3 quizzes (10 questões cada) por disciplina (total: ~20-32 materiais, 8-12 quizzes)
+B) Moderat -- 5-8 Materialien und 2-3 Quizzes (10 Fragen je) pro Fachbereich (Gesamt: ~20-32 Materialien, 8-12 Quizzes)
 
-C) Robusto — 10+ materiais e 5+ quizzes por disciplina (total: 40+ materiais, 20+ quizzes)
+C) Umfangreich -- 10+ Materialien und 5+ Quizzes pro Fachbereich (Gesamt: 40+ Materialien, 20+ Quizzes)
 
-X) Other (please describe after [Answer]: tag below)
+X) Sonstiges (bitte nach dem Tag [Answer]: beschreiben)
 
 [Answer]: B
 
 ---
 
-## Execution Plan
+## Ausfuehrungsplan
 
-### Phase 1: Domain Entities
-- [x] Definir entidades detalhadas (User, Content, Quiz, Question, QuizResult, ContentAccess)
-- [x] Definir atributos, tipos, constraints e validações
-- [x] Definir relacionamentos e cardinalidades
-- [x] Documentar em domain-entities.md
+### Phase 1: Domain-Entitaeten
+- [x] Detaillierte Entitaeten definieren (User, Content, Quiz, Question, QuizResult, ContentAccess)
+- [x] Attribute, Typen, Constraints und Validierungen definieren
+- [x] Beziehungen und Kardinalitaeten definieren
+- [x] In domain-entities.md dokumentieren
 
-### Phase 2: Business Rules
-- [x] Regras de autenticação (registro, login, sessão, validações)
-- [x] Regras de conteúdo (acesso, registro de visualização)
-- [x] Regras de quiz (execução, cálculo de resultado, feedback)
-- [x] Regras de validação de input
-- [x] Documentar em business-rules.md
+### Phase 2: Geschaeftsregeln
+- [x] Authentifizierungsregeln (Registrierung, Login, Session, Validierungen)
+- [x] Inhaltsregeln (Zugriff, Aufzeichnung von Aufrufen)
+- [x] Quiz-Regeln (Ausfuehrung, Ergebnisberechnung, Feedback)
+- [x] Eingabevalidierungsregeln
+- [x] In business-rules.md dokumentieren
 
-### Phase 3: Business Logic Model
-- [x] Fluxos de autenticação (register, login, logout, session validation)
-- [x] Fluxos de conteúdo (list, view, record access)
-- [x] Fluxos de quiz (list, start, answer, submit, result)
-- [x] Identificar propriedades testáveis (PBT-01)
-- [x] Documentar em business-logic-model.md
+### Phase 3: Geschaeftslogik-Modell
+- [x] Authentifizierungsablaeufe (Registrierung, Login, Logout, Session-Validierung)
+- [x] Inhaltsablaeufe (Auflisten, Anzeigen, Zugriff aufzeichnen)
+- [x] Quiz-Ablaeufe (Auflisten, Starten, Antworten, Absenden, Ergebnis)
+- [x] Testbare Eigenschaften identifizieren (PBT-01)
+- [x] In business-logic-model.md dokumentieren
 
-### Phase 4: Frontend Components
-- [x] Definir hierarquia de componentes por page
-- [x] Definir props, state e interações
-- [x] Definir fluxos de formulário e validação
-- [x] Documentar em frontend-components.md
+### Phase 4: Frontend-Komponenten
+- [x] Komponentenhierarchie pro Seite definieren
+- [x] Props, State und Interaktionen definieren
+- [x] Formularablaeufe und Validierung definieren
+- [x] In frontend-components.md dokumentieren

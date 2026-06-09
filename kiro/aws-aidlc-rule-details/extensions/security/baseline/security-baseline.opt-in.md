@@ -1,20 +1,20 @@
-# Security Baseline — Opt-In
+# Sicherheits-Baseline - Opt-In
 
-**Extension**: Security Baseline
+**Erweiterung**: Sicherheits-Baseline
 
-## Opt-In Prompt
+## Opt-In-Aufforderung
 
-The following question is automatically included in the Requirements Analysis clarifying questions when this extension is loaded:
+Die folgende Frage wird automatisch in die Klaerungsfragen der Anforderungsanalyse aufgenommen, wenn diese Erweiterung geladen ist:
 
 ```markdown
-## Question: Security Extensions
-Should security extension rules be enforced for this project?
+## Frage: Sicherheitserweiterungen
+Sollen Sicherheitserweiterungsregeln fuer dieses Projekt durchgesetzt werden?
 
-A) Yes — enforce all SECURITY rules as blocking constraints (recommended for production-grade applications)
+A) Ja - alle SECURITY-Regeln als blockierende Einschraenkungen durchsetzen (empfohlen fuer produktionsreife Anwendungen)
 
-B) No — skip all SECURITY rules (suitable for PoCs, prototypes, and experimental projects)
+B) Nein - alle SECURITY-Regeln ueberspringen (geeignet fuer PoCs, Prototypen und experimentelle Projekte)
 
-X) Other (please describe after [Answer]: tag below)
+X) Andere (bitte nach dem [Answer]:-Tag unten beschreiben)
 
 [Answer]: 
 ```

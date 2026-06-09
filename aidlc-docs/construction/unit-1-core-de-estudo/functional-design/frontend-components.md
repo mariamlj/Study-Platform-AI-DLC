@@ -1,13 +1,13 @@
-# Frontend Components — Unit 1: Core de Estudo
+# Frontend-Komponenten -- Einheit 1: Lernkern
 
-## Page Hierarchy
+## Seitenhierarchie
 
 ```
 App.js (Router)
 +-- LoginPage
 +-- RegisterPage
 +-- ProtectedRoute
-    +-- Layout (Sidebar + Content Area)
+    +-- Layout (Sidebar + Inhaltsbereich)
         +-- HomePage
         +-- ContentPage
         +-- QuizListPage
@@ -17,231 +17,231 @@ App.js (Router)
 
 ---
 
-## Component: LoginPage
+## Komponente: LoginPage
 
 ### Props
-Nenhuma (page-level)
+Keine (Seitenebene)
 
 ### State
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| email | string | "" | Email digitado |
-| password | string | "" | Senha digitada |
-| error | string | null | Mensagem de erro |
-| loading | boolean | false | Indicador de carregamento |
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| email | string | "" | Eingegebene E-Mail |
+| password | string | "" | Eingegebenes Passwort |
+| error | string | null | Fehlermeldung |
+| loading | boolean | false | Ladeindikator |
 
-### Interactions
-- Submit form → chama useAuth.login(email, password)
-- Se sucesso → redirect para HomePage
-- Se erro → exibe mensagem de erro
-- Link para RegisterPage
+### Interaktionen
+- Formular absenden -> ruft useAuth.login(email, password) auf
+- Bei Erfolg -> Weiterleitung zu HomePage
+- Bei Fehler -> Fehlermeldung anzeigen
+- Link zu RegisterPage
 
-### Validação (client-side)
-- Email: formato válido (regex simples)
-- Senha: não vazia
+### Validierung (Client-seitig)
+- E-Mail: gueltiges Format (einfacher Regex)
+- Passwort: nicht leer
 
 ---
 
-## Component: RegisterPage
+## Komponente: RegisterPage
 
 ### State
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| name | string | "" | Nome digitado |
-| email | string | "" | Email digitado |
-| password | string | "" | Senha digitada |
-| confirmPassword | string | "" | Confirmação de senha |
-| error | string | null | Mensagem de erro |
-| loading | boolean | false | Indicador de carregamento |
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| name | string | "" | Eingegebener Name |
+| email | string | "" | Eingegebene E-Mail |
+| password | string | "" | Eingegebenes Passwort |
+| confirmPassword | string | "" | Passwortbestaetigung |
+| error | string | null | Fehlermeldung |
+| loading | boolean | false | Ladeindikator |
 
-### Interactions
-- Submit form → valida → chama useAuth.register(name, email, password)
-- Se sucesso → redirect para HomePage
-- Se erro → exibe mensagem
-- Link para LoginPage
+### Interaktionen
+- Formular absenden -> validieren -> useAuth.register(name, email, password) aufrufen
+- Bei Erfolg -> Weiterleitung zu HomePage
+- Bei Fehler -> Nachricht anzeigen
+- Link zu LoginPage
 
-### Validação (client-side)
-- Nome: não vazio, max 100 chars
-- Email: formato válido
-- Senha: min 8 chars
-- Confirmação: deve ser igual à senha
+### Validierung (Client-seitig)
+- Name: nicht leer, max 100 Zeichen
+- E-Mail: gueltiges Format
+- Passwort: min 8 Zeichen
+- Bestaetigung: muss mit Passwort uebereinstimmen
 
 ---
 
-## Component: HomePage
+## Komponente: HomePage
 
 ### State
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| contents | Content[] | [] | Lista de materiais |
-| selectedDiscipline | string | null | Filtro ativo |
-| loading | boolean | true | Carregamento inicial |
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| contents | Content[] | [] | Liste der Materialien |
+| selectedDiscipline | string | null | Aktiver Filter |
+| loading | boolean | true | Erstladung |
 
-### Interactions
-- On mount → GET /api/contents (todos)
-- Clicar DisciplineFilter → filtra por disciplina (GET /api/contents?discipline=X)
-- Clicar ContentCard → navega para ContentPage
+### Interaktionen
+- Beim Laden -> GET /api/contents (alle)
+- DisciplineFilter klicken -> nach Fachbereich filtern (GET /api/contents?discipline=X)
+- ContentCard klicken -> zu ContentPage navigieren
 
-### Sub-components
-- DisciplineFilter (4 botões: Linguagens, Matemática, C. Humanas, C. Natureza + "Todos")
-- ContentCard (title, discipline badge, createdAt) — lista de cards
+### Unterkomponenten
+- DisciplineFilter (4 Buttons: Sprachen, Mathematik, Humanwissenschaften, Naturwissenschaften + "Alle")
+- ContentCard (Titel, Fachbereich-Badge, createdAt) -- Kartenliste
 
 ---
 
-## Component: ContentPage
+## Komponente: ContentPage
 
-### Props (via URL params)
-| Prop | Tipo | Descrição |
-|------|------|-----------|
-| id | string (URL param) | ID do material |
+### Props (via URL-Parameter)
+| Prop | Typ | Beschreibung |
+|------|-----|--------------|
+| id | string (URL-Parameter) | ID des Materials |
 
 ### State
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| content | Content | null | Material completo |
-| loading | boolean | true | Carregamento |
-| error | string | null | Erro |
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| content | Content | null | Vollstaendiges Material |
+| loading | boolean | true | Ladezustand |
+| error | string | null | Fehler |
 
-### Interactions
-- On mount → GET /api/contents/:id (registra acesso automaticamente no backend)
-- Renderiza body como markdown/texto
-- Botão "Voltar" → navega para HomePage
+### Interaktionen
+- Beim Laden -> GET /api/contents/:id (Zugriff wird automatisch im Backend aufgezeichnet)
+- Body als Markdown/Text rendern
+- "Zurueck"-Button -> zu HomePage navigieren
 
 ---
 
-## Component: QuizListPage
+## Komponente: QuizListPage
 
 ### State
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| quizzes | QuizSummary[] | [] | Lista de quizzes |
-| selectedDiscipline | string | null | Filtro ativo |
-| loading | boolean | true | Carregamento |
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| quizzes | QuizSummary[] | [] | Liste der Quizzes |
+| selectedDiscipline | string | null | Aktiver Filter |
+| loading | boolean | true | Ladezustand |
 
-### Interactions
-- On mount → GET /api/quizzes (todos)
-- DisciplineFilter → filtra (GET /api/quizzes?discipline=X)
-- Clicar quiz → navega para QuizPage
+### Interaktionen
+- Beim Laden -> GET /api/quizzes (alle)
+- DisciplineFilter -> filtern (GET /api/quizzes?discipline=X)
+- Quiz klicken -> zu QuizPage navigieren
 
-### Sub-components
+### Unterkomponenten
 - DisciplineFilter
-- Quiz cards (title, discipline, questionCount)
+- Quiz-Karten (Titel, Fachbereich, questionCount)
 
 ---
 
-## Component: QuizPage
+## Komponente: QuizPage
 
-### State (via useQuiz hook)
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| quiz | Quiz | null | Quiz com questões |
-| currentIndex | number | 0 | Índice da questão atual |
-| selectedAnswer | string | null | Resposta selecionada (A-E) |
-| feedback | AnswerFeedback | null | Feedback da questão atual |
-| answers | Map<id, answer> | {} | Todas as respostas dadas |
-| showingFeedback | boolean | false | Se está mostrando feedback |
-| loading | boolean | true | Carregamento |
+### State (via useQuiz-Hook)
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| quiz | Quiz | null | Quiz mit Fragen |
+| currentIndex | number | 0 | Index der aktuellen Frage |
+| selectedAnswer | string | null | Ausgewaehlte Antwort (A-E) |
+| feedback | AnswerFeedback | null | Feedback der aktuellen Frage |
+| answers | Map<id, answer> | {} | Alle gegebenen Antworten |
+| showingFeedback | boolean | false | Ob Feedback angezeigt wird |
+| loading | boolean | true | Ladezustand |
 
-### Interactions
-1. On mount → GET /api/quizzes/:id → carrega quiz com questões
-2. Estudante seleciona alternativa (A-E) → atualiza selectedAnswer
-3. Clica "Confirmar" → POST answer check → recebe feedback (isCorrect, correctAnswer, explanation)
-4. Exibe feedback (verde=acerto, vermelho=erro + explicação)
-5. Clica "Próxima" → avança currentIndex, limpa feedback
-6. Na última questão, clica "Finalizar" → POST /api/quiz-results → navega para QuizResultPage
+### Interaktionen
+1. Beim Laden -> GET /api/quizzes/:id -> Quiz mit Fragen laden
+2. Student waehlt Alternative (A-E) -> selectedAnswer aktualisieren
+3. "Bestaetigen" klicken -> POST Antwortpruefung -> Feedback erhalten (isCorrect, correctAnswer, explanation)
+4. Feedback anzeigen (gruen=richtig, rot=falsch + Erklaerung)
+5. "Naechste" klicken -> currentIndex erhoehen, Feedback loeschen
+6. Bei letzter Frage "Abschliessen" klicken -> POST /api/quiz-results -> zu QuizResultPage navigieren
 
-### Sub-components
-- QuestionCard: exibe enunciado + alternativas (radio buttons) + feedback
-- Progress indicator: "Questão 3 de 10"
+### Unterkomponenten
+- QuestionCard: zeigt Aufgabenstellung + Alternativen (Radio-Buttons) + Feedback
+- Fortschrittsanzeige: "Frage 3 von 10"
 
 ---
 
-## Component: QuizResultPage
+## Komponente: QuizResultPage
 
-### Props (via URL params ou state)
-| Prop | Tipo | Descrição |
-|------|------|-----------|
-| resultId | string | ID do resultado (ou dados via navigation state) |
+### Props (via URL-Parameter oder State)
+| Prop | Typ | Beschreibung |
+|------|-----|--------------|
+| resultId | string | ID des Ergebnisses (oder Daten via Navigation-State) |
 
 ### State
-| State | Tipo | Default | Descrição |
-|-------|------|---------|-----------|
-| result | QuizResult | null | Resultado do quiz |
+| State | Typ | Standard | Beschreibung |
+|-------|-----|----------|--------------|
+| result | QuizResult | null | Quiz-Ergebnis |
 
-### Interactions
-- Exibe: correctCount/totalCount, percentage
-- Botão "Fazer outro quiz" → navega para QuizListPage
-- Botão "Voltar ao início" → navega para HomePage
+### Interaktionen
+- Anzeige: correctCount/totalCount, percentage
+- Button "Weiteres Quiz machen" -> zu QuizListPage navigieren
+- Button "Zurueck zur Startseite" -> zu HomePage navigieren
 
 ---
 
-## Component: Sidebar
+## Komponente: Sidebar
 
 ### Props
-| Prop | Tipo | Descrição |
-|------|------|-----------|
-| activePath | string | Path atual para highlight |
+| Prop | Typ | Beschreibung |
+|------|-----|--------------|
+| activePath | string | Aktueller Pfad fuer Hervorhebung |
 
-### Menu Items
-| Label | Path | Ícone |
-|-------|------|-------|
-| Início | / | home |
-| Conteúdo | /contents | book |
+### Menuepunkte
+| Bezeichnung | Pfad | Symbol |
+|-------------|------|--------|
+| Start | / | home |
+| Inhalte | /contents | book |
 | Quizzes | /quizzes | check-circle |
-| Flashcards | /flashcards | layers (Unit 2) |
-| Meus Materiais | /uploads | upload (Unit 2) |
-| Perfil | /profile | user (Unit 3) |
+| Karteikarten | /flashcards | layers (Einheit 2) |
+| Meine Materialien | /uploads | upload (Einheit 2) |
+| Profil | /profile | user (Einheit 3) |
 
-### Behavior
-- Desktop: sidebar fixa à esquerda (250px)
-- Mobile: hamburger menu → sidebar overlay
-- Item ativo: destaque visual (background color)
-
----
-
-## Component: ProtectedRoute
-
-### Props
-| Prop | Tipo | Descrição |
-|------|------|-----------|
-| children | ReactNode | Conteúdo protegido |
-
-### Logic
-- Verifica useAuth.isAuthenticated
-- Se não autenticado → redirect para /login
-- Se autenticado → renderiza children
+### Verhalten
+- Desktop: fixierte Sidebar links (250px)
+- Mobil: Hamburger-Menue -> Sidebar-Overlay
+- Aktiver Eintrag: visuelle Hervorhebung (Hintergrundfarbe)
 
 ---
 
-## Component: QuestionCard
+## Komponente: ProtectedRoute
 
 ### Props
-| Prop | Tipo | Descrição |
-|------|------|-----------|
-| question | Question | Dados da questão |
-| selectedAnswer | string | Resposta selecionada |
-| feedback | AnswerFeedback | null | Feedback (se já respondeu) |
-| onSelectAnswer | function | Callback ao selecionar |
-| disabled | boolean | Se opções estão desabilitadas (após feedback) |
+| Prop | Typ | Beschreibung |
+|------|-----|--------------|
+| children | ReactNode | Geschuetzter Inhalt |
 
-### Rendering
-- Enunciado (texto)
-- 4-5 radio buttons (A-E) com texto da alternativa
-- Se feedback presente:
-  - Alternativa correta: highlight verde
-  - Alternativa errada selecionada: highlight vermelho
-  - Explicação do gabarito abaixo
+### Logik
+- Prueft useAuth.isAuthenticated
+- Falls nicht authentifiziert -> Weiterleitung zu /login
+- Falls authentifiziert -> children rendern
+
+---
+
+## Komponente: QuestionCard
+
+### Props
+| Prop | Typ | Beschreibung |
+|------|-----|--------------|
+| question | Question | Fragendaten |
+| selectedAnswer | string | Ausgewaehlte Antwort |
+| feedback | AnswerFeedback | null | Feedback (falls bereits beantwortet) |
+| onSelectAnswer | function | Callback bei Auswahl |
+| disabled | boolean | Ob Optionen deaktiviert sind (nach Feedback) |
+
+### Darstellung
+- Aufgabenstellung (Text)
+- 4-5 Radio-Buttons (A-E) mit Alternativtext
+- Falls Feedback vorhanden:
+  - Korrekte Alternative: gruene Hervorhebung
+  - Falsch ausgewaehlte Alternative: rote Hervorhebung
+  - Erklaerung der Loesung darunter
 
 ---
 
 ## Routing (React Router)
 
-| Path | Component | Auth Required |
-|------|-----------|--------------|
-| /login | LoginPage | No |
-| /register | RegisterPage | No |
-| / | HomePage | Yes |
-| /contents/:id | ContentPage | Yes |
-| /quizzes | QuizListPage | Yes |
-| /quizzes/:id | QuizPage | Yes |
-| /quizzes/:id/result | QuizResultPage | Yes |
+| Pfad | Komponente | Authentifizierung erforderlich |
+|------|-----------|-------------------------------|
+| /login | LoginPage | Nein |
+| /register | RegisterPage | Nein |
+| / | HomePage | Ja |
+| /contents/:id | ContentPage | Ja |
+| /quizzes | QuizListPage | Ja |
+| /quizzes/:id | QuizPage | Ja |
+| /quizzes/:id/result | QuizResultPage | Ja |

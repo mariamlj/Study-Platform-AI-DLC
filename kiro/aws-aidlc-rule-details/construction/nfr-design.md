@@ -1,95 +1,95 @@
-# NFR Design
+# NFR-Design
 
-## Prerequisites
-- NFR Requirements must be complete for the unit
-- NFR requirements artifacts must be available
-- Execution plan must indicate NFR Design stage should execute
+## Voraussetzungen
+- NFR-Anforderungen muessen fuer die Unit abgeschlossen sein
+- NFR-Anforderungsartefakte muessen verfuegbar sein
+- Ausfuehrungsplan muss anzeigen, dass die NFR-Design-Stufe ausgefuehrt werden soll
 
-## Overview
-Incorporate NFR requirements into unit design using patterns and logical components.
+## Ueberblick
+NFR-Anforderungen in das Unit-Design unter Verwendung von Mustern und logischen Komponenten einarbeiten.
 
-## Steps to Execute
+## Auszufuehrende Schritte
 
-### Step 1: Analyze NFR Requirements
-- Read NFR requirements from `aidlc-docs/construction/{unit-name}/nfr-requirements/`
-- Understand scalability, performance, availability, security needs
+### Schritt 1: NFR-Anforderungen analysieren
+- NFR-Anforderungen aus `aidlc-docs/construction/{unit-name}/nfr-requirements/` lesen
+- Skalierbarkeits-, Performance-, Verfuegbarkeits-, Sicherheitsbeduerfnisse verstehen
 
-### Step 2: Create NFR Design Plan
-- Generate plan with checkboxes [] for NFR design
-- Focus on design patterns and logical components
-- Each step should have a checkbox []
+### Schritt 2: NFR-Design-Plan erstellen
+- Plan mit Checkboxen [] fuer NFR-Design generieren
+- Fokus auf Design-Patterns und logische Komponenten
+- Jeder Schritt sollte eine Checkbox [] haben
 
-### Step 3: Generate Context-Appropriate Questions
-**DIRECTIVE**: Thoroughly analyze the NFR requirements to identify ALL areas where clarification would improve NFR design quality. Be proactive in asking questions to ensure comprehensive non-functional design coverage.
+### Schritt 3: Kontextangemessene Fragen generieren
+**ANWEISUNG**: Die NFR-Anforderungen gruendlich analysieren, um ALLE Bereiche zu identifizieren, in denen Klaerung die NFR-Design-Qualitaet verbessern wuerde. Proaktiv Fragen stellen, um umfassende nicht-funktionale Design-Abdeckung sicherzustellen.
 
-**CRITICAL**: Default to asking questions when there is ANY ambiguity or missing detail that could affect NFR design quality. It's better to ask too many questions than to make incorrect assumptions about non-functional patterns.
+**KRITISCH**: Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt, die die NFR-Design-Qualitaet beeinflussen koennten. Es ist besser, zu viele Fragen zu stellen, als falsche Annahmen ueber nicht-funktionale Muster zu treffen.
 
-**MANDATORY**: Evaluate ALL of the following categories by asking targeted questions about each. For each category, determine applicability based on evidence from the NFR requirements -- do not skip categories without explicit justification:
+**VERPFLICHTEND**: ALLE der folgenden Kategorien bewerten, indem gezielte Fragen zu jeder gestellt werden. Fuer jede Kategorie die Anwendbarkeit basierend auf Nachweisen aus den NFR-Anforderungen bestimmen -- keine Kategorien ohne ausdrueckliche Begruendung ueberspringen:
 
-- EMBED questions using [Answer]: tag format
-- Focus on ANY ambiguities, missing information, or areas needing clarification
-- Generate questions wherever user input would improve pattern and component decisions
-- **When in doubt, ask the question** - overconfidence leads to poor non-functional designs
+- Fragen im [Answer]:-Tag-Format EINBETTEN
+- Auf JEDE Mehrdeutigkeit, fehlende Informationen oder Bereiche konzentrieren, die Klaerung benoetigen
+- Fragen generieren, wo immer Benutzereingabe Muster- und Komponentenentscheidungen verbessern wuerde
+- **Im Zweifel die Frage stellen** - Ueberkonfidenz fuehrt zu schlechten nicht-funktionalen Designs
 
-**Question categories to evaluate** (consider ALL categories):
-- **Resilience Patterns** - Ask about fault tolerance approach, retry strategies, and failure recovery expectations
-- **Scalability Patterns** - Ask about scaling mechanisms, load boundaries, and growth projections
-- **Performance Patterns** - Ask about optimization strategy, latency targets, and throughput requirements
-- **Security Patterns** - Ask about security implementation approach, threat model, and compliance constraints
-- **Logical Components** - Ask about infrastructure components (queues, caches, circuit breakers, etc.) and their integration patterns
+**Zu bewertende Fragenkategorien** (ALLE Kategorien beruecksichtigen):
+- **Resilienzmuster** - Nach Fehlertoleranzzansatz, Wiederholungsstrategien und Erwartungen an Fehlerwiederherstellung fragen
+- **Skalierbarkeitsmuster** - Nach Skalierungsmechanismen, Lastgrenzen und Wachstumsprognosen fragen
+- **Performance-Muster** - Nach Optimierungsstrategie, Latenzzielen und Durchsatzanforderungen fragen
+- **Sicherheitsmuster** - Nach Sicherheitsimplementierungsansatz, Bedrohungsmodell und Compliance-Einschraenkungen fragen
+- **Logische Komponenten** - Nach Infrastrukturkomponenten (Warteschlangen, Caches, Circuit Breakers usw.) und deren Integrationsmuster fragen
 
-### Step 4: Store Plan
-- Save as `aidlc-docs/construction/plans/{unit-name}-nfr-design-plan.md`
-- Include all [Answer]: tags for user input
+### Schritt 4: Plan speichern
+- Als `aidlc-docs/construction/plans/{unit-name}-nfr-design-plan.md` speichern
+- Alle [Answer]:-Tags fuer Benutzereingabe einschliessen
 
-### Step 5: Collect and Analyze Answers
-- Wait for user to complete all [Answer]: tags
-- Review for vague or ambiguous responses
-- Add follow-up questions if needed
+### Schritt 5: Antworten sammeln und analysieren
+- Warten, bis der Benutzer alle [Answer]:-Tags ausgefuellt hat
+- Auf vage oder mehrdeutige Antworten ueberpruefen
+- Bei Bedarf Folgefragen hinzufuegen
 
-### Step 6: Generate NFR Design Artifacts
-- Create `aidlc-docs/construction/{unit-name}/nfr-design/nfr-design-patterns.md`
-- Create `aidlc-docs/construction/{unit-name}/nfr-design/logical-components.md`
+### Schritt 6: NFR-Design-Artefakte generieren
+- `aidlc-docs/construction/{unit-name}/nfr-design/nfr-design-patterns.md` erstellen
+- `aidlc-docs/construction/{unit-name}/nfr-design/logical-components.md` erstellen
 
-### Step 7: Present Completion Message
-- Present completion message in this structure:
-     1. **Completion Announcement** (mandatory): Always start with this:
+### Schritt 7: Abschlussnachricht praesentieren
+- Abschlussnachricht in dieser Struktur praesentieren:
+     1. **Abschlussankuendigung** (verpflichtend): Immer damit beginnen:
 
 ```markdown
-# 🎨 NFR Design Complete - [unit-name]
+# 🎨 NFR-Design abgeschlossen - [unit-name]
 ```
 
-     2. **AI Summary** (optional): Provide structured bullet-point summary of NFR design
-        - Format: "NFR design has incorporated [description]:"
-        - List key design patterns implemented (bullet points)
-        - List logical components and infrastructure elements
-        - Mention resilience, scalability, and performance patterns applied
-        - DO NOT include workflow instructions ("please review", "let me know", "proceed to next phase", "before we proceed")
-        - Keep factual and content-focused
-     3. **Formatted Workflow Message** (mandatory): Always end with this exact format:
+     2. **KI-Zusammenfassung** (optional): Strukturierte Zusammenfassung des NFR-Designs in Aufzaehlungspunkten
+        - Format: "NFR-Design hat [Beschreibung] eingearbeitet:"
+        - Wichtige implementierte Design-Patterns auflisten (Aufzaehlungspunkte)
+        - Logische Komponenten und Infrastrukturelemente auflisten
+        - Angewendete Resilienz-, Skalierbarkeits- und Performance-Muster erwaehnen
+        - KEINE Workflow-Anweisungen einschliessen ("bitte ueberpruefen", "lassen Sie mich wissen", "zur naechsten Phase fortfahren", "bevor wir fortfahren")
+        - Sachlich und inhaltsorientiert bleiben
+     3. **Formatierte Workflow-Nachricht** (verpflichtend): Immer mit diesem exakten Format enden:
 
 ```markdown
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the NFR design at: `aidlc-docs/construction/[unit-name]/nfr-design/`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie das NFR-Design unter: `aidlc-docs/construction/[unit-name]/nfr-design/`
 
 
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the NFR design based on your review  
-> ✅ **Continue to Next Stage** - Approve NFR design and proceed to **[next-stage-name]**
+> 🔧 **Aenderungen anfordern** - Basierend auf Ihrer Ueberpruefung Aenderungen am NFR-Design anfordern  
+> ✅ **Zur naechsten Stufe fortfahren** - NFR-Design genehmigen und zu **[naechster-stufenname]** fortfahren
 
 ---
 ```
 
-### Step 8: Wait for Explicit Approval
-- Do not proceed until the user explicitly approves the NFR design
-- Approval must be clear and unambiguous
-- If user requests changes, update the design and repeat the approval process
+### Schritt 8: Auf ausdrueckliche Genehmigung warten
+- Nicht fortfahren, bis der Benutzer das NFR-Design ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, das Design aktualisieren und Genehmigungsprozess wiederholen
 
-### Step 9: Record Approval and Update Progress
-- Log approval in audit.md with timestamp
-- Record the user's approval response with timestamp
-- Mark NFR Design stage complete in aidlc-state.md
+### Schritt 9: Genehmigung aufzeichnen und Fortschritt aktualisieren
+- Genehmigung in audit.md mit Zeitstempel protokollieren
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel aufzeichnen
+- NFR-Design-Stufe als abgeschlossen in aidlc-state.md markieren

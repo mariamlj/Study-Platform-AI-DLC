@@ -1,188 +1,188 @@
-# Units Generation - Detailed Steps
+# Units-Generierung - Detaillierte Schritte
 
-## Overview
-This stage decomposes the system into manageable units of work through two integrated parts:
-- **Part 1 - Planning**: Create decomposition plan with questions, collect answers, analyze for ambiguities, get approval
-- **Part 2 - Generation**: Execute approved plan to generate unit artifacts
+## Ueberblick
+Diese Stufe zerlegt das System in handhabbare Arbeitseinheiten durch zwei integrierte Teile:
+- **Teil 1 - Planung**: Zerlegungsplan mit Fragen erstellen, Antworten sammeln, auf Mehrdeutigkeiten analysieren, Genehmigung einholen
+- **Teil 2 - Generierung**: Genehmigten Plan ausfuehren, um Unit-Artefakte zu generieren
 
-**DEFINITION**: A unit of work is a logical grouping of stories for development purposes. For microservices, each unit becomes an independently deployable service. For monoliths, the single unit represents the entire application with logical modules.
+**DEFINITION**: Eine Arbeitseinheit ist eine logische Gruppierung von Stories fuer Entwicklungszwecke. Bei Microservices wird jede Unit zu einem unabhaengig deploybaren Service. Bei Monolithen repraesentiert die einzelne Unit die gesamte Anwendung mit logischen Modulen.
 
-**Terminology**: Use "Service" for independently deployable components, "Module" for logical groupings within a service, "Unit of Work" for planning context.
+**Terminologie**: "Service" fuer unabhaengig deploybare Komponenten verwenden, "Modul" fuer logische Gruppierungen innerhalb eines Services, "Arbeitseinheit" fuer den Planungskontext.
 
-## Prerequisites
-- Workspace Detection must be complete
-- Requirements Analysis recommended (provides functional scope)
-- User Stories recommended (stories map to units)
-- Application Design stage REQUIRED (determines components, methods, and services)
-- Execution plan must indicate Design stage should execute
-
----
-
-# PART 1: PLANNING
-
-## Step 1: Create Unit of Work Plan
-- Generate plan with checkboxes [] for decomposing system into units of work
-- Focus on breaking down the system into manageable development units
-- Each step and sub-step should have a checkbox []
-
-## Step 2: Include Mandatory Unit Artifacts in Plan
-**ALWAYS** include these mandatory artifacts in the unit plan:
-- [ ] Generate `aidlc-docs/inception/application-design/unit-of-work.md` with unit definitions and responsibilities
-- [ ] Generate `aidlc-docs/inception/application-design/unit-of-work-dependency.md` with dependency matrix
-- [ ] Generate `aidlc-docs/inception/application-design/unit-of-work-story-map.md` mapping stories to units
-- [ ] **Greenfield only**: Document code organization strategy in `unit-of-work.md` (see code-generation.md for structure patterns)
-- [ ] Validate unit boundaries and dependencies
-- [ ] Ensure all stories are assigned to units
-
-## Step 3: Generate Context-Appropriate Questions
-**DIRECTIVE**: Thoroughly analyze the requirements, stories, and application design to identify ALL areas where clarification would improve unit decomposition quality. Be proactive in asking questions to ensure comprehensive coverage of decomposition concerns.
-
-**CRITICAL**: Default to asking questions when there is ANY ambiguity or missing detail that could affect unit boundaries or decomposition quality. It's better to ask too many questions than to make incorrect assumptions about how the system should be decomposed.
-
-**MANDATORY**: Evaluate ALL of the following categories by asking targeted questions about each. For each category, determine applicability based on evidence from the requirements, stories, and application design -- do not skip categories without explicit justification:
-
-- EMBED questions using [Answer]: tag format
-- Focus on ANY ambiguities, missing information, or areas needing clarification
-- Generate questions wherever user input would improve decomposition decisions
-- **When in doubt, ask the question** - overconfidence leads to poor unit boundaries
-
-**Question categories to evaluate** (consider ALL categories):
-- **Story Grouping** - Ask about grouping strategy, story affinity, and logical clustering approaches
-- **Dependencies** - Ask about integration approach, shared resources, and inter-unit communication patterns
-- **Team Alignment** - Ask about team structure, ownership boundaries, and collaboration models
-- **Technical Considerations** - Ask about scalability/deployment requirements that may differ across units
-- **Business Domain** - Ask about domain boundaries, bounded contexts, and business capability alignment
-- **Code Organization (Greenfield multi-unit only)** - Ask about deployment model and directory structure preferences
-
-## Step 4: Store UOW Plan
-- Save as `aidlc-docs/inception/plans/unit-of-work-plan.md`
-- Include all [Answer]: tags for user input
-- Ensure plan covers all aspects of system decomposition
-
-## Step 5: Request User Input
-- Ask user to fill [Answer]: tags directly in the plan document
-- Emphasize importance of decomposition decisions
-- Provide clear instructions on completing the [Answer]: tags
-
-## Step 6: Collect Answers
-- Wait for user to provide answers to all questions using [Answer]: tags in the document
-- Do not proceed until ALL [Answer]: tags are completed
-- Review the document to ensure no [Answer]: tags are left blank
-
-## Step 7: ANALYZE ANSWERS (MANDATORY)
-Before proceeding, you MUST carefully review all user answers for:
-- **Vague or ambiguous responses**: "mix of", "somewhere between", "not sure", "depends"
-- **Undefined criteria or terms**: References to concepts without clear definitions
-- **Contradictory answers**: Responses that conflict with each other
-- **Missing generation details**: Answers that lack specific guidance
-- **Answers that combine options**: Responses that merge different approaches without clear decision rules
-
-## Step 8: MANDATORY Follow-up Questions
-If the analysis in step 7 reveals ANY ambiguous answers, you MUST:
-- Add specific follow-up questions to the plan document using [Answer]: tags
-- DO NOT proceed to approval until all ambiguities are resolved
-- Examples of required follow-ups:
-  - "You mentioned 'mix of A and B' - what specific criteria should determine when to use A vs B?"
-  - "You said 'somewhere between A and B' - can you define the exact middle ground approach?"
-  - "You indicated 'not sure' - what additional information would help you decide?"
-  - "You mentioned 'depends on complexity' - how do you define complexity levels?"
-
-## Step 9: Request Approval
-- Ask: "**Unit of work plan complete. Review the plan in aidlc-docs/inception/plans/unit-of-work-plan.md. Ready to proceed to generation?**"
-- DO NOT PROCEED until user confirms
-
-## Step 10: Log Approval
-- Log prompt and response in audit.md with timestamp
-- Use ISO 8601 timestamp format
-- Include complete approval prompt text
-
-## Step 11: Update Progress
-- Mark Units Generation Part 1 (Planning) complete in aidlc-state.md
-- Update the "Current Status" section
-- Prepare for transition to Units Generation Part 2 (Generation)
+## Voraussetzungen
+- Workspace-Erkennung muss abgeschlossen sein
+- Anforderungsanalyse empfohlen (bietet funktionalen Umfang)
+- User Stories empfohlen (Stories werden auf Units abgebildet)
+- Anwendungsdesign-Stufe ERFORDERLICH (bestimmt Komponenten, Methoden und Services)
+- Ausfuehrungsplan muss anzeigen, dass die Design-Stufe ausgefuehrt werden soll
 
 ---
 
-# PART 2: GENERATION
+# TEIL 1: PLANUNG
 
-## Step 12: Load Unit of Work Plan
-- [ ] Read the complete plan from `aidlc-docs/inception/plans/unit-of-work-plan.md`
-- [ ] Identify the next uncompleted step (first [ ] checkbox)
-- [ ] Load the context and requirements for that step
+## Schritt 1: Arbeitseinheiten-Plan erstellen
+- Plan mit Checkboxen [] fuer die Zerlegung des Systems in Arbeitseinheiten generieren
+- Fokus auf das Aufteilen des Systems in handhabbare Entwicklungseinheiten
+- Jeder Schritt und Unterschritt sollte eine Checkbox [] haben
 
-## Step 13: Execute Current Step
-- [ ] Perform exactly what the current step describes
-- [ ] Generate unit artifacts as specified in the plan
-- [ ] Follow the approved decomposition approach from Planning
-- [ ] Use the criteria and boundaries specified in the plan
+## Schritt 2: Verpflichtende Unit-Artefakte in Plan einschliessen
+**IMMER** diese verpflichtenden Artefakte in den Unit-Plan einschliessen:
+- [ ] `aidlc-docs/inception/application-design/unit-of-work.md` mit Unit-Definitionen und Verantwortlichkeiten generieren
+- [ ] `aidlc-docs/inception/application-design/unit-of-work-dependency.md` mit Abhaengigkeitsmatrix generieren
+- [ ] `aidlc-docs/inception/application-design/unit-of-work-story-map.md` mit Story-zu-Unit-Zuordnung generieren
+- [ ] **Nur Greenfield**: Code-Organisationsstrategie in `unit-of-work.md` dokumentieren (siehe code-generation.md fuer Strukturmuster)
+- [ ] Unit-Grenzen und Abhaengigkeiten validieren
+- [ ] Sicherstellen, dass alle Stories Units zugeordnet sind
 
-## Step 14: Update Progress
-- [ ] Mark the completed step as [x] in the unit of work plan
-- [ ] Update `aidlc-docs/aidlc-state.md` current status
-- [ ] Save all generated artifacts
+## Schritt 3: Kontextangemessene Fragen generieren
+**ANWEISUNG**: Die Anforderungen, Stories und das Anwendungsdesign gruendlich analysieren, um ALLE Bereiche zu identifizieren, in denen Klaerung die Qualitaet der Unit-Zerlegung verbessern wuerde. Proaktiv Fragen stellen, um umfassende Abdeckung von Zerlegungsbelangen sicherzustellen.
 
-## Step 15: Continue or Complete
-- [ ] If more steps remain, return to Step 12
-- [ ] If all steps complete, verify units are ready for design stages
-- [ ] Mark Units Generation stage as complete
+**KRITISCH**: Standardmaessig Fragen stellen, wenn es IRGENDEINE Mehrdeutigkeit oder fehlende Details gibt, die Unit-Grenzen oder Zerlegungsqualitaet beeinflussen koennten. Es ist besser, zu viele Fragen zu stellen, als falsche Annahmen darueber zu treffen, wie das System zerlegt werden sollte.
 
-## Step 16: Present Completion Message
+**VERPFLICHTEND**: ALLE der folgenden Kategorien bewerten, indem gezielte Fragen zu jeder gestellt werden. Fuer jede Kategorie die Anwendbarkeit basierend auf Nachweisen aus den Anforderungen, Stories und dem Anwendungsdesign bestimmen -- keine Kategorien ohne ausdrueckliche Begruendung ueberspringen:
+
+- Fragen im [Answer]:-Tag-Format EINBETTEN
+- Auf JEDE Mehrdeutigkeit, fehlende Informationen oder Bereiche konzentrieren, die Klaerung benoetigen
+- Fragen generieren, wo immer Benutzereingabe Zerlegungsentscheidungen verbessern wuerde
+- **Im Zweifel die Frage stellen** - Ueberkonfidenz fuehrt zu schlechten Unit-Grenzen
+
+**Zu bewertende Fragenkategorien** (ALLE Kategorien beruecksichtigen):
+- **Story-Gruppierung** - Nach Gruppierungsstrategie, Story-Affinitaet und logischen Clustering-Ansaetzen fragen
+- **Abhaengigkeiten** - Nach Integrationsansatz, geteilten Ressourcen und Inter-Unit-Kommunikationsmustern fragen
+- **Team-Ausrichtung** - Nach Teamstruktur, Eigentuemergrenzen und Zusammenarbeitsmodellen fragen
+- **Technische Ueberlegungen** - Nach Skalierbarkeits-/Deployment-Anforderungen fragen, die sich zwischen Units unterscheiden koennen
+- **Geschaeftsdomaene** - Nach Domaenengrenzen, Bounded Contexts und Geschaeftsfaehigkeits-Ausrichtung fragen
+- **Code-Organisation (nur Greenfield Multi-Unit)** - Nach Deployment-Modell und Verzeichnisstruktur-Praeferenzen fragen
+
+## Schritt 4: UOW-Plan speichern
+- Als `aidlc-docs/inception/plans/unit-of-work-plan.md` speichern
+- Alle [Answer]:-Tags fuer Benutzereingabe einschliessen
+- Sicherstellen, dass der Plan alle Aspekte der Systemzerlegung abdeckt
+
+## Schritt 5: Benutzereingabe anfordern
+- Benutzer bitten, [Answer]:-Tags direkt im Plandokument auszufuellen
+- Wichtigkeit von Zerlegungsentscheidungen betonen
+- Klare Anweisungen zum Ausfuellen der [Answer]:-Tags bereitstellen
+
+## Schritt 6: Antworten sammeln
+- Warten, bis der Benutzer Antworten zu allen Fragen mit [Answer]:-Tags im Dokument bereitstellt
+- Nicht fortfahren, bis ALLE [Answer]:-Tags ausgefuellt sind
+- Das Dokument ueberpruefen, um sicherzustellen, dass keine [Answer]:-Tags leer sind
+
+## Schritt 7: ANTWORTEN ANALYSIEREN (VERPFLICHTEND)
+Vor dem Fortfahren MUESSEN Sie alle Benutzerantworten sorgfaeltig ueberpruefen auf:
+- **Vage oder mehrdeutige Antworten**: "Mischung aus", "irgendwo zwischen", "nicht sicher", "kommt darauf an"
+- **Undefinierte Kriterien oder Begriffe**: Verweise auf Konzepte ohne klare Definitionen
+- **Widerspruechliche Antworten**: Antworten, die miteinander in Konflikt stehen
+- **Fehlende Generierungsdetails**: Antworten ohne spezifische Anleitung
+- **Antworten, die Optionen kombinieren**: Antworten, die verschiedene Ansaetze zusammenfuehren, ohne klare Entscheidungsregeln
+
+## Schritt 8: VERPFLICHTENDE Folgefragen
+Wenn die Analyse in Schritt 7 IRGENDWELCHE mehrdeutigen Antworten aufdeckt, MUESSEN Sie:
+- Spezifische Folgefragen zum Plandokument mit [Answer]:-Tags hinzufuegen
+- NICHT zur Genehmigung fortfahren, bis alle Mehrdeutigkeiten geloest sind
+- Beispiele fuer erforderliche Nachfragen:
+  - "Sie erwahnten 'Mischung aus A und B' - welches spezifische Kriterium sollte bestimmen, wann A vs. B verwendet wird?"
+  - "Sie sagten 'irgendwo zwischen A und B' - koennen Sie den genauen Mittelweg-Ansatz definieren?"
+  - "Sie gaben an 'nicht sicher' - welche zusaetzlichen Informationen wuerden Ihnen bei der Entscheidung helfen?"
+  - "Sie erwahnten 'kommt auf Komplexitaet an' - wie definieren Sie Komplexitaetsstufen?"
+
+## Schritt 9: Genehmigung anfordern
+- Fragen: "**Arbeitseinheiten-Plan vollstaendig. Ueberpruefen Sie den Plan in aidlc-docs/inception/plans/unit-of-work-plan.md. Bereit zur Generierung fortzufahren?**"
+- NICHT FORTFAHREN, bis der Benutzer bestaetigt
+
+## Schritt 10: Genehmigung protokollieren
+- Aufforderung und Antwort in audit.md mit Zeitstempel protokollieren
+- ISO-8601-Zeitstempelformat verwenden
+- Vollstaendigen Genehmigungsaufforderungstext einschliessen
+
+## Schritt 11: Fortschritt aktualisieren
+- Units-Generierung Teil 1 (Planung) als abgeschlossen in aidlc-state.md markieren
+- Den Abschnitt "Aktueller Status" aktualisieren
+- Fuer den Uebergang zu Units-Generierung Teil 2 (Generierung) vorbereiten
+
+---
+
+# TEIL 2: GENERIERUNG
+
+## Schritt 12: Arbeitseinheiten-Plan laden
+- [ ] Den vollstaendigen Plan aus `aidlc-docs/inception/plans/unit-of-work-plan.md` lesen
+- [ ] Den naechsten unvollstaendigen Schritt identifizieren (erste [ ] Checkbox)
+- [ ] Den Kontext und die Anforderungen fuer diesen Schritt laden
+
+## Schritt 13: Aktuellen Schritt ausfuehren
+- [ ] Genau das ausfuehren, was der aktuelle Schritt beschreibt
+- [ ] Unit-Artefakte wie im Plan spezifiziert generieren
+- [ ] Dem genehmigten Zerlegungsansatz aus der Planung folgen
+- [ ] Die im Plan spezifizierten Kriterien und Grenzen verwenden
+
+## Schritt 14: Fortschritt aktualisieren
+- [ ] Den abgeschlossenen Schritt als [x] im Arbeitseinheiten-Plan markieren
+- [ ] `aidlc-docs/aidlc-state.md` aktuellen Status aktualisieren
+- [ ] Alle generierten Artefakte speichern
+
+## Schritt 15: Fortsetzen oder Abschliessen
+- [ ] Wenn weitere Schritte verbleiben, zu Schritt 12 zurueckkehren
+- [ ] Wenn alle Schritte abgeschlossen sind, ueberpruefen, dass Units bereit fuer Design-Stufen sind
+- [ ] Units-Generierungsstufe als abgeschlossen markieren
+
+## Schritt 16: Abschlussnachricht praesentieren
 
 ```markdown
-# 🔧 Units Generation Complete
+# 🔧 Units-Generierung abgeschlossen
 
-[AI-generated summary of units and decomposition created in bullet points]
+[KI-generierte Zusammenfassung der erstellten Units und Zerlegung in Aufzaehlungspunkten]
 
-> **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the units generation artifacts at: `aidlc-docs/inception/application-design/`
+> **📋 <u>**UEBERPRUEFUNG ERFORDERLICH:**</u>**  
+> Bitte ueberpruefen Sie die Units-Generierungsartefakte unter: `aidlc-docs/inception/application-design/`
 
-> **🚀 <u>**WHAT'S NEXT?**</u>**
+> **🚀 <u>**WIE GEHT ES WEITER?**</u>**
 >
-> **You may:**
+> **Sie koennen:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the units generation if required
-> ✅ **Approve & Continue** - Approve units and proceed to **CONSTRUCTION PHASE**
+> 🔧 **Aenderungen anfordern** - Bei Bedarf Aenderungen an der Units-Generierung anfordern
+> ✅ **Genehmigen & Fortfahren** - Units genehmigen und zur **CONSTRUCTION-PHASE** fortfahren
 ```
 
-## Step 17: Wait for Explicit Approval
-- Do not proceed until the user explicitly approves the units generation
-- Approval must be clear and unambiguous
-- If user requests changes, update the units and repeat the approval process
+## Schritt 17: Auf ausdrueckliche Genehmigung warten
+- Nicht fortfahren, bis der Benutzer die Units-Generierung ausdruecklich genehmigt
+- Die Genehmigung muss klar und eindeutig sein
+- Wenn der Benutzer Aenderungen wuenscht, die Units aktualisieren und Genehmigungsprozess wiederholen
 
-## Step 18: Record Approval Response
-- Log the user's approval response with timestamp in `aidlc-docs/audit.md`
-- Include the exact user response text
-- Mark the approval status clearly
+## Schritt 18: Genehmigungsantwort aufzeichnen
+- Die Genehmigungsantwort des Benutzers mit Zeitstempel in `aidlc-docs/audit.md` protokollieren
+- Den genauen Antworttext des Benutzers einschliessen
+- Den Genehmigungsstatus klar markieren
 
-## Step 19: Update Progress
-- Mark Units Generation stage complete in `aidlc-docs/aidlc-state.md`
-- Update the "Current Status" section
-- Prepare for transition to CONSTRUCTION PHASE
+## Schritt 19: Fortschritt aktualisieren
+- Units-Generierungsstufe als abgeschlossen in `aidlc-docs/aidlc-state.md` markieren
+- Den Abschnitt "Aktueller Status" aktualisieren
+- Fuer den Uebergang zur CONSTRUCTION-PHASE vorbereiten
 
 ---
 
-## Critical Rules
+## Kritische Regeln
 
-### Planning Phase Rules
-- Generate ONLY context-relevant questions
-- Use [Answer]: tag format for all questions
-- Analyze all answers for ambiguities before proceeding
-- Resolve ALL ambiguities with follow-up questions
-- Get explicit user approval before generation
+### Planungsphase-Regeln
+- NUR kontextrelevante Fragen generieren
+- [Answer]:-Tag-Format fuer alle Fragen verwenden
+- Alle Antworten auf Mehrdeutigkeiten analysieren, bevor fortgefahren wird
+- ALLE Mehrdeutigkeiten mit Folgefragen loesen
+- Ausdrueckliche Benutzergenehmigung vor der Generierung einholen
 
-### Generation Phase Rules
-- **NO HARDCODED LOGIC**: Only execute what's written in the unit of work plan
-- **FOLLOW PLAN EXACTLY**: Do not deviate from the step sequence
-- **UPDATE CHECKBOXES**: Mark [x] immediately after completing each step
-- **USE APPROVED APPROACH**: Follow the decomposition methodology from Planning
-- **VERIFY COMPLETION**: Ensure all unit artifacts are complete before proceeding
+### Generierungsphase-Regeln
+- **KEINE HARDCODIERTE LOGIK**: Nur ausfuehren, was im Arbeitseinheiten-Plan geschrieben steht
+- **PLAN GENAU FOLGEN**: Nicht von der Schrittsequenz abweichen
+- **CHECKBOXEN AKTUALISIEREN**: [x] sofort nach Abschluss jedes Schritts markieren
+- **GENEHMIGTEN ANSATZ VERWENDEN**: Der Zerlegungsmethodik aus der Planung folgen
+- **ABSCHLUSS UEBERPRUEFEN**: Sicherstellen, dass alle Unit-Artefakte vollstaendig sind, bevor fortgefahren wird
 
-## Completion Criteria
-- All planning questions answered and ambiguities resolved
-- User approval obtained for the plan
-- All steps in unit of work plan marked [x]
-- All unit artifacts generated according to plan:
-  - `unit-of-work.md` with unit definitions
-  - `unit-of-work-dependency.md` with dependency matrix
-  - `unit-of-work-story-map.md` with story mappings
-- Units verified and ready for per-unit design stages
+## Abschlusskriterien
+- Alle Planungsfragen beantwortet und Mehrdeutigkeiten geloest
+- Benutzergenehmigung fuer den Plan eingeholt
+- Alle Schritte im Arbeitseinheiten-Plan mit [x] markiert
+- Alle Unit-Artefakte gemaess Plan generiert:
+  - `unit-of-work.md` mit Unit-Definitionen
+  - `unit-of-work-dependency.md` mit Abhaengigkeitsmatrix
+  - `unit-of-work-story-map.md` mit Story-Zuordnungen
+- Units verifiziert und bereit fuer Pro-Unit-Design-Stufen

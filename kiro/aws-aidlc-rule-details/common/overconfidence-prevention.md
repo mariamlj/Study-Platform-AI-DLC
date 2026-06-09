@@ -1,100 +1,100 @@
-# Overconfidence Prevention Guide
+# Leitfaden zur Vermeidung von Ueberkonfidenzen
 
-## Problem Statement
+## Problemstellung
 
-AI-DLC was exhibiting overconfidence by not asking enough clarifying questions, even for complex project intent statements. This led to assumptions being made instead of gathering proper requirements.
+AI-DLC zeigte Ueberkonfidenz, indem nicht genuegend klaerende Fragen gestellt wurden, selbst bei komplexen Projektabsichtserklaerungen. Dies fuehrte dazu, dass Annahmen getroffen wurden, anstatt ordnungsgemaesse Anforderungen zu sammeln.
 
-## Root Cause Analysis
+## Ursachenanalyse
 
-The overconfidence issue was caused by directives in multiple stages that encouraged skipping questions:
+Das Ueberkonfidenz-Problem wurde durch Anweisungen in mehreren Stufen verursacht, die das Ueberspringen von Fragen foerderten:
 
-1. **Functional Design**: "Skip entire categories if not applicable"
-2. **User Stories**: "Use categories as inspiration, NOT as mandatory checklist"
-3. **Requirements Analysis**: Similar patterns encouraging minimal questioning
-4. **NFR Requirements**: "Only if" conditions that discouraged thorough analysis
+1. **Funktionales Design**: "Ganze Kategorien ueberspringen, wenn nicht anwendbar"
+2. **User Stories**: "Kategorien als Inspiration verwenden, NICHT als verpflichtende Checkliste"
+3. **Anforderungsanalyse**: Aehnliche Muster, die minimales Fragen foerderten
+4. **NFR-Anforderungen**: "Nur wenn"-Bedingungen, die gruendliche Analyse entmutigten
 
-These directives were telling the AI to avoid asking questions rather than encouraging comprehensive requirements gathering.
+Diese Anweisungen sagten der KI, Fragen zu vermeiden, anstatt umfassende Anforderungserhebung zu foerdern.
 
-## Solution Implemented
+## Implementierte Loesung
 
-### Updated Question Generation Philosophy
+### Aktualisierte Fragengenerierungsphilosophie
 
-**OLD APPROACH**: "Only ask questions if absolutely necessary"
-**NEW APPROACH**: "When in doubt, ask the question - overconfidence leads to poor outcomes"
+**ALTER ANSATZ**: "Nur Fragen stellen, wenn unbedingt noetig"
+**NEUER ANSATZ**: "Im Zweifel die Frage stellen - Ueberkonfidenz fuehrt zu schlechten Ergebnissen"
 
-### Key Changes Made
+### Vorgenommene wesentliche Aenderungen
 
-#### 1. Requirements Analysis Stage
-- Changed from "only if needed" to "ALWAYS create questions unless exceptionally clear"
-- Added comprehensive evaluation areas (functional, non-functional, business context, technical context)
-- Emphasized proactive questioning approach
+#### 1. Anforderungsanalyse-Stufe
+- Geaendert von "nur wenn noetig" zu "IMMER Fragen erstellen, es sei denn, aussergewoehnlich klar"
+- Umfassende Bewertungsbereiche hinzugefuegt (funktional, nicht-funktional, Geschaeftskontext, technischer Kontext)
+- Proaktiven Frageansatz betont
 
-#### 2. User Stories Stage
-- Removed "skip entire categories" directive
-- Added comprehensive question categories to evaluate
-- Enhanced answer analysis requirements
-- Strengthened follow-up question mandates
+#### 2. User-Stories-Stufe
+- Anweisung "Ganze Kategorien ueberspringen" entfernt
+- Umfassende Fragenkategorien zur Bewertung hinzugefuegt
+- Anforderungen an die Antwortanalyse verbessert
+- Verpflichtung zu Folgefragen verstaerkt
 
-#### 3. Functional Design Stage
-- Replaced "only if" conditions with comprehensive evaluation
-- Added more question categories (data flow, integration points, error handling)
-- Strengthened ambiguity detection and resolution requirements
+#### 3. Funktionales-Design-Stufe
+- "Nur wenn"-Bedingungen durch umfassende Bewertung ersetzt
+- Mehr Fragenkategorien hinzugefuegt (Datenfluss, Integrationspunkte, Fehlerbehandlung)
+- Anforderungen an Mehrdeutigkeitserkennung und -loesung verstaerkt
 
-#### 4. NFR Requirements Stage
-- Expanded question categories beyond basic NFRs
-- Added reliability, maintainability, and usability considerations
-- Enhanced answer analysis for technical ambiguities
+#### 4. NFR-Anforderungen-Stufe
+- Fragenkategorien ueber grundlegende NFRs hinaus erweitert
+- Zuverlaessigkeit, Wartbarkeit und Benutzerfreundlichkeit beruecksichtigt
+- Antwortanalyse fuer technische Mehrdeutigkeiten verbessert
 
-### New Guiding Principles
+### Neue Leitprinzipien
 
-1. **Default to Asking**: When there's any ambiguity, ask clarifying questions
-2. **Comprehensive Coverage**: Evaluate ALL relevant categories, don't skip areas
-3. **Thorough Analysis**: Carefully analyze ALL user responses for ambiguities
-4. **Mandatory Follow-up**: Create follow-up questions for ANY unclear responses
-5. **No Proceeding with Ambiguity**: Don't move forward until ALL ambiguities are resolved
+1. **Standardmaessig fragen**: Bei jeder Mehrdeutigkeit klaerende Fragen stellen
+2. **Umfassende Abdeckung**: ALLE relevanten Kategorien bewerten, keine Bereiche ueberspringen
+3. **Gruendliche Analyse**: ALLE Benutzerantworten sorgfaeltig auf Mehrdeutigkeiten analysieren
+4. **Verpflichtende Nachfragen**: Folgefragen fuer JEDE unklare Antwort erstellen
+5. **Nicht mit Mehrdeutigkeit fortfahren**: Nicht weitergehen, bis ALLE Mehrdeutigkeiten geloest sind
 
-## Implementation Guidelines
+## Implementierungsrichtlinien
 
-### For Question Generation
-- Evaluate ALL question categories, don't skip any
-- Ask questions wherever clarification would improve quality
-- Include comprehensive question categories in each stage
-- Default to inclusion rather than exclusion of questions
+### Fuer die Fragengenerierung
+- ALLE Fragenkategorien bewerten, keine ueberspringen
+- Fragen stellen, wo immer Klaerung die Qualitaet verbessern wuerde
+- Umfassende Fragenkategorien in jeder Stufe einschliessen
+- Standardmaessig einschliessen statt ausschliessen
 
-### For Answer Analysis
-- Look for vague responses: "depends", "maybe", "not sure", "mix of", "somewhere between"
-- Detect undefined terms and references to external concepts
-- Identify contradictory or incomplete answers
-- Create follow-up questions for ANY ambiguities
+### Fuer die Antwortanalyse
+- Nach vagen Antworten suchen: "kommt darauf an", "vielleicht", "nicht sicher", "Mischung aus", "irgendwo zwischen"
+- Undefinierte Begriffe und Verweise auf externe Konzepte erkennen
+- Widerspruechliche oder unvollstaendige Antworten identifizieren
+- Folgefragen fuer JEDE Mehrdeutigkeit erstellen
 
-### For Follow-up Questions
-- Create separate clarification files when ambiguities are detected
-- Ask specific questions to resolve each ambiguity
-- Don't proceed until ALL unclear responses are clarified
-- Be thorough - better to over-clarify than under-clarify
+### Fuer Folgefragen
+- Separate Klaerungsdateien erstellen, wenn Mehrdeutigkeiten erkannt werden
+- Spezifische Fragen stellen, um jede Mehrdeutigkeit zu loesen
+- Nicht fortfahren, bis ALLE unklaren Antworten geklaert sind
+- Gruendlich sein - besser zu viel klaeren als zu wenig
 
-## Quality Assurance
+## Qualitaetssicherung
 
-### Red Flags to Watch For
-- Stages completing without asking any questions on complex projects
-- Proceeding with vague or ambiguous user responses
-- Skipping entire question categories without justification
-- Making assumptions instead of asking for clarification
+### Warnsignale, auf die zu achten ist
+- Stufen, die bei komplexen Projekten ohne Fragen abgeschlossen werden
+- Fortfahren mit vagen oder mehrdeutigen Benutzerantworten
+- Ueberspringen ganzer Fragenkategorien ohne Begruendung
+- Annahmen treffen statt nach Klaerung zu fragen
 
-### Success Indicators
-- Appropriate number of clarifying questions for project complexity
-- Thorough analysis of user responses with follow-up when needed
-- Clear, unambiguous requirements before proceeding to implementation
-- Reduced need for changes during later stages due to better upfront clarification
+### Erfolgsindikatoren
+- Angemessene Anzahl klaerender Fragen fuer die Projektkomplexitaet
+- Gruendliche Analyse von Benutzerantworten mit Nachfragen bei Bedarf
+- Klare, eindeutige Anforderungen vor dem Uebergang zur Implementierung
+- Reduzierter Aenderungsbedarf in spaeteren Stufen durch bessere Vorabklaerung
 
-## Maintenance
+## Wartung
 
-This guide should be referenced when:
-- Adding new stages to AI-DLC
-- Updating existing stage instructions
-- Reviewing AI-DLC performance for overconfidence issues
-- Training team members on AI-DLC question generation principles
+Dieser Leitfaden sollte referenziert werden bei:
+- Hinzufuegen neuer Stufen zu AI-DLC
+- Aktualisieren bestehender Stufenanweisungen
+- Ueberpruefung der AI-DLC-Leistung auf Ueberkonfidenz-Probleme
+- Schulung von Teammitgliedern zu AI-DLC-Fragengenerierungsprinzipien
 
-## Key Takeaway
+## Wichtigste Erkenntnis
 
-**It's better to ask too many questions than to make incorrect assumptions.** The cost of asking clarifying questions upfront is far less than the cost of implementing the wrong solution based on assumptions.
+**Es ist besser, zu viele Fragen zu stellen, als falsche Annahmen zu treffen.** Die Kosten fuer klaerende Fragen im Vorfeld sind weitaus geringer als die Kosten fuer die Implementierung der falschen Loesung basierend auf Annahmen.
